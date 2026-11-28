@@ -224,6 +224,65 @@ specific to the post-fix oracle definitions."*
 
 ---
 
+## 5A. Claim: AUC-top-10 cannot separate these methods, while a diversity metric can
+
+**Checked 2026-11-29, after the re-analysis made this the paper's headline.**
+**Status: the direction is prior art; the statistical claim is open.**
+
+### The nearest prior work, and it is close
+
+**Thomas, O'Boyle, Bender & de Graaf, "Re-evaluating sample efficiency in de novo molecule
+generation"** (arXiv:2212.01385, Dec 2022) adapts PMO's metric precisely because the plain top-10
+cut is inadequate. It proposes three variants:
+
+- **AUC Top-10 (Filtered)** — a property constraint: molecules beyond 4 SD of the training data's
+  molecular weight or LogP are filtered out.
+- **AUC Top-10 (Diverse)** — *"Gao et al. rationalise the selection of the highest-ranking ten
+  molecules…"*, so the authors instead select **ten diverse molecules iteratively**, a molecule
+  being added only if it is dissimilar enough to those already chosen.
+- **AUC Top-10 (Combined)** — both together.
+
+Its headline: accounting for molecular weight, LogP and *"the diversity of chemistry proposed,
+re-orders the ranking of generative models."*
+
+So **the idea that AUC-top-10 is an insufficient discriminator, and that diversity is the thing it
+misses, is established.** Any write-up that presents that as new will be corrected on sight. Cite
+this paper prominently and position against it, not around it.
+
+### What it does not do — verified by exhaustive search of the full text
+
+Searching the extracted text for `discriminat`, `indistinguish`, `statistical signific`,
+`confidence interval`, `error bar`, `p-value` and `seeds` returns **zero relevant hits** (the one
+`standard deviation` match is the molecular-weight filter). The paper reports **point-estimate
+rankings with no stated uncertainty of any kind** — no intervals, no tests, no seed count, no
+multiplicity control.
+
+And it uses diversity **inside** the metric, as a selection filter for which ten molecules enter the
+AUC. It never treats diversity as a **separate metric compared across methods with uncertainty.**
+
+### Where that leaves this project's claim
+
+| | Thomas et al. 2022 | this project |
+|---|---|---|
+| finding | the ranking **re-orders** under diversity-aware metrics | the ranking on `auc_top10` is **not statistically distinguishable at all**, while a standalone `diversity` metric is |
+| uncertainty | none reported | shared-oracle hierarchical bootstrap, 95% CIs, Holm over 12 contrasts |
+| diversity used as | a filter *within* AUC-top-10 | an independent metric, contrasted across arms |
+| seeds | not stated | 15 |
+
+**The contribution is the statistics, not the direction.** Phrase it that way.
+
+There is also a sharp implication for their result, which should be made **fairly and carefully,
+not as a gotcha**: if `auc_top10` contrasts between these methods are statistically
+indistinguishable — and on these 9 oracles and 15 seeds, all three are, with CIs ±0.5–0.6 z against
+effects ≤0.13 z — then a **re-ordering** of point-estimate ranks is substantially what one would
+expect from noise. Their conclusion that diversity-aware metrics change the ranking may hold for
+reasons stronger than theirs: the ranking was never stable to begin with. That is a contribution to
+their argument, not a refutation of it, and it is worth a paragraph rather than a footnote.
+
+**Caveat on this check.** One paper, read in full; the searches above were not exhaustive over the
+literature. A claim of "nobody has reported statistical indistinguishability on PMO" rests on
+"did not surface", **not** on "does not exist". State it that way.
+
 ## 6. Summary
 
 | claim | status | consequence |
@@ -233,6 +292,7 @@ specific to the post-fix oracle definitions."*
 | Pareto vs scalarized selection | substantially prior art | demote Study 4 to a resolution measurement |
 | Hash-**enforced** pre-registration | norms proposed, enforcement not surfaced | **strongest novel claim**; lead methods with it |
 | PyTDC isomer oracle change | **verified + measured** (§5.1) | PMO comparability void for these oracles; Phase 0's flip is post-fix-specific |
+| AUC can't separate / diversity can | direction is prior art (Thomas et al. 2022); **statistics are open** (§5A) | the contribution is the CIs and multiplicity control, not the idea |
 
 **Net.** Nothing here kills the paper. Two things shift: the empirical contribution moves from
 "landscape selection fails" to "this benchmark cannot resolve it at this budget," and the
@@ -260,3 +320,5 @@ most of its claim to novelty, and one new threat needs verifying.
 - [Position: Embracing Negative Results in Machine Learning](https://arxiv.org/pdf/2406.03980)
 - [HARK Side of Deep Learning](https://arxiv.org/pdf/1904.07633)
 - [Pre-registered tests of solid-state-physics-inspired LLM compression: a cluster-level negative result](https://arxiv.org/pdf/2609.34292)
+- [Re-evaluating sample efficiency in de novo molecule generation (Thomas et al. 2022)](https://arxiv.org/pdf/2212.01385) — the nearest prior art for §5A
+- [Genetic-guided GFlowNets for Sample Efficient Molecular Optimization](https://proceedings.neurips.cc/paper_files/paper/2024/file/4b25c000967af9036fb9b207b198a626-Paper-Conference.pdf)
