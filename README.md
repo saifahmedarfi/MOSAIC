@@ -17,6 +17,32 @@
 
 ---
 
+> [!NOTE]
+> ## Where this project ended up — read this first
+>
+> All four studies are complete. The premise did **not** survive: Phase 0 `PARTIAL` → Phase 1
+> **`NULL`** → Phase 2 `REFUSED` → Phase 3 no verdict (its stop condition fired). Phase 1's binding
+> consequence was *"the premise is dead at this budget; write up the null."*
+>
+> | deliverable | what it is |
+> |---|---|
+> | [`MOSAIC_final_analysis.ipynb`](MOSAIC_final_analysis.ipynb) | **The final run.** Executed, 3 figures embedded. Reproduces every headline number from committed data. Needs only numpy/pandas/scipy/matplotlib. |
+> | [`docs/PAPER_DRAFT.md`](docs/PAPER_DRAFT.md) | Full paper draft. |
+> | [`Phase 2/PHASE2_RESOLUTION_REANALYSIS.md`](Phase%202/PHASE2_RESOLUTION_REANALYSIS.md) | The headline result (post hoc, no verdict). |
+> | [`docs/NOVELTY_CHECK.md`](docs/NOVELTY_CHECK.md) | Literature check + the TDC PR #171 finding. |
+> | [`BRS/BUILDER_CHECK_FINDINGS.md`](BRS/BUILDER_CHECK_FINDINGS.md) | Why a 44-cluster-hour study was killed at review. |
+> | [`MOSAIC_workbench.ipynb`](MOSAIC_workbench.ipynb) | Scratch space for further work, with the traps as working code. |
+> | [`docs/RUN_LIST.md`](docs/RUN_LIST.md) | The few commands still needing the original run machine. |
+>
+> **The headline:** at 1,000 oracle calls AUC-top-10 cannot separate any pair of the three
+> optimizers (all contrasts ≤0.13 z against ±0.5–0.6 z intervals), while `diversity` separates them
+> decisively (two contrasts surviving Holm). The methods differ; AUC-top-10 does not see it.
+>
+> Neither `MOSAIC_*.ipynb` is a build product — no builder regenerates them, so they are safe to
+> edit. The four `Phase N/landscape_phaseN.ipynb` notebooks are generated and will be overwritten.
+
+---
+
 > [!IMPORTANT]
 > **Start with [`GUIDE.md`](GUIDE.md).** It explains what the notebook does and maps each part of it to the section of the plan it satisfies. This README is the fast tour; the guide is the map.
 
