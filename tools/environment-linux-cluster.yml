@@ -1,0 +1,50 @@
+# Linux / GPU-cluster environment for this project.
+#
+# NOT a replacement for ../environment.yml. That file is generated from a FROZEN source and was
+# corrected by hand on 2026-11-22; do not edit or regenerate it. This is a separate, additive
+# spec for a Linux cluster, which differs from the Windows box in two ways that matter:
+#
+#   1. PyTDC >= 0.4 hard-depends on tiledbsoma / cellxgene-census / gget (single-cell tooling
+#      this project never imports). Phase 0 recorded that tiledbsoma has NO Windows wheel and
+#      cannot build from source, so the Windows env was built with `pip install --no-deps`.
+#      On Linux those wheels generally DO exist, so a plain install may work -- but it drags in
+#      a large dependency tree that can move numpy. Keep --no-deps (see below) so the pins hold.
+#   2. pytorch-cuda must match the cluster's driver, not the 12.6 observed on an RTX 4070 SUPER.
+#      Set it from `nvidia-smi` on the node you will actually run on.
+#
+# THE ONE PIN THAT MUST NOT MOVE:
+#   scikit-learn=1.2.2. On >= 1.3, TDC's drd2 and jnk3 pickles load WITHOUT RAISING and return
+#   0.0 for every molecule. Nothing errors, nothing warns, and every bioactivity number becomes
+#   garbage. The notebooks carry a tripwire that scores four probe molecules and asserts one is
+#   non-zero. If it fires, fix the pin -- never work around it.
+#
+# Create with:
+#   conda env create -f tools/environment-linux-cluster.yml
+#   conda activate lce
+#   # PyTDC separately, without deps, so nothing above gets upgraded:
+#   pip install --no-deps "PyTDC>=0.4.1"
+#   pip install --no-deps fuzzywuzzy seaborn
+#   # then verify, from the repo root:
+#   python -c "import sklearn, numpy, tdc; print(sklearn.__version__, numpy.__version__)"
+#   # expect exactly: 1.2.2 1.26.4
+#
+# Then run the oracle tripwire before trusting any number:
+#   python -c "from tdc import Oracle; o=Oracle(name='drd2'); v=[o(s) for s in ['CCO','c1ccccc1','CC(=O)Oc1ccccc1C(=O)O','Cn1cnc2c1c(=O)n(C)c(=O)n2C']]; print(v); assert any(x>0 for x in v), 'drd2 IS DEAD -- check scikit-learn==1.2.2'"
+name: lce
+channels: [conda-forge, pytorch, nvidia]
+dependencies:
+  - python=3.11
+  - pip
+  - numpy=1.26.4           # pinned: scikit-learn 1.2.2 requires numpy < 2
+  - scipy>=1.10
+  - pandas>=2.0,<3         # Phase 3's report ran on pandas 3.0.6; earlier phases never
+                           # recorded a pandas version, so <3 keeps the stack comparable
+                           # with Phases 0-2 rather than with Phase 3's report script.
+  - scikit-learn=1.2.2     # DO NOT RAISE. >=1.3 silently kills TDC drd2/jnk3.
+  - matplotlib>=3.7
+  - joblib>=1.3
+  - tqdm
+  - rdkit>=2023.09
+  - pytorch>=2.0
+  - pytorch-cuda=12.6      # SET FROM `nvidia-smi` ON THE TARGET NODE
+  # PyTDC is deliberately absent here -- install it with --no-deps, per the header.
