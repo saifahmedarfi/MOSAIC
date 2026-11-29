@@ -137,6 +137,21 @@ that scored; renormalising on scored draws turns a missing-data run into a decis
 | 3 | is the null a measurement ceiling? | `REFUSED` | 405/405 |
 | 4 | does a second metric break the ceiling? | **no verdict** | 0 |
 
+These are *our* numbers, not the proposal's. The repository directories carry an earlier,
+colliding numbering; the mapping, and what each study does and does not satisfy, is this:
+
+| study | repo directory | proposal section | satisfied? |
+|---|---|---|---|
+| 1 | `Phase 0/` | the pre-registered falsification | yes |
+| 2 | `Phase 1/` | §7.2 (23 oracles) | partly — the two additional backbones were never added |
+| 3 | `Phase 2/` | — | not in the proposal; metric sensitivity |
+| 4 | `Phase 3/` | — | not in the proposal; Pareto-front selection |
+| — | — | **§7.3, the controller** | **never built** — it was gated on a `GO` that never came |
+| — | — | §7.4 (transfer, docking, sensitivity) | never built |
+
+We state this plainly because §7.3 was the proposal's actual thesis. The verdict chain closed it
+off before it could be opened, and nothing below should be read as evidence about a controller.
+
 **Study 1** found a flip, but in one backbone and on two oracles that shared a single landscape
 cluster. Its own write-up calls this thin.
 
@@ -186,6 +201,11 @@ p = 0.011); both are large, consistently signed across oracles, and not degenera
 `hypervolume`'s single contrast (+0.84, raw p = 0.006) does **not** survive correction (p = 0.060).
 We flag this because Study 4 was premised on hypervolume being the discriminating metric.
 
+![Twelve pairwise contrasts with bootstrap confidence intervals, against the resolution floor](../figures_final/fig1_resolution_forest.png)
+
+**Figure 1.** All twelve contrasts, with shared-oracle bootstrap intervals. Every `auc_top10`
+interval spans zero; the two surviving `diversity` contrasts do not.
+
 ## 6 Why adding seeds cannot help
 
 The natural response is more seeds. It does not work, and the reason is measurable.
@@ -202,6 +222,11 @@ mis-specified in two independent ways: it omitted the between-oracle term above,
 critical value derived for a named pairwise difference to a max-minus-min range over three arms,
 giving a simulated **false-positive rate of 22.5% where it implied 5%** — identically at 15 and 78
 seeds, hence structural. The two errors push in opposite directions and do not cancel.
+
+![Between-oracle standard deviation against seed noise, per metric](../figures_final/fig2_variance_decomposition.png)
+
+**Figure 2.** Between-oracle heterogeneity against pure seed noise. For `auc_top10` the former is
+2.7× the latter, and only the latter falls with more seeds.
 
 **The only lever that narrows these intervals is more oracles.** PMO offers 23; these studies used
 nine.
@@ -235,6 +260,11 @@ the two oracles that carried Study 1's flip — reassuring, and misleading. Rest
 ten molecules AUC-top-10 actually integrates**, the versions differ on 100% of molecules, with mean
 absolute difference 0.46 and 0.59 and Spearman **0.19 and 0.21**. The aggregate is dominated by the
 ~96% of ZINC that scores near zero on these oracles and is rank-stable among itself.
+
+![Pre- and post-PR-171 agreement, aggregate against top-ten](../figures_final/fig3_pr171_divergence.png)
+
+**Figure 3.** The same two oracles, scored both ways. Aggregate rank agreement is near-perfect;
+agreement over the top ten molecules the metric integrates is not.
 
 All within-study comparisons used the same post-fix oracles and are unaffected. Comparability with
 the published benchmark, for these oracles, is not. And **Study 1's flip was observed on exactly
@@ -288,5 +318,4 @@ and the PR #171 verification), `BRS/BUILDER_CHECK_FINDINGS.md` (the abandoned st
 - Retrieve Study 4's eight run artefacts; until then §4's last row is not independently verifiable.
 - Run the PR #171 comparison on optimizer-produced molecules, not only the ZINC starting pool.
 - Regenerate Study 3's PDF from its corrected source.
-- Decide study numbering in the final text; the internal phase numbers do not match the original
-  proposal's and must not be reused without the mapping table in `docs/NULL_WRITEUP_OUTLINE.md` §7.
+- ~~Decide study numbering.~~ Resolved: Study 1–4, with the proposal mapping table in §4.
