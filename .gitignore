@@ -22,3 +22,8 @@ __pycache__/
 .ropeproject/
 *.egg-info/
 .venv/
+
+# Phase 3: TDC oracle model caches copied in with the run artefacts.
+# Regenerable, 45 MB together, and the .part is an incomplete download.
+Phase 3/*.pkl
+Phase 3/*.pkl.part

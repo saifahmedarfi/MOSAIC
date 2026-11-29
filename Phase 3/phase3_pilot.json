@@ -1,0 +1,31 @@
+{
+ "anticipated_q": "pass",
+ "anticipated_q_note": "descriptive only; gates nothing; fail anticipates PARETO-TRADES",
+ "delta_p": null,
+ "eps_q": null,
+ "eps_q_fixed": 0.14,
+ "exploratory": true,
+ "f_bound": 0.25,
+ "f_target": 0.9,
+ "note": "exploratory threshold-setting device; reaches no verdict; with 3 oracles the effect is not estimated, only used to set margins",
+ "observed": {
+  "auc_loss": -0.48997123320584135,
+  "auc_loss_ci": [
+   -2.00406602129675,
+   0.6565314713716798
+  ],
+  "hv_gain": 0.5163327011723231,
+  "hv_gain_ci": [
+   -0.440415661710901,
+   1.6440684094783844
+  ],
+  "hv_gain_conservative": 0.03795851973071104,
+  "n_oracles": 3
+ },
+ "power_scan": [],
+ "resolution_floor": 0.14,
+ "resolvable": false,
+ "seed_ruling": "UNRESOLVABLE: candidate delta_P=0.019 falls below the resolution floor 0.14; no margin is testable at 95%",
+ "seeds": null,
+ "target_power": 0.8
+}

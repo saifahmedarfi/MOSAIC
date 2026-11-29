@@ -1,0 +1,112 @@
+{
+ "arm_means": {},
+ "arms_present": [],
+ "blocked_on": [
+  "no Phase 3 records on disk: Stage B has not run",
+  "arms absent from the records: anchor, control, treatment -- the criteria that need them cannot be evaluated"
+ ],
+ "criterion_F": null,
+ "criterion_P": null,
+ "criterion_Q": null,
+ "environment": {
+  "numpy": "1.26.4",
+  "pandas": "3.0.6",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "python": "3.11.18",
+  "sklearn": "1.2.2"
+ },
+ "errors": [],
+ "metrics": {
+  "arms": [
+   "anchor",
+   "control",
+   "treatment"
+  ],
+  "f_bound": 0.25,
+  "n_boot": 10000,
+  "names": [
+   "auc_top10",
+   "hypervolume",
+   "front_size"
+  ],
+  "sha256": "23da90ebdbd78706a6b9f4af2ee0b5630e64ea9fb34f8cc84ffcde254f75bf2b"
+ },
+ "missing_arms": [
+  "anchor",
+  "control",
+  "treatment"
+ ],
+ "n_error": 0,
+ "n_ok": 0,
+ "n_records": 0,
+ "n_rows": 0,
+ "oracles_present": [],
+ "phase": 3,
+ "pilot": {
+  "anticipated_q": "pass",
+  "anticipated_q_note": "descriptive only; gates nothing; fail anticipates PARETO-TRADES",
+  "delta_p": null,
+  "eps_q": null,
+  "eps_q_fixed": 0.14,
+  "exploratory": true,
+  "f_bound": 0.25,
+  "f_target": 0.9,
+  "note": "exploratory threshold-setting device; reaches no verdict; with 3 oracles the effect is not estimated, only used to set margins",
+  "observed": {
+   "auc_loss": -0.48997123320584135,
+   "auc_loss_ci": [
+    -2.00406602129675,
+    0.6565314713716798
+   ],
+   "hv_gain": 0.5163327011723231,
+   "hv_gain_ci": [
+    -0.440415661710901,
+    1.6440684094783844
+   ],
+   "hv_gain_conservative": 0.03795851973071104,
+   "n_oracles": 3
+  },
+  "power_scan": [],
+  "resolution_floor": 0.14,
+  "resolvable": false,
+  "seed_ruling": "UNRESOLVABLE: candidate delta_P=0.019 falls below the resolution floor 0.14; no margin is testable at 95%",
+  "seeds": null,
+  "target_power": 0.8
+ },
+ "prereg": {
+  "budget": 1000,
+  "declared_modal_outcome": "PARETO-TRADES",
+  "delta_p": null,
+  "eps_q": 0.14,
+  "held_out_oracles": [
+   "amlodipine_mpo",
+   "median2",
+   "perindopril_mpo",
+   "ranolazine_mpo",
+   "sitagliptin_mpo",
+   "zaleplon_mpo"
+  ],
+  "seeds": null,
+  "setting": "explore_mid",
+  "sha256": null,
+  "status": "unfrozen"
+ },
+ "reproduction_gate": {
+  "components_sha256": "88e9c33ce6b2dca11cf2af25b8492cf3161d83d52bcc540304badb3e25cbc899",
+  "enough": true,
+  "excluded": {},
+  "surviving": [
+   "amlodipine_mpo",
+   "fexofenadine_mpo",
+   "median1",
+   "median2",
+   "osimertinib_mpo",
+   "perindopril_mpo",
+   "ranolazine_mpo",
+   "sitagliptin_mpo",
+   "zaleplon_mpo"
+  ]
+ },
+ "verdict": null,
+ "wall_clock_s": 0.0
+}

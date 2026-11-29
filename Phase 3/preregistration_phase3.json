@@ -1,0 +1,134 @@
+{
+  "phase": 3,
+  "title": "Landscape-Conditional Exploration - Phase 3 stress and generality",
+  "version": "2.0.0",
+  "proposal_section": "7.4",
+  "frozen_on": "2026-11-23 15:15:03",
+  "hypothesis": "Phase 1's NULL -- no landscape-conditional flip in the winning exploration setting -- is a property of the design point (budget 1000, probe 300 calls, one backbone family) rather than of the problem. Phase 3 re-applies Phase 1's frozen criteria across four budgets, four diagnostic-phase lengths and two backbones, and reports where, if anywhere, the null fails to hold.",
+  "gated_on": {
+    "phase": 1,
+    "verdict": "NULL",
+    "quoted_boundary": "The flip does not generalise beyond Phase 0's isomer-driven pairs. The premise is dead AT THIS BUDGET; write up the null.",
+    "why_this_phase_follows": "The Phase 1 verdict text scopes itself to one budget. Proposal 7.4 schedules exactly the sensitivity analysis that tests whether that scoping matters."
+  },
+  "oracles": {
+    "similarity": [
+      "albuterol_similarity",
+      "celecoxib_rediscovery"
+    ],
+    "isomer": [
+      "isomers_c7h8n2o2",
+      "isomers_c9h10n2o2pf2cl"
+    ],
+    "mpo": [
+      "sitagliptin_mpo",
+      "ranolazine_mpo"
+    ],
+    "bioactivity": [
+      "drd2",
+      "jnk3"
+    ]
+  },
+  "backbones": [
+    "graph_ga",
+    "reinvent"
+  ],
+  "settings": [
+    "explore_low",
+    "explore_mid",
+    "explore_high"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "execution_budget": 2000,
+  "analysis_budgets": [
+    250,
+    500,
+    1000,
+    2000
+  ],
+  "probe_lengths": [
+    75,
+    150,
+    300,
+    600
+  ],
+  "reference_budget": 1000,
+  "reference_probe": 300,
+  "criteria_source": "src/phase1_stats.py, unmodified",
+  "criterion_A_landscape_flip": {
+    "statement": "At a given budget, at least two landscape-cluster pairs show a confirmed flip in the winning exploration setting, within a single backbone.",
+    "function": "phase1_stats.criterion_A(df, [backbone], min_pairs=2)",
+    "min_pairs": 2,
+    "replication_rate": 0.95,
+    "n_bootstrap": 10000,
+    "inherited_from": "Phase 1 (which inherited the contrast from Phase 0 \u00a77.1)"
+  },
+  "criterion_BUD_budget_flip": {
+    "statement": "The winning exploration setting shifts with BUDGET by more than seed variance -- the exploration-exploitation balance is budget-dependent.",
+    "function": "phase1_stats.criterion_A(df_long, [backbone], min_pairs=1, by='budget')",
+    "min_pairs": 1,
+    "why_min_pairs_1": "Criterion A's threshold of 2 exists because Phase 0 had 4 landscape clusters and a single pair was within its measured false-positive rate. Here the grouping factor has 4 ordered budget levels of the SAME oracles, and the claim is existence of any budget dependence, so one confirmed pair is the claim. Fixed here, before any Phase 3 AUC is computed.",
+    "conservatism_note": "flip_pairs resamples oracles independently within each budget group, but the same 8 oracles appear in every group because the budgets are truncations of one trace. Ignoring that pairing widens the interval. The test is therefore CONSERVATIVE: it can miss a real budget effect, it cannot manufacture one."
+  },
+  "criterion_B_diagnostic": {
+    "statement": "A pre-specified cheap diagnostic predicts the winning exploration setting across oracles.",
+    "function": "phase1_stats.criterion_B(df, diagnostics, backbone)",
+    "primary_feature": "gini",
+    "primary_direction": "negative",
+    "alpha": 0.05,
+    "bh_q": 0.05,
+    "features": [
+      "reward_mean",
+      "reward_std",
+      "reward_skew",
+      "reward_kurtosis",
+      "gini",
+      "dynamic_range",
+      "q50_gap",
+      "q75_gap",
+      "q90_gap",
+      "q99_gap",
+      "ruggedness_corr",
+      "ruggedness_absdelta",
+      "basin_width",
+      "neighbor_gain"
+    ],
+    "features_sha256": "ddf2761f218a77c2849c64627168a6b26d21b338df5918f2af02203c3cd1263b"
+  },
+  "criterion_C_economics": {
+    "statement": "Landscape-conditional setting choice gains more AUC than the diagnostic probe costs, at a given (budget, probe length).",
+    "function": "phase1_stats.criterion_C(df, backbone, probe_calls=k, budget=B)",
+    "viable_if": "bootstrap CI lower bound of (headroom - probe_cost) exceeds 0",
+    "n_bootstrap": 10000
+  },
+  "verdicts": {
+    "NULL-ROBUST": "No confirmed landscape flip at any budget on any backbone, and no confirmed budget shift. Phase 1's null survives the stress axes 7.4 names. Write up C1 as a bounded negative result: the bound is the grid in this pre-registration.",
+    "BALANCE-SHIFTS": "No landscape flip, but the winning setting moves with BUDGET by more than seed variance. Exploration pressure should be set from the budget, not the landscape. This bounds the Phase 1 null rather than overturning it.",
+    "BUDGET-CONDITIONAL": "A landscape flip is confirmed at a budget OTHER than 1000. H0 survives outside the design point Phases 0-2 tested; the follow-up is named by the budget at which it appears.",
+    "REPLICATION-CONFLICT": "A landscape flip is confirmed at budget 1000 on a backbone Phase 1 also ran, contradicting Phase 1's NULL at its own design point. Report the conflict; do NOT adjudicate it from this phase's data.",
+    "REFUSED": "A gate failed -- the sklearn tripwire, the pre-registration ordering check, the truncation-equivalence proof, or sweep completeness. No verdict is reported."
+  },
+  "declared_modal_outcome": "NULL-ROBUST",
+  "declared_modal_rationale": "Phase 0 returned PARTIAL and Phase 1 NULL on the same contrast, and Phase 1 measured graph_ga as having no landscape dependence at all. The prior that four budgets revive it is low. Declared so that NULL-ROBUST reads as a confirmation and anything else reads as a surprise.",
+  "prohibited": [
+    "Adding, dropping or re-ordering budgets, probe lengths, oracles, settings, seeds or backbones after seeing any Phase 3 AUC.",
+    "Changing min_pairs, replication_rate, alpha, the BH q, n_bootstrap, the primary feature or its direction -- every one is a Phase 0/1 frozen value.",
+    "Reporting a verdict while any declared axis is unrun. An unrun axis is reported as unrun, never as a null.",
+    "Re-using the Phase 3 Pareto-selection draft's artifacts as evidence here. Different hypothesis, different rule, superseded."
+  ],
+  "limitations_declared_in_advance": [
+    "L1 -- the 8 oracles all appeared in Phases 0-2. Nothing here is held out from the project, only from this phase's diagnostic fit.",
+    "L2 -- budget truncation is exact for AUC but the RUN still terminated at 2000. A generator that adapts its own schedule to a declared budget would not be measurable this way. graph_ga and reinvent do not.",
+    "L3 -- the budget-flip test ignores the pairing across truncations and is therefore conservative.",
+    "L4 -- no docking oracle. Proposal 7.4 also names a held-out docking-style oracle; it is not in this grid and is reported as NOT RUN.",
+    "L5 -- runs are not individually reproducible under a thread pool (Phase 2's finding: set_all_seeds seeds process-global RNGs). Distributional results are sound; cell-level provenance is not.",
+    "L6 -- four of the fourteen pre-registered diagnostic features (the quantile gaps) cannot be computed, because phase0_lib.compute_diagnostics does not return the raw reward vector phase1_lib.quantile_features needs. The same four were degenerate in Phase 1. The feature list is kept intact and hashed as declared; the four are reported as degenerate every time rather than quietly dropped from the list."
+  ],
+  "_sha256": "e2f86a59369412622d94776aff2621c01bb1bd4d14bdc22b942bdf8822e86c75"
+}

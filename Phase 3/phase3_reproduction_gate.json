@@ -1,0 +1,16 @@
+{
+  "components_sha256": "88e9c33ce6b2dca11cf2af25b8492cf3161d83d52bcc540304badb3e25cbc899",
+  "enough": true,
+  "excluded": {},
+  "surviving": [
+    "amlodipine_mpo",
+    "fexofenadine_mpo",
+    "median1",
+    "median2",
+    "osimertinib_mpo",
+    "perindopril_mpo",
+    "ranolazine_mpo",
+    "sitagliptin_mpo",
+    "zaleplon_mpo"
+  ]
+}

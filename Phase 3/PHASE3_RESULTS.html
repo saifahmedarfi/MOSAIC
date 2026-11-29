@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Phase 3 - Pareto-Front Selection: Results</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="_report.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Phase 3 - Pareto-Front Selection: Results</h1>
+</header>
+<h1
+id="phase-3--pareto-front-selection-vs-scalarized-selection-results">Phase
+3 — Pareto-Front Selection vs Scalarized Selection: Results</h1>
+<p><em>Generated 2026-11-23 03:31:40 by
+<code>Phase 3/analysis/phase3_report.py</code>. Every number below is
+read from <code>phase3_analysis.json</code>; nothing is recomputed in
+this script.</em></p>
+<h2 id="status-incomplete">Status: incomplete</h2>
+<p>This phase did not run to a verdict. What blocked it, verbatim from
+the analysis output:</p>
+<ul>
+<li>no Phase 3 records on disk: Stage B has not run</li>
+<li>arms absent from the records: anchor, control, treatment -- the
+criteria that need them cannot be evaluated</li>
+</ul>
+<h2 id="1-what-exists">1. What exists</h2>
+<ul>
+<li>records on disk: <strong>0</strong> (0 ok, 0 error)</li>
+<li>rows in the analysis frame: <strong>0</strong></li>
+<li>arms present: none</li>
+<li><span class="missing">arms missing: anchor, control,
+treatment</span></li>
+<li>oracles present: 0</li>
+</ul>
+<h2 id="2-the-pre-registered-rule">2. The pre-registered rule</h2>
+<table>
+<thead>
+<tr>
+<th>field</th>
+<th>value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>status</code></td>
+<td>unfrozen</td>
+</tr>
+<tr>
+<td><code>sha256</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td><code>delta_p</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td><code>eps_q</code></td>
+<td>0.14</td>
+</tr>
+<tr>
+<td><code>seeds</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td><code>budget</code></td>
+<td>1000</td>
+</tr>
+<tr>
+<td><code>setting</code></td>
+<td>explore_mid</td>
+</tr>
+<tr>
+<td><code>declared_modal_outcome</code></td>
+<td>PARETO-TRADES</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>The pre-registration is <strong>unfrozen</strong>. A Stage B result
+is only interpretable against a frozen rule committed before the runs
+existed.</p>
+</blockquote>
+<p>Metrics: <code>auc_top10</code>, <code>hypervolume</code>,
+<code>front_size</code> (sha256 <code>23da90ebdbd78706...</code>), F
+bound ±0.25, n_boot 10000.</p>
+<h2 id="3-gates">3. Gates</h2>
+<p>Reproduction gate: <strong>9 oracle(s) surviving</strong>,
+<code>enough=True</code>, components sha256
+<code>88e9c33ce6b2dca1...</code></p>
+<p>Surviving: <code>amlodipine_mpo</code>,
+<code>fexofenadine_mpo</code>, <code>median1</code>,
+<code>median2</code>, <code>osimertinib_mpo</code>,
+<code>perindopril_mpo</code>, <code>ranolazine_mpo</code>,
+<code>sitagliptin_mpo</code>, <code>zaleplon_mpo</code></p>
+<h2 id="4-stage-a--the-pilot">4. Stage A — the pilot</h2>
+<table>
+<thead>
+<tr>
+<th>field</th>
+<th>value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>resolvable</code></td>
+<td>False</td>
+</tr>
+<tr>
+<td><code>exploratory</code></td>
+<td>True</td>
+</tr>
+<tr>
+<td><code>delta_p</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td><code>seeds</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td><code>seed_ruling</code></td>
+<td>UNRESOLVABLE: candidate delta_P=0.019 falls below the resolution
+floor 0.14; no margin is testable at 95%</td>
+</tr>
+</tbody>
+</table>
+<p><code>eps_q</code> is fixed by spec section 6.2 and is
+<strong>not</strong> a pilot output.</p>
+<h2 id="5-criteria">5. Criteria</h2>
+<h3 id="criterion-f--reimplementation-fidelity-halting">Criterion F —
+reimplementation fidelity (halting)</h3>
+<p><span class="missing">Not evaluated</span> — needs
+<code>anchor</code> and <code>control</code> rows.</p>
+<h3 id="criterion-p--hypervolume-treatment--control--delta_p">Criterion
+P — hypervolume: treatment − control ≥ delta_p</h3>
+<p><span class="missing">Not evaluated.</span></p>
+<h3 id="criterion-q--auc_top10-control--treatment--eps_q">Criterion Q —
+auc_top10: control − treatment ≤ eps_q</h3>
+<p><span class="missing">Not evaluated.</span></p>
+<h2 id="6-verdict">6. Verdict</h2>
+<p><span class="missing">No verdict.</span> A verdict needs Stage B rows
+for all three arms and a frozen <code>delta_p</code>. Reporting one
+without those would be reporting a number no command produced.</p>
+<h2 id="9-figures">9. Figures</h2>
+<p><span class="missing">No figures.</span> Run
+<code>phase3_figures.py</code>.</p>
+<h2 id="10-data-tables">10. Data tables</h2>
+<p><span class="missing">No CSVs.</span> Run
+<code>phase3_analysis.py</code>.</p>
+<h2 id="11-environment">11. Environment</h2>
+<table>
+<thead>
+<tr>
+<th>component</th>
+<th>version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>python</td>
+<td>3.11.18</td>
+</tr>
+<tr>
+<td>platform</td>
+<td>Windows-10-10.0.26300-SP0</td>
+</tr>
+<tr>
+<td>numpy</td>
+<td>1.26.4</td>
+</tr>
+<tr>
+<td>pandas</td>
+<td>3.0.6</td>
+</tr>
+<tr>
+<td>sklearn</td>
+<td>1.2.2</td>
+</tr>
+</tbody>
+</table>
+<h2 id="appendix--artifact-inventory">Appendix — artifact inventory</h2>
+<table>
+<thead>
+<tr>
+<th>file</th>
+<th>size</th>
+<th>sha256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Phase 3/phase3_analysis.json</code></td>
+<td>2.6 KB</td>
+<td><code>d3d9f9990544e82e...</code></td>
+</tr>
+<tr>
+<td><code>Phase 3/phase3_pilot.json</code></td>
+<td>920 B</td>
+<td><code>faddcf7198704104...</code></td>
+</tr>
+<tr>
+<td><code>Phase 3/phase3_reproduction_gate.json</code></td>
+<td>354 B</td>
+<td><code>215795f6473cded7...</code></td>
+</tr>
+<tr>
+<td><code>Phase 3/PHASE3_RESULTS.md</code></td>
+<td>3.0 KB</td>
+<td><code>731c78689fd4f437...</code></td>
+</tr>
+<tr>
+<td><code>logs/phase3_pilot_20261123_023743.log</code></td>
+<td>772 B</td>
+<td>run log</td>
+</tr>
+<tr>
+<td><code>logs/phase3_pilot_20261123_025936.log</code></td>
+<td>1.7 KB</td>
+<td>run log</td>
+</tr>
+<tr>
+<td><code>logs/phase3_pilot_20261123_031653.log</code></td>
+<td>4.2 KB</td>
+<td>run log</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>
