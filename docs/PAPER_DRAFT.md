@@ -12,7 +12,7 @@ Methods for sample-efficient molecular optimization are routinely ranked by the 
 top-10 curve (AUC-top-10) at a fixed oracle budget, and it is widely assumed that the best
 exploration setting depends on the fitness landscape of the task. We tested that assumption
 directly, under a decision rule frozen as JSON with a SHA-256 digest and committed before any run
-existed, across five studies and 1,266 optimization runs. The assumption did not survive: the
+existed, across five pre-registered studies and 1,266 optimization runs, and we then built the controller the proposal proposed and measured what it was worth. The assumption did not survive: the
 winning-setting flip observed in a pilot did not generalise (`NULL`), and a follow-up asking whether
 the null was a measurement artefact returned no verdict because its own gate was unsatisfiable
 (`REFUSED`). A third follow-up halted before its sweep when the effect it sought fell below its
@@ -148,15 +148,16 @@ colliding numbering; the mapping, and what each study does and does not satisfy,
 | 3 | `Phase 2/` | — | not in the proposal; metric sensitivity |
 | 4 | `Phase 3/` | — | not in the proposal; Pareto-front selection |
 | 5 | `Phase 3/` (stress) | **§7.4** (transfer, sensitivity) | yes, except the docking oracle, reported NOT RUN |
-| — | — | **§7.3, the controller** | **never built** — gated on a `GO` that never came. Study 5 bounds its value instead |
+| — | — | **§7.3, the controller** | not built inside the chain — gated on a `GO` that never came. Built and measured as exploratory work in §5c |
 
 Two separate studies carry the name "Phase 3" in the repository: the Pareto-selection study
 (Study 4) and the stress-and-generality study (Study 5). They have different pre-registrations,
 different criteria and different outcomes, and we keep them apart throughout.
 
-We state §7.3 plainly because it was the proposal's actual thesis. No controller was built. What
-Study 5 provides instead is a **measured bound on what one could have been worth**, which is a
-stronger negative than an untested hypothesis — see §5b.
+We state §7.3 plainly because it was the proposal's actual thesis. No controller was built
+*inside the chain*, because the chain never produced the `GO` that gated it. Study 5 bounds what
+one could have been worth (§5b), and §5c then builds one and measures it directly. That follow-up
+is explicitly outside the pre-registered chain and overturns nothing in it.
 
 **Study 1** found a flip, but in one backbone and on two oracles that shared a single landscape
 cluster. Its own write-up calls this thin.
@@ -274,6 +275,52 @@ any fixed or conditional choice that ignores budget.
 the 0.95 replication requirement, α, the BH q, `n_boot`, the primary feature and its direction. A
 stress test whose thresholds are chosen after seeing the stress is not a stress test.)*
 
+## 5c The controller, built and measured
+
+*(Exploratory, outside the pre-registered chain, against a rule frozen and committed before any
+result existed — `sha256 33d74be5…`. It reaches its own verdict and overturns nothing above.)*
+
+§5b bounds the controller from above. This builds it. Four controller families — nearest training
+oracle in diagnostic space, a depth-2 tree, the project's pre-registered `gini` rule, and a
+cluster-tag vote — are fit on seven oracles and applied to the eighth, rotated over all eight, for
+both backbones. Against them: each fixed setting, the best fixed setting chosen on the training
+oracles, a uniform-random policy, an online explore-then-commit bandit, and the unachievable
+per-oracle ceiling.
+
+The evaluation is **exact rather than estimated**. Study 5's design is a complete factorial — all
+three settings were run for every (oracle, backbone, budget, seed) — so a policy's counterfactual
+choice has a recorded outcome. No off-policy correction, no simulation, and no new oracle calls.
+
+![Gross and net controller performance, and the budget trend](../figures_final/fig5_controller.png)
+
+**Figure 5.** Left: at the reference point, each policy's gain over the best fixed setting with the
+probe free (dot) and net of it (×). Right: the best net gain at the cheapest probe, against budget.
+
+**The controller works, and cannot be afforded.** Conditioning beats the best fixed setting by
++0.0009 to +0.0088 AUC when the diagnostic is free, and in **40 of 160** grid cells that gross gain
+has an interval separated from zero. The probe costs 0.055 and 0.068 at the reference point. Net of
+it, **0 of 160 cells** clear zero. The prize is real and the price is about ten times larger.
+
+Three things in the detail matter more than the headline:
+
+- **An online bandit beats every landscape-conditional controller.** On `graph_ga` it gains +0.0088
+  gross with 6/8 hits, the best of any policy, using no landscape features at all — it simply tries
+  the three settings briefly on the task in front of it. The promising direction is adapting
+  *online from the optimization*, not paying separately to characterise the landscape first.
+- **The project's own pre-registered `gini` rule is the worst controller on `graph_ga`** — 1/8 hits,
+  negative even before the probe is paid for. The diagnostic the proposal named is the one that
+  fails hardest, consistent with §5b measuring it below chance.
+- **The ceiling is tiny.** Perfect per-oracle choice, unachievable, is worth only +0.0102 and
+  +0.0083 over a single fixed setting. Every policy competes for about one AUC point in a hundred.
+
+The net penalty does shrink as budget grows — `graph_ga`'s best net runs −0.047 (B=250) to −0.0019
+(B=2,000) at the cheapest probe, since a fixed probe amortises over a longer run. We do not
+extrapolate past the grid, and the grid stops at 2,000 against PMO's cap of 10,000. That is the one
+direction in which this answer could change.
+
+We declared `CONTROLLER-NEGATIVE` in advance and the result was `CONTROLLER-FREE-POSITIVE`. **The
+prediction missed**, and we report the miss rather than rounding toward it.
+
 ## 6 Why adding seeds cannot help
 
 The natural response is more seeds. It does not work, and the reason is measurable.
@@ -375,6 +422,12 @@ survives the pre-fix ones is untested.
 14. **Study 5's internal rule digest is not reproducible** from this repository: the code defining
     its rule is absent, so the rule text cannot be checked against its own `_sha256`. The rule
     file and all 15 data artefacts do match the hashes in the report's inventory.
+15. **§5c is exploratory and was not blind.** Its rule was frozen and committed before any of its
+    results existed, which prevents drift afterwards, but the author had already seen Study 5 when
+    writing it. It reaches its own verdict and bears on nothing in the chain.
+16. **§5c rests on eight oracles evaluated offline.** The map is fit on seven and tested on one,
+    eight times; with n = 8 a single oracle moves the intervals. Its probe cost is Study 5's model
+    reused, interpolated off the measured grid and flagged where so.
 
 ## 10 Conclusion
 
@@ -383,10 +436,16 @@ instrument the field uses to rank methods does not discriminate between them at 
 uses, while a metric it does not rank by discriminates clearly — and that the limiting uncertainty
 lives between tasks, where the usual remedy of more random seeds cannot reach.
 
+We then built the controller the premise was meant to justify and measured it. It works, by about
+one AUC point in a hundred, and the probe that feeds it costs ten times that. A negative result
+about an idea nobody built is weak; a measured price on an idea that does work is not. The policy
+that did best used no landscape features at all — it tried the settings on the task in front of it.
+
 The practical recommendations are narrow and concrete. Report intervals, not ranks. Expect
 between-task heterogeneity to dominate, and spend on tasks rather than seeds. Pin oracle versions
-and state them. And where a result must be trusted, make the pre-registration refuse, rather than
-asking the author to.
+and state them. If you want to adapt exploration, adapt it online from the run rather than paying
+a separate budget to characterise the landscape first. And where a result must be trusted, make the
+pre-registration refuse, rather than asking the author to.
 
 ---
 
@@ -396,7 +455,9 @@ Every number above is reproduced from committed artefacts. §5–§6 are reprodu
 `MOSAIC_final_analysis.ipynb`. Study 4's pilot numbers are read from `Phase 3/phase3_pilot.json`
 and Study 5's from `Phase 3/phase3_stress_viability.csv`,
 `phase3_stress_failure_diagnostic_misses.csv` and `phase3_stress_failure_winner_instability.csv`,
-all of which match the hashes their reports' inventories give. The earlier PDF transcription
+all of which match the hashes their reports' inventories give. §5c is reproduced by `Controller/run_controller_eval.py` and
+`run_controller_grid.py`, which verify the frozen rule's digest and refuse on mismatch; its full
+write-up is `Controller/CONTROLLER_RESULTS.md`. The earlier PDF transcription
 (`Phase 3/PHASE3_RESULTS-TRANSCRIBED.md`) is retained only as a record; nothing depends on it. Supporting records: `docs/NOVELTY_CHECK.md` (literature
 and the PR #171 verification), `BRS/BUILDER_CHECK_FINDINGS.md` (the abandoned study),
 `Phase 2/PHASE2_RESOLUTION_REANALYSIS.md` (§5).
