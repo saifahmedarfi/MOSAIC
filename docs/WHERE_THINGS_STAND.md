@@ -156,10 +156,21 @@ frozen rule says so in writing.
 
 ### 3.2 Two backbones need a lot more compute
 
-| backbone | why | where |
+| backbone | measured cost here | verdict |
 |---|---|---|
-| `reinvent`, `augmented_memory` | CPU-only here; ~12 min per run at 10,000 calls, so ~4 hours each at 7 workers | runnable here, just slow |
+| `reinvent` | **1,327 s per run** at 10,000 calls (measured, not estimated) | runnable, but 135 runs ≈ **7 hours** at 7 workers |
+| `augmented_memory` | **1,347 s per run** at 10,000 calls | same, ≈ **7 hours** |
 | `genetic_gfn` | trains a GFlowNet; not affordable without a GPU | `Ladder/remote/` |
+
+Those two language-model backbones are roughly **5× slower per run** than the
+genetic algorithms (graph_ga runs 184–322 s when the machine is not otherwise
+busy). Together they are about 14 hours of wall clock on this machine, so they
+are left for an unattended run rather than done here:
+
+```bash
+python Ladder/run_ladder.py --backbones reinvent --workers 7
+python Ladder/run_ladder.py --backbones augmented_memory --workers 7
+```
 
 `Ladder/remote/` is a complete hand-off: environment file, exact setup steps
 (including the two PyTDC fixes this project always needs), a `--check-only` mode
