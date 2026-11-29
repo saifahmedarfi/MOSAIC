@@ -509,7 +509,26 @@ def main() -> int:
     print(f"rule verified  sha256 {rule['_sha256'][:16]}")
     df, status = load_cells(rule)
     if df.empty:
-        print("REFUSED: no Study 6 records on disk. Run Ladder/run_ladder.py first.")
+        # Two very different situations, and they must not print the same thing.
+        if status["backbones_incomplete_and_EXCLUDED"]:
+            print("REFUSED: records exist, but no backbone has a COMPLETE grid, so "
+                  "there is nothing a criterion can be evaluated on.")
+            for bb, d in sorted(status["backbones_incomplete_and_EXCLUDED"].items()):
+                print(f"  {bb}: {d['rows_present']} of {d['rows_expected']} rows "
+                      f"({d['rows_present'] / d['rows_expected']:.1%})")
+            print("  The sweep is resume-safe: re-run Ladder/run_ladder.py to continue.")
+        else:
+            print("REFUSED: no Study 6 records on disk. Run Ladder/run_ladder.py first.")
+        OUT_JSON.write_text(json.dumps({
+            "prereg_sha256": rule["_sha256"],
+            "declared_modal_outcome": rule["declared_modal_outcome"],
+            "sweep_status": status,
+            "verdict": {"verdict": "REFUSED",
+                        "why": "no backbone has a complete grid",
+                        "notes": []},
+            "matched_declared": False,
+        }, indent=2, default=str) + "\n")
+        print(f"wrote {OUT_JSON.relative_to(ROOT)} (status only)")
         return 2
     print(f"cells: {len(df)} rows  |  backbones present {status['backbones_present']}  "
           f"absent {status['backbones_absent']}")

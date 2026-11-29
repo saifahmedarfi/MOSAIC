@@ -137,3 +137,46 @@ fewer backbones, and it says so.
   selector will win — only that the ceiling leaves room for one.
 - `genetic_gfn` needs a GPU and was declared NOT RUN here **before any result
   existed**. See `remote/`.
+
+---
+
+## Why this is not the study that was already rejected
+
+A budget-ladder study **was** designed in this project before — `BRS/`, 4,914
+runs, ~44 cluster-hours — and was **abandoned at design review** before any run
+(commit `b63efd1`). Its draft pre-registration is kept with its hash stripped so
+it cannot pass a verify. Repeating a rejected design would be worse than not
+running one at all, so here is the comparison, defect by defect.
+
+| # | The builder check's finding on `BRS/` | Study 6 |
+|---|---|---|
+| 1 | Criterion R had ~0 power: the power figure was computed for *"point estimate beats the floor"* and attached to a criterion written as *"confidence interval beats the floor"*. 80% power needed ~247 seeds. | **Does not reuse that criterion.** C_RES is an ordinary signed paired contrast with an oracle-bootstrap CI, not a comparison of an interval against a floor. Study 6 makes **no 80% power claim for C_RES** — see the note below, which matters. |
+| 2 | The floor formula omitted between-oracle variance, ~86% of the total, which does not shrink with seeds. | **Fixed by construction, and made the point.** `MDD(n,m) = (z+z)·√((σ²_oracle + σ²_seed/m)/n)` has the between-oracle term in it, and C_FLOOR reports the `m→∞` limit explicitly. |
+| 3 | The floor was the wrong critical value for a max-minus-min range over three arms: simulated false-positive rate **22.5%** where it implied 5%. | **No range statistic anywhere.** C_RES uses the three *signed pairwise* contrasts with Holm correction — the same fix `PHASE2_RESOLUTION_REANALYSIS.md` adopted. |
+| 4 | `novelty` was degenerate: 376/405 runs exactly 1.0, SD 0 on 8 of 9 oracles. | **`novelty` is not used.** The primary metric is `auc_top10` and nothing else gates a criterion. |
+| 5 | Two provenance claims were false, and 468 of 702 paid runs were aimed at oracles measured at zero divergence. | The one provenance claim this rule makes — that its nine oracles are the reproduction gate's survivors — **was verified against `Phase 3/phase3_reproduction_gate.json` before freezing**: identical sets, `excluded` is `{}`. No runs are aimed at the isomer oracles. |
+
+### The deeper difference: what the compute is spent on
+
+`BRS/` tried to **buy resolution with seeds** — 78 of them, 4,914 runs. That
+cannot work, and finding #2 is why: seeds only touch `σ²_seed/m`, and the
+between-oracle term is ~86% of the variance. Raising 15 seeds to 78 narrows the
+interval by about **6%**.
+
+Study 6 **accepts the floor instead of fighting it**, and spends its compute on
+the axis the earlier design never varied: the **budget curve**. It needs
+5 seeds, not 78, and **270 runs rather than 4,914**, because
+
+- the ladder's six budgets come from one run each by exact truncation, and
+- the goal is not to push a contrast across the floor but to **measure the
+  floor and the curve**, which is what the Probe-Payoff Inequality consumes.
+
+> [!IMPORTANT]
+> **C_RES is low-powered by construction, and that is not a defect here — but it
+> does change how its result may be reported.** A null from an underpowered test
+> is weak evidence on its own. What makes Study 6's null informative is that
+> C_FLOOR *quantifies* the power: it reports, for every contrast, the smallest
+> difference that was detectable and the number of oracles that would be needed.
+> So the claim is never "we found nothing". It is **"nothing above this
+> measured threshold was detectable, and here is the threshold"** — which is a
+> statement about the benchmark, and is the contribution.

@@ -321,6 +321,97 @@ direction in which this answer could change.
 We declared `CONTROLLER-NEGATIVE` in advance and the result was `CONTROLLER-FREE-POSITIVE`. **The
 prediction missed**, and we report the miss rather than rounding toward it.
 
+## 5d The Probe-Payoff Inequality
+
+§5c measured one controller on one grid. The obvious objection is that a better controller, or a
+bigger budget, would change the answer. This section derives the condition under which **no**
+controller can change it, and §5e tests that condition against a budget ladder run to PMO's
+official 10,000 oracle calls.
+
+### 5d.1 The decomposition
+
+Fix a budget `B`. A *selector* is any procedure that spends `p` oracle calls on a probe, reads
+something off it, chooses a setting, and optimizes with the remaining `B − p`. The probe is paid in
+the **same currency** the method is scored in. This is what separates the molecular-optimization
+setting from per-instance algorithm selection in continuous black-box optimization, where feature
+cost is usually wall-clock and the evaluation budget is untouched. (It is not unprecedented:
+[2605.04954] deducts feature cost from the same budget and finds selection survives a probe worth
+25% of it — the opposite sign to our §5c, which is itself a finding.)
+
+Write `A_fix(B)` for the expected score of the best single fixed setting and `A_sel(B)` for the
+selector's, both at optimization budget `B`. Then, identically,
+
+> `Net(B,p) = A_sel(B−p) − A_fix(B) = G(B−p) − D(B,p)`
+
+where `G(B′) = A_sel(B′) − A_fix(B′)` is the **gross gain** at the budget actually available for
+optimization, and
+
+> `D(B,p) = A_fix(B) − A_fix(B−p) ≥ 0`
+
+is the **displacement cost**: the score given up by handing `p` calls to the probe instead of the
+optimizer. So a selector pays if and only if `G(B−p) > D(B,p)`.
+
+### 5d.2 The condition that binds every selector
+
+Let `G*(B)` be the **hindsight ceiling** — the gain from choosing the best setting *per oracle*
+knowing the answer in advance. Every selector obeys `G ≤ G*`, since no rule beats knowing. Hence:
+
+> **(PPI)** If `G*(B−p) ≤ D(B,p)`, then no selector whatsoever can pay at `(B,p)` — however it is
+> built, whatever features it reads, however much data it is trained on.
+
+The content is in what the two sides require. `D` is a property of the **budget curve of one fixed
+setting**. `G*` is read off the **same factorial sweep** with hindsight. Neither needs a selector to
+exist. A direction can therefore be ruled out at the cost of a ladder sweep, *before* anyone builds
+a model — which is the opposite of the field's usual order of operations.
+
+The inequality is **necessary, not sufficient**. `G* > D` does not promise a win; it says only that
+the ceiling leaves room for one.
+
+### 5d.3 Why a larger budget need not help
+
+Suppose the budget curve is logarithmic, `A(B) = α + β·ln B`. Then `D(B,p) = β·ln(B/(B−p))`, and the
+two natural probe policies behave in opposite ways:
+
+| probe policy | displacement cost | behaviour as `B` grows |
+|---|---|---|
+| absolute, `p` fixed | `≈ β·p/B` | **falls**, as `1/B` |
+| proportional, `p = ρB` | `β·ln(1/(1−ρ))` | **constant at every budget** |
+
+Characterising a landscape requires a fixed *fraction* of a run, not a fixed number of calls, since
+what a probe can resolve scales with how far the optimizer has travelled. Under log growth, then,
+the standard hope — *"it will pay off at the real budget"* — is **false by construction**. Scaling
+`B` leaves the proportional probe's price exactly where it was. The only escape is for `G*` to widen
+with budget, and §5e measures whether it does.
+
+Note also that `β` cancels: dividing through, a proportional probe can pay only if the ceiling,
+expressed in units of the curve's own log-slope, exceeds `ln(1/(1−ρ))`.
+
+This also explains, rather than explains away, the one loose end in §5c: `graph_ga`'s net penalty
+did shrink from −0.047 at `B`=250 to −0.0019 at `B`=2,000. That grid held the probe at a **fixed
+number of calls**, which is precisely the case the table above says decays as `β·p/B`. It is the
+absolute-probe row, not evidence that selection becomes viable.
+
+### 5d.4 The resolution floor
+
+The same apparatus gives the benchmark-design result. With `n` oracles, `m` seeds, and the oracle as
+the unit of analysis, the variance of a paired contrast is `(σ²_O + σ²_S/m)/n`, so
+
+> `MDD(n,m) = (z_{1−α/2} + z_{1−γ})·√((σ²_O + σ²_S/m)/n)`,  and  `MDD_floor(n) = (z_{1−α/2} + z_{1−γ})·σ_O/√n`
+
+the second being the `m → ∞` limit. **No number of seeds detects a difference below
+`MDD_floor(n)`**; seeds buy down only the `σ²_S/m` term. A fixed-budget benchmark's resolution is
+set by how many *tasks* it carries, not how many times each is repeated — so the standard response
+to a noisy benchmark result, *run more seeds*, cannot work below the floor. Inverting gives the
+oracle count a claimed gap would need: `n_required(δ) = ((z+z)·σ_O/δ)²`.
+
+This turns §6's empirical observation into a design rule, and it is why the abandoned
+seed-scaling study of §6 could not have succeeded even if it had been run.
+
+Variance decomposition for ML benchmarks is not new — Bouthillier et al. is the direct prior art,
+and minimum-detectable-effect reasoning is standard. What is new here is the instantiation: the
+floor of a *fixed-oracle-budget* benchmark, and its consequence for the seeds-versus-tasks choice
+that every such benchmark makes implicitly.
+
 ## 6 Why adding seeds cannot help
 
 The natural response is more seeds. It does not work, and the reason is measurable.
