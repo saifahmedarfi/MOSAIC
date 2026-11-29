@@ -28,17 +28,20 @@ almost certainly will — a double-blind submission is de-anonymised twice over:
 and by the repository URL itself.
 
 **Both files are on the project's never-modify list, so this cannot be fixed by editing them.**
-The options that do not touch them:
 
-1. **Make the repository private until the decision comes back, then make it public.** Recommended.
-   One action, reversible, costs nothing, and solves the URL problem as well as the file problem.
-   Reviewers who need the code get it through the venue's supplementary-material upload.
-2. Submit to a venue that is not double-blind. A real option, but it should be a positioning
-   decision, not a consequence of this.
-3. Publish a separate anonymised mirror under a neutral account, and cite that. More work, and the
-   commit history still has to be scrubbed.
+**The decision taken: the repository stays public.** What makes that safe is that the paper must
+not point at it.
 
-Option 1 unless there is a reason not to.
+- [ ] **No repository URL anywhere in the submitted manuscript** — no link, no footnote, no "code
+      available at", not in the abstract, not in a figure caption.
+- [ ] **Code goes in as supplementary material** through the venue's own upload, which is not part
+      of the blinded PDF. Reviewers get everything.
+- [ ] Add the link to the camera-ready **after** the decision, not before.
+
+A public repository that merely exists is normally tolerated, on the same footing as a preprint;
+what breaks the blind is the paper handing reviewers the link. Confirm the exact wording in the
+venue's own policy when the call for papers opens, since this is the one item here that depends on
+a rule we do not control.
 
 **Also check:** the acknowledgements, funding and author blocks of the paper itself, and the PDF
 metadata of anything uploaded. `docs/PAPER_DRAFT.md` currently carries no author line — that is
@@ -46,15 +49,19 @@ deliberate; add it only to the camera-ready.
 
 ---
 
-## 2. Verifiability — Study 4's row is not yet independently checkable
+## 2. Verifiability — resolved
 
-§4 of `docs/PAPER_DRAFT.md` reports Study 4 from `Phase 3/PHASE3_RESULTS-TRANSCRIBED.md`, a
-transcription of a PDF whose eight underlying run artefacts are **not in this repository**. Every
-other number in the paper reproduces from committed data via `MOSAIC_final_analysis.ipynb`.
+Study 4's and Study 5's artefacts are now committed and hash-verified against their own reports'
+inventories (15/15 for Study 5, 3/3 JSONs for Study 4, plus the rule file itself). Every number in
+the paper now reads from committed data.
 
-Until those artefacts are retrieved, that row is on the author's word alone. The commands are in
-`docs/RUN_LIST.md`, Block 2. Do not submit without either retrieving them or marking the row as
-transcribed in the paper's own text.
+Two residual gaps, neither load-bearing:
+
+- The three Study 4 pilot logs did not come across. Nothing in the paper depends on them.
+- Study 5's internal rule digest cannot be recomputed here, because the code that defines its rule
+  is not in the repository. The rule file and all data artefacts do match their inventory hashes.
+  Recorded as threat 14 rather than smoothed over.
+
 
 ---
 
@@ -62,11 +69,13 @@ transcribed in the paper's own text.
 
 Carried from `docs/PAPER_DRAFT.md` § "Open before submission":
 
-- [ ] Retrieve Study 4's eight run artefacts (`docs/RUN_LIST.md` Block 2).
+- [x] Study 4's and Study 5's artefacts retrieved, hash-verified and committed.
 - [ ] Run the PR #171 comparison on optimizer-produced molecules, not only the ZINC starting pool
       (`docs/RUN_LIST.md` Block 1b). The current §8 result is on the starting pool, and says so.
 - [ ] Regenerate `Phase 2/PHASE2_RESULTS.pdf` from its corrected source. The existing PDF is
       untracked on purpose: it carries a retracted 9-of-9 claim.
+- [ ] Retrieve the three Study 4 pilot logs (`logs/phase3_pilot_*.log`). Optional — nothing in
+      the paper depends on them, and `.gitignore` will silently skip them, so they need `git add -f`.
 - [x] Study numbering decided — Study 1–4, with the proposal mapping table in `docs/PAPER_DRAFT.md` §4.
 
 ---

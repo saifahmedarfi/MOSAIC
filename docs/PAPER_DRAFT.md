@@ -12,7 +12,7 @@ Methods for sample-efficient molecular optimization are routinely ranked by the 
 top-10 curve (AUC-top-10) at a fixed oracle budget, and it is widely assumed that the best
 exploration setting depends on the fitness landscape of the task. We tested that assumption
 directly, under a decision rule frozen as JSON with a SHA-256 digest and committed before any run
-existed, across four studies and 1,026 optimization runs. The assumption did not survive: the
+existed, across five studies and 1,266 optimization runs. The assumption did not survive: the
 winning-setting flip observed in a pilot did not generalise (`NULL`), and a follow-up asking whether
 the null was a measurement artefact returned no verdict because its own gate was unsatisfiable
 (`REFUSED`). A third follow-up halted before its sweep when the effect it sought fell below its
@@ -58,7 +58,7 @@ data already collected.
 
 **Contributions.**
 
-1. A four-study pre-registered falsification of landscape-conditional exploration, with the rule
+1. A five-study pre-registered falsification of landscape-conditional exploration, with the rule
    hash-verified and committed before any run, and the ordering provable from commit timestamps.
 2. Evidence that **AUC-top-10 does not discriminate** between three standard optimizers at 1,000
    oracle calls, while a diversity metric does — with intervals and multiplicity control, which the
@@ -128,7 +128,7 @@ construction — a mistake present in an earlier internal implementation, which 
 easy to make. The confidence-interval denominator is the number of bootstrap draws, not the number
 that scored; renormalising on scored draws turns a missing-data run into a decisive one.
 
-## 4 The four studies
+## 4 The five studies
 
 | study | question | verdict | runs |
 |---|---|---|---|
@@ -136,6 +136,7 @@ that scored; renormalising on scored draws turns a missing-data run into a decis
 | 2 | does the flip generalise at 23 oracles? | **`NULL`** | 405/405 |
 | 3 | is the null a measurement ceiling? | `REFUSED` | 405/405 |
 | 4 | does a second metric break the ceiling? | **no verdict** | 0 |
+| 5 | does the null hold across budget and probe length? | **`NULL-ROBUST`** | 240/240 |
 
 These are *our* numbers, not the proposal's. The repository directories carry an earlier,
 colliding numbering; the mapping, and what each study does and does not satisfy, is this:
@@ -146,11 +147,16 @@ colliding numbering; the mapping, and what each study does and does not satisfy,
 | 2 | `Phase 1/` | §7.2 (23 oracles) | partly — the two additional backbones were never added |
 | 3 | `Phase 2/` | — | not in the proposal; metric sensitivity |
 | 4 | `Phase 3/` | — | not in the proposal; Pareto-front selection |
-| — | — | **§7.3, the controller** | **never built** — it was gated on a `GO` that never came |
-| — | — | §7.4 (transfer, docking, sensitivity) | never built |
+| 5 | `Phase 3/` (stress) | **§7.4** (transfer, sensitivity) | yes, except the docking oracle, reported NOT RUN |
+| — | — | **§7.3, the controller** | **never built** — gated on a `GO` that never came. Study 5 bounds its value instead |
 
-We state this plainly because §7.3 was the proposal's actual thesis. The verdict chain closed it
-off before it could be opened, and nothing below should be read as evidence about a controller.
+Two separate studies carry the name "Phase 3" in the repository: the Pareto-selection study
+(Study 4) and the stress-and-generality study (Study 5). They have different pre-registrations,
+different criteria and different outcomes, and we keep them apart throughout.
+
+We state §7.3 plainly because it was the proposal's actual thesis. No controller was built. What
+Study 5 provides instead is a **measured bound on what one could have been worth**, which is a
+stronger negative than an untested hypothesis — see §5b.
 
 **Study 1** found a flip, but in one backbone and on two oracles that shared a single landscape
 cluster. Its own write-up calls this thin.
@@ -169,8 +175,20 @@ process-global. The gate was unsatisfiable by construction — the second such c
 refusal was obeyed rather than worked around.
 
 **Study 4** proposed hypervolume as the discriminating metric. Its pilot returned `UNRESOLVABLE`:
-the candidate margin, 0.019 z, fell below the design's 0.14 z resolution limit, so a pre-registered
-stop condition fired and an 810-run sweep was never spent.
+the candidate margin, 0.019 z, fell below the design's 0.14 z resolution limit, so a stop condition
+fired and an 810-run sweep was never spent. Both numbers are read directly from
+`Phase 3/phase3_pilot.json`, whose digest matches its report's inventory. **We disclose that this
+study's pre-registration was never frozen** (`status: unfrozen`, `sha256: null`): the 0.14 threshold
+was fixed in its design document rather than in a committed rule, and its own report says so. The
+stop condition was therefore honoured by the author, not enforced by the mechanism — unlike Study 3's
+refusal. We count it as discipline, not as enforcement.
+
+**Study 5** took the one objection Study 2's null invites — *"dead **at this budget**"* — and tested
+it. Re-applying Phase 1's frozen, unmodified criteria across 4 budgets (250–2,000), 4 probe lengths
+(75–600 calls) and 2 backbones, 240 runs in 297 minutes, it returned **`NULL-ROBUST`**, its declared
+modal outcome. The landscape flip is confirmed **nowhere in the grid**: 0 pairs confirmed in all 8
+backbone × budget cells. Its five gates all passed, including a truncation-equivalence proof (AUC
+delta 0.000) that licenses reading four budgets off one sweep rather than assuming it.
 
 ## 5 What the benchmark can and cannot resolve
 
@@ -206,6 +224,50 @@ We flag this because Study 4 was premised on hypervolume being the discriminatin
 **Figure 1.** All twelve contrasts, with shared-oracle bootstrap intervals. Every `auc_top10`
 interval spans zero; the two surviving `diversity` contrasts do not.
 
+## 5b What a landscape-conditional controller would have been worth
+
+§7.3 proposed a controller that reads a cheap diagnostic and picks an exploration setting. It was
+never built. Study 5 measures the ceiling on what it could have achieved, which settles the question
+more firmly than building one would have.
+
+A controller must **spend** oracle budget measuring the landscape before it can condition on it. So
+the quantity that matters is not whether conditioning helps, but whether it helps more than the
+probe costs. Study 5 evaluates exactly that over the budget × probe-length grid, estimating headroom
+on held-out seeds — choose the setting on four, score it on the fifth, rotated — so the winner's
+curse cannot inflate it.
+
+**Viable cells: 0 of 26.** Net gain is negative in every cell, and in 25 of 26 the whole interval
+lies below zero.
+
+| backbone | B = 250 | 500 | 1000 | 2000 |
+|---|---:|---:|---:|---:|
+| `graph_ga` (probe 75) | −0.056 | −0.026 | −0.015 | −0.010 |
+| `reinvent` (probe 75) | −0.030 | −0.031 | −0.024 | −0.018 |
+
+The deeper point is in the headroom term, before any probe is paid for. Across all eight
+backbone × budget cells the headroom from perfect landscape-conditional choice never exceeds
+**+0.0014 AUC**, and in seven of eight it is **negative**. A controller given its diagnostic *for
+free* would still not have won. The probe cost merely makes the loss unambiguous.
+
+Three further measurements point the same way:
+
+- **The diagnostic does not predict the winner.** The pre-registered primary feature `gini` gives
+  ρ = +0.57 (p = 0.93) on `graph_ga` and ρ = −0.28 (p = 0.29) on `reinvent`, **identically at all
+  four probe lengths** — a longer probe buys no signal. With n = 8 oracles these permutation
+  p-values are exact (8! = 40,320), not Monte Carlo.
+- **Following the rule is worse than guessing.** The `gini` rule's hit rate is **0.188 against a
+  chance rate of 0.333**, forfeiting 0.0105 AUC on average.
+- **The winner does not transfer between backbones.** Agreement is **0.250, also below chance**, so
+  a setting tuned on one backbone is not merely useless elsewhere but mildly misleading.
+
+And the premise fails even for a budget-*agnostic* rule: only 10 of 16 oracles keep the same winning
+setting across all four budgets. An oracle whose best setting moves with budget cannot be served by
+any fixed or conditional choice that ignores budget.
+
+*(Study 5's criteria are Phase 1's, frozen and unmodified, carried over by reference — `min_pairs`,
+the 0.95 replication requirement, α, the BH q, `n_boot`, the primary feature and its direction. A
+stress test whose thresholds are chosen after seeing the stress is not a stress test.)*
+
 ## 6 Why adding seeds cannot help
 
 The natural response is more seeds. It does not work, and the reason is measurable.
@@ -229,7 +291,9 @@ seeds, hence structural. The two errors push in opposite directions and do not c
 2.7× the latter, and only the latter falls with more seeds.
 
 **The only lever that narrows these intervals is more oracles.** PMO offers 23; these studies used
-nine.
+nine. The other candidate levers have now been tested and do not work: seeds cannot touch the
+between-oracle term, and Study 5 varied the oracle **budget** eightfold (250 → 2,000) and the probe
+length eightfold (75 → 600) without the null breaking anywhere in the grid.
 
 ## 7 Enforcement, not intention
 
@@ -237,8 +301,10 @@ Three mechanisms fired during this work, each catching something a human reviewe
 
 1. **The digest check** returned `REFUSED` in Study 3 rather than a verdict, when a gate could not
    be satisfied.
-2. **A pre-registered stop condition** halted Study 4 before an 810-run sweep whose effect was below
-   its own resolution limit.
+2. **A stop condition** halted Study 4 before an 810-run sweep whose effect was below its own
+   resolution limit. We are careful here: that study's pre-registration was never frozen, so the
+   threshold was honoured by the author rather than enforced by the mechanism. It belongs in the
+   column headed *discipline*, and we separate it from items 1 and 3.
 3. **A design review** killed the 4,914-run follow-up before its rule was frozen.
 
 We also report, rather than quietly fix, three defects the process surfaced in our own work: two
@@ -288,8 +354,21 @@ survives the pre-fix ones is untested.
    0.4179.
 9. **Environment fragility.** One dependency version silently zeroes two bioactivity oracles; a
    tripwire is required.
-10. **Study 4's figures are transcribed** from a generated report whose source artefacts are not in
-    the public repository.
+10. **Study 4's pre-registration was never frozen** (§4). Its stop condition is author discipline,
+    not enforcement.
+11. **Study 5's docking oracle was not run.** §7.4 names a held-out docking-style oracle; it is
+    absent from the grid and its own report declares it NOT RUN. The sensitivity result is bounded
+    by the oracle families actually swept.
+12. **Four of Study 5's fourteen pre-registered diagnostic features cannot be computed**
+    (`q50_gap`, `q75_gap`, `q90_gap`, `q99_gap`), because the probe does not return the raw reward
+    vector the quantile features need. They are reported as degenerate at every probe length rather
+    than dropped, so the BH family is over nine features, not thirteen. This is a defect in the
+    probe, not a property of the landscapes.
+13. **Study 5's budget axis spans 250–2,000 calls.** PMO's own cap is 10,000. Nothing here speaks
+    to the decade above the grid, and the `NULL-ROBUST` verdict is bounded by it.
+14. **Study 5's internal rule digest is not reproducible** from this repository: the code defining
+    its rule is absent, so the rule text cannot be checked against its own `_sha256`. The rule
+    file and all 15 data artefacts do match the hashes in the report's inventory.
 
 ## 10 Conclusion
 
@@ -307,15 +386,19 @@ asking the author to.
 
 ### Provenance
 
-Every number above is reproduced by `MOSAIC_final_analysis.ipynb` from committed artefacts, except
-Study 4's, which are transcribed from a PDF whose sources are not in the repository
-(`Phase 3/PHASE3_RESULTS-TRANSCRIBED.md`). Supporting records: `docs/NOVELTY_CHECK.md` (literature
+Every number above is reproduced from committed artefacts. §5–§6 are reproduced by
+`MOSAIC_final_analysis.ipynb`. Study 4's pilot numbers are read from `Phase 3/phase3_pilot.json`
+and Study 5's from `Phase 3/phase3_stress_viability.csv`,
+`phase3_stress_failure_diagnostic_misses.csv` and `phase3_stress_failure_winner_instability.csv`,
+all of which match the hashes their reports' inventories give. The earlier PDF transcription
+(`Phase 3/PHASE3_RESULTS-TRANSCRIBED.md`) is retained only as a record; nothing depends on it. Supporting records: `docs/NOVELTY_CHECK.md` (literature
 and the PR #171 verification), `BRS/BUILDER_CHECK_FINDINGS.md` (the abandoned study),
 `Phase 2/PHASE2_RESOLUTION_REANALYSIS.md` (§5).
 
 ### Open before submission
 
-- Retrieve Study 4's eight run artefacts; until then §4's last row is not independently verifiable.
+- ~~Retrieve Study 4's run artefacts.~~ Done — all verified against their inventory. The three
+  pilot logs are still missing; nothing in the paper depends on them.
 - Run the PR #171 comparison on optimizer-produced molecules, not only the ZINC starting pool.
 - Regenerate Study 3's PDF from its corrected source.
 - ~~Decide study numbering.~~ Resolved: Study 1–4, with the proposal mapping table in §4.
