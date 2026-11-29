@@ -180,8 +180,12 @@ def run_molga_optimizer(oracle, cfg: MolGAConfig, seed: int = 0,
             continue
 
         # --- blended generation: a mutate-only slice, the rest by crossover ---
+        # The reference sizes the mutate slice from the requested OFFSPRING count,
+        # `int(n_candidates * frac_graph_ga_mutate + 1)`, not from the number of
+        # parents sampled (which is 2 * offspring_size). Sizing it from the parent
+        # count would roughly double the mutate-only share.
         offspring_mol: List[Any] = []
-        n_mut = int(len(parents_mol) * cfg.frac_mutate + 1)
+        n_mut = min(len(parents_mol), int(cfg.offspring_size * cfg.frac_mutate + 1))
         for m in parents_mol[:n_mut]:
             child = mu.mutate(m, cfg.crossover_mut_rate)
             if child is not None:

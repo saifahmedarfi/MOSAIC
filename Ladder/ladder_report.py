@@ -88,14 +88,33 @@ def build(a: dict) -> str:
         w("")
         w("| backbone | budget | contrast | mean Δ | 95% CI | Holm p | resolved |")
         w("|---|---:|---|---:|---|---:|---|")
+        n_degen = 0
         for key in sorted(res["cells"], key=lambda k: (res["cells"][k]["backbone"],
                                                        res["cells"][k]["budget"])):
             c = res["cells"][key]
             for name, d in sorted(c["contrasts"].items()):
+                if d.get("degenerate"):
+                    n_degen += 1
+                    w(f"| `{c['backbone']}` | {c['budget']} | {name} | 0 | -- | -- | "
+                      f"*degenerate* |")
+                    continue
                 w(f"| `{c['backbone']}` | {c['budget']} | {name} | {f(d['mean'])} | "
                   f"[{f(d['lo'])}, {f(d['hi'])}] | {f(d.get('p'), 4)} | "
                   f"{'**YES**' if d.get('resolved') else 'no'} |")
         w("")
+        if n_degen:
+            w(f"> [!NOTE]")
+            w(f"> **{n_degen} contrasts are marked *degenerate***: every per-oracle "
+              f"difference is exactly zero, because the two settings produced "
+              f"identical runs at that budget. This is a real property of a "
+              f"configuration, not a null result about the settings — `mol_ga`'s "
+              f"500-molecule starting population is scored before any exploration "
+              f"setting takes effect, so at the lowest ladder rungs the three "
+              f"settings are byte-identical at a given seed. Degenerate contrasts "
+              f"are excluded from the Holm family, so they do not make the real "
+              f"tests harder to pass, and they are never counted as evidence of a "
+              f"null.")
+            w("")
         if res["smallest_resolving_budget"] is None:
             w("**No contrast resolves at any ladder budget, up to and including PMO's "
               "official 10,000 oracle calls.** The primary metric does not separate the "

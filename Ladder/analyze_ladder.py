@@ -167,6 +167,28 @@ def criterion_RES(df: pd.DataFrame, rule: dict) -> dict:
                 diff = (cell[a] - cell[b]).dropna()
                 if diff.empty:
                     continue
+                # DEGENERACY GUARD. A contrast whose per-oracle differences are all
+                # exactly zero carries no information, and reporting it as "not
+                # resolved" would be wrong: it was never resolvable. This happens
+                # for real - mol_ga's configured 500-molecule starting population
+                # is scored before any setting takes effect, so at the ladder's
+                # 250- and 500-call rungs all three settings are byte-identical at
+                # a given seed. The BRS design died partly on an undetected
+                # degenerate metric (`novelty`, SD 0 on 8 of 9 oracles); this names
+                # the condition instead of averaging through it.
+                if float(np.max(np.abs(diff.values))) == 0.0:
+                    details[f"{a}_vs_{b}"] = {
+                        "mean": 0.0, "lo": 0.0, "hi": 0.0,
+                        "ci_excludes_zero": False, "n_oracles": int(len(diff)),
+                        "degenerate": True,
+                        "degenerate_reason": (
+                            "every per-oracle difference is exactly 0: the two "
+                            "settings produced identical runs at this budget, so "
+                            "the contrast carries no information and is not a null "
+                            "result about the settings"),
+                        "resolved": False,
+                    }
+                    continue
                 per_oracle = diff.to_dict()
                 mean, lo, hi = boot_ci(per_oracle, n_boot, alpha, seed=hash((backbone, B, a, b)) % 2**31)
                 p = boot_p_two_sided(per_oracle, n_boot, seed=hash((backbone, B, b, a)) % 2**31)
@@ -175,17 +197,26 @@ def criterion_RES(df: pd.DataFrame, rule: dict) -> dict:
                 details[key] = {"mean": mean, "lo": lo, "hi": hi,
                                 "ci_excludes_zero": bool(lo > 0 or hi < 0),
                                 "n_oracles": int(len(diff))}
-            if not pvals:
+            if not details:
                 continue
+            # Holm corrects across the contrasts that are actually tests. A
+            # degenerate contrast is not a test and must not inflate the family
+            # size, which would make the surviving tests harder to pass.
             hl = holm(pvals, alpha)
             for k in details:
+                if details[k].get("degenerate"):
+                    continue
                 details[k]["holm_p_threshold"] = hl[k]["threshold"]
                 details[k]["holm_reject"] = hl[k]["reject"]
                 details[k]["p"] = hl[k]["p"]
                 details[k]["resolved"] = bool(hl[k]["reject"] and details[k]["ci_excludes_zero"])
-            any_res = any(v["resolved"] for v in details.values())
+            any_res = any(v.get("resolved") for v in details.values())
+            n_degen = sum(1 for v in details.values() if v.get("degenerate"))
             out[f"{backbone}@{B}"] = {"backbone": backbone, "budget": B,
-                                      "any_resolved": any_res, "contrasts": details}
+                                      "any_resolved": any_res,
+                                      "n_degenerate_contrasts": n_degen,
+                                      "n_tested_contrasts": len(pvals),
+                                      "contrasts": details}
             if any_res:
                 resolving_budgets.append((backbone, B))
 
@@ -450,6 +481,22 @@ def criterion_FLOOR(df: pd.DataFrame, rule: dict) -> dict:
                     if len(common):
                         diffs[o] = list((xa[common] - xb[common]).values)
                 if len(diffs) < 3:
+                    continue
+                flat = [x for v in diffs.values() for x in v]
+                if flat and float(np.max(np.abs(flat))) == 0.0:
+                    # Same degeneracy as in C_RES. Both variance components are
+                    # zero here, which would make MDD zero and the contrast look
+                    # trivially "detectable". It is not: there is nothing to
+                    # detect, and that is a different statement.
+                    out[f"{backbone}@{B}:{a}_vs_{b}"] = {
+                        "degenerate": True,
+                        "degenerate_reason": "all per-seed differences are exactly 0",
+                        "sigma_oracle": 0.0, "sigma_seed": 0.0,
+                        "variance_share_oracle": None, "observed_difference": 0.0,
+                        "mdd_at_design": None, "mdd_floor": None,
+                        "mdd_floor_at_23_oracles": None, "n_oracles_required": None,
+                        "detectable_at_design": None,
+                    }
                     continue
                 vc = T.variance_components(diffs)
                 observed = float(np.mean([np.mean(v) for v in diffs.values()]))
