@@ -233,6 +233,26 @@ def build(a: dict) -> str:
             w(f"| `{bb}` | {cells} | {f(d['slope_per_log_budget'])} | "
               f"[{f(d['slope_lo'])}, {f(d['slope_hi'])}] | {f(d['non_increasing'])} |")
         w("")
+        w("Which single setting is best on average, at each budget — the bar a "
+          "selector has to clear:")
+        w("")
+        for bb, d in sorted(sc["per_backbone"].items()):
+            chosen = d.get("best_fixed_setting_by_budget", {})
+            if not chosen:
+                continue
+            seq = ", ".join(f"{k}: {v}" for k, v in sorted(chosen.items(), key=lambda kv: int(kv[0])))
+            stable = d.get("best_fixed_setting_is_stable")
+            w(f"- `{bb}` — {seq}  (**{'same at every budget' if stable else 'CHANGES with budget'}**)")
+        w("")
+        if any(d.get("best_fixed_setting_is_stable") is False
+               for d in sc["per_backbone"].values()):
+            w("> [!NOTE]")
+            w("> Where the best fixed setting changes with budget, the ceiling's "
+              "subtrahend is the winner *at that budget*, while §3 fits the budget "
+              "curve to the single setting that wins at the top budget — held fixed "
+              "so the curve describes one setting rather than a moving target. The "
+              "two are reported separately here rather than assumed equal.")
+            w("")
 
     # -------------------------------------------------------------- C_FLOOR
     fl = a["C_FLOOR"]["contrasts"]

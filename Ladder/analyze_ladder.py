@@ -293,11 +293,20 @@ def criterion_SHAPE(df: pd.DataFrame, rule: dict) -> dict:
 # ==========================================================================
 # C_PAY - the Probe-Payoff Inequality as a prediction
 # ==========================================================================
-def ceiling_curve(df: pd.DataFrame, rule: dict, backbone: str) -> Dict[int, float]:
+def ceiling_curve(df: pd.DataFrame, rule: dict, backbone: str,
+                  with_setting: bool = False):
     """G*(B) at each ladder budget: mean over oracles of (best setting for THAT
-    oracle) minus (the single best setting on average). Hindsight on purpose."""
+    oracle) minus (the single best setting on average). Hindsight on purpose.
+
+    The subtrahend is the best fixed setting AT THAT BUDGET, which is the fairest
+    bar a selector has to clear there. Note this can differ from the single
+    setting `criterion_SHAPE` fits the budget curve to, which is deliberately
+    held at the top budget so the curve describes one setting rather than a
+    moving target. `with_setting=True` returns the per-budget winner so the two
+    can be compared instead of assumed equal.
+    """
     d = rule["design"]
-    out = {}
+    out, chosen = {}, {}
     for B in d["ladder_budgets"]:
         sub = df[(df.backbone == backbone) & (df.budget == B)]
         if sub.empty:
@@ -308,7 +317,8 @@ def ceiling_curve(df: pd.DataFrame, rule: dict, backbone: str) -> Dict[int, floa
             continue
         fixed = cell.mean(axis=0).idxmax()
         out[int(B)] = float((cell.max(axis=1) - cell[fixed]).mean())
-    return out
+        chosen[int(B)] = str(fixed)
+    return (out, chosen) if with_setting else out
 
 
 def _interp_ceiling(ceil: Dict[int, float]):
@@ -440,7 +450,7 @@ def criterion_SCALE(df: pd.DataFrame, rule: dict) -> dict:
     an = rule["analysis"]
     out = {}
     for backbone in sorted(df["backbone"].unique()):
-        ceil = ceiling_curve(df, rule, backbone)
+        ceil, chosen = ceiling_curve(df, rule, backbone, with_setting=True)
         if len(ceil) < 3:
             continue
         xs = np.array(sorted(ceil), dtype=float)
@@ -483,6 +493,8 @@ def criterion_SCALE(df: pd.DataFrame, rule: dict) -> dict:
             if slopes else (float("nan"), float("nan"))
         out[backbone] = {
             "ceiling_by_budget": {str(k): v for k, v in sorted(ceil.items())},
+            "best_fixed_setting_by_budget": {str(k): v for k, v in sorted(chosen.items())},
+            "best_fixed_setting_is_stable": len(set(chosen.values())) == 1,
             "slope_per_log_budget": slope,
             "slope_lo": lo, "slope_hi": hi,
             "non_increasing": bool(hi <= 0) if slopes else None,
