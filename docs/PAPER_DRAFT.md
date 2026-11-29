@@ -244,6 +244,12 @@ lies below zero.
 | `graph_ga` (probe 75) | −0.056 | −0.026 | −0.015 | −0.010 |
 | `reinvent` (probe 75) | −0.030 | −0.031 | −0.024 | −0.018 |
 
+![Headroom before probe cost, and net gain after the cheapest probe, by budget](../figures_final/fig4_controller_bound.png)
+
+**Figure 4.** Left: the ceiling on landscape-conditional choice if the diagnostic were free. Right:
+net gain after paying for the cheapest probe available. Both panels sit below zero almost
+everywhere.
+
 The deeper point is in the headroom term, before any probe is paid for. Across all eight
 backbone × budget cells the headroom from perfect landscape-conditional choice never exceeds
 **+0.0014 AUC**, and in seven of eight it is **negative**. A controller given its diagnostic *for
