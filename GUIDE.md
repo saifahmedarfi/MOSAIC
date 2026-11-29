@@ -42,12 +42,26 @@ the purpose of having a gate.
 | §7.1 | Methods × settings × 3 seeds at ≈1,000 calls | **Part 9** | Done — resumable runner |
 | §8 | ≥3 seeds with variance; statistical tests | **Part 10** | Done — hierarchical bootstrap + exact permutation tests |
 | §7.1 | The decision: H0 survives iff rank order flips **and** a diagnostic correlates | **Part 10** | Done — executed mechanically, not by eye |
-| §10 | Step-0 novelty check | — | **Not done.** Literature search; not a coding task |
-| §7.2 | Phase 1 — all 23 oracles, add Genetic-GFN and Mol GA | — | Deferred, gated on a GO verdict |
-| §7.3 | Phase 2 — the controller and its ablations | — | Deferred, gated on a GO verdict |
-| §7.4 | Phase 3 — transfer, docking oracle, sensitivity | — | Deferred |
+| §10 | Step-0 novelty check | — | Done — `docs/NOVELTY_CHECK.md` (literature search, not a coding task) |
+| §7.2 | Phase 1 — all 23 oracles, add Genetic-GFN and Mol GA | `Phase 1/` | Partly — run at 23 oracles and returned `NULL`; Genetic-GFN and Mol GA were never added |
+| §7.3 | Phase 2 — the controller and its ablations | — | **Never built.** Gated on a `GO` that no study produced |
+| §7.4 | Phase 3 — transfer, docking oracle, sensitivity | — | Never built |
 
-**Scope summary:** Phase 0 is complete. Phases 1–3 are deliberately not built.
+**Scope summary.** Four studies were run. None returned `GO`, so §7.3 — the controller, the
+proposal's actual thesis — was never built, and §7.4 was never opened.
+
+> **Numbering warning.** The section numbers above are the *proposal's*. The repository
+> directories `Phase 0/`–`Phase 3/` use the same words for different content, and the two do not
+> correspond. The mapping is in `docs/PAPER_DRAFT.md` §4; the write-up renumbers the work as
+> Study 1–4 to stop the collision. Read any "Phase N" below as the proposal's N, not the
+> directory's.
+
+| study | directory | verdict |
+|---|---|---|
+| 1 | `Phase 0/` | `PARTIAL` |
+| 2 | `Phase 1/` | `NULL` |
+| 3 | `Phase 2/` | `REFUSED` |
+| 4 | `Phase 3/` | no verdict — a stop condition fired |
 
 ---
 

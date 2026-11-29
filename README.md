@@ -24,10 +24,16 @@
 > **`NULL`** → Phase 2 `REFUSED` → Phase 3 no verdict (its stop condition fired). Phase 1's binding
 > consequence was *"the premise is dead at this budget; write up the null."*
 >
+> **This repository is public.** Two Phase 0 files carry an author line, an institution and a named
+> target venue, and the repository URL carries the author's username. If you intend a double-blind
+> submission, read [`docs/SUBMISSION_CHECKLIST.md`](docs/SUBMISSION_CHECKLIST.md) §1 **before**
+> citing this repository anywhere.
+>
 > | deliverable | what it is |
 > |---|---|
 > | [`MOSAIC_final_analysis.ipynb`](MOSAIC_final_analysis.ipynb) | **The final run.** Executed, 3 figures embedded. Reproduces every headline number from committed data. Needs only numpy/pandas/scipy/matplotlib. |
 > | [`docs/PAPER_DRAFT.md`](docs/PAPER_DRAFT.md) | Full paper draft. |
+> | [`docs/SUBMISSION_CHECKLIST.md`](docs/SUBMISSION_CHECKLIST.md) | **Read before submitting or sharing.** Anonymity exposure, what is not yet independently verifiable, and the claims to re-check. |
 > | [`Phase 2/PHASE2_RESOLUTION_REANALYSIS.md`](Phase%202/PHASE2_RESOLUTION_REANALYSIS.md) | The headline result (post hoc, no verdict). |
 > | [`docs/NOVELTY_CHECK.md`](docs/NOVELTY_CHECK.md) | Literature check + the TDC PR #171 finding. |
 > | [`BRS/BUILDER_CHECK_FINDINGS.md`](BRS/BUILDER_CHECK_FINDINGS.md) | Why a 44-cluster-hour study was killed at review. |
