@@ -106,20 +106,25 @@ def main() -> int:
     d_prop = np.array([T.displacement_cost(fit, b, rho * b) for b in grid])
     d_abs = np.array([T.displacement_cost(fit, b, 300.0) for b in grid])
     ax.plot(grid, d_prop, "-", color=ORANGE, lw=2.4, zorder=4)
-    ax.plot(grid, d_abs, "-", color=INK2, lw=1.8, ls=(0, (5, 2)), zorder=3)
+    ax.plot(grid, d_abs, color=INK2, lw=1.8, ls=(0, (5, 2)), zorder=3)
     if ceil:
         ys = np.array([ceil[str(int(b))] for b in bs], dtype=float)
         ax.plot(bs, ys, "-o", color=BLUE, lw=2.4, ms=6, zorder=5,
                 markeredgecolor="white", markeredgewidth=1.4)
+        # Anchored at the FIRST point and offset upward: the ceiling can sit at
+        # or near zero, where a downward offset lands on the x-axis label.
         ax.annotate("hindsight ceiling $G^*(B)$\n(no selector beats this)",
-                    xy=(bs[len(bs) // 2], ys[len(ys) // 2]), xytext=(0, -34),
-                    textcoords="offset points", ha="center", fontsize=8.5,
-                    color=BLUE, fontweight="bold")
+                    xy=(bs[0], ys[0]), xytext=(10, 12),
+                    textcoords="offset points", ha="left", va="bottom",
+                    fontsize=8.5, color=BLUE, fontweight="bold")
     ax.annotate(f"probe = {rho:.0%} of budget\nconstant at every B",
                 xy=(grid[-1], d_prop[-1]), xytext=(-8, 8), textcoords="offset points",
                 ha="right", fontsize=8.5, color=ORANGE, fontweight="bold")
-    ax.annotate("probe = 300 calls\n(decays as $\\beta p/B$)", xy=(grid[-1], d_abs[-1]),
-                xytext=(-8, -22), textcoords="offset points", ha="right",
+    # Anchored partway up its own curve: this line decays toward zero at the
+    # right, where a label lands on the x tick labels.
+    j = max(1, len(grid) // 5)
+    ax.annotate("probe = 300 calls\n(decays as $\\beta p/B$)", xy=(grid[j], d_abs[j]),
+                xytext=(12, 10), textcoords="offset points", ha="left", va="bottom",
                 fontsize=8.5, color=INK2)
     log_budget_axis(ax, [int(b) for b in bs])
     ax.set_xlabel("oracle budget B (log scale)", fontsize=9, color=INK2)
@@ -145,12 +150,16 @@ def main() -> int:
                    edgecolor="white", linewidth=1.1)
         ax.set_yticks([])
         n_det = int(np.sum(obs >= mdd))
-        ax.annotate("detectable difference (MDD)", xy=(mdd[order][-1], y[-1]),
-                    xytext=(6, 2), textcoords="offset points", fontsize=8.5,
-                    color=ORANGE, fontweight="bold", va="center")
-        ax.annotate("observed |Δ|", xy=(obs[order][-1], y[-1]), xytext=(0, 12),
-                    textcoords="offset points", fontsize=8.5, color=BLUE,
-                    fontweight="bold", ha="center")
+        # Three series on one row-chart: a direct label beside any one mark would
+        # collide with the marks of the others, so the labels sit as a text key
+        # inside the panel, each in its series colour. Orange is still named in
+        # words, never identified by colour alone.
+        ax.set_ylim(len(keys) - 0.4, -1.5)
+        for frac, txt, col in ((0.055, "detectable difference (MDD)", ORANGE),
+                               (0.125, "observed |Δ|", BLUE),
+                               (0.195, "floor: the limit as seeds → ∞", INK2)):
+            ax.text(0.985, frac, txt, transform=ax.transAxes, ha="right",
+                    va="bottom", fontsize=8.5, color=col, fontweight="bold")
         ax.set_xlabel("AUC-top-10 difference", fontsize=9, color=INK2)
         ax.set_title(f"C   {len(keys) - n_det} of {len(keys)} contrasts sit below "
                      f"what is detectable", fontsize=10.5, color=INK,

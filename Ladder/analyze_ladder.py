@@ -363,10 +363,20 @@ def criterion_PAY(df: pd.DataFrame, rule: dict, shape: dict) -> dict:
             n_bound += 1
             violated = bool(best["net_lo"] > pred.margin)
             n_violation += int(violated)
+            # The sharpest check available. The controller study's `cost` column
+            # is Study 5's EMPIRICALLY MEASURED probe cost - the AUC actually
+            # given up by spending those calls on a probe - not a curve fit. So
+            # `predicted_displacement`, fitted here on entirely separate runs at
+            # budgets Study 5 never used, is an independent estimate of the same
+            # physical quantity. If the two agree, the budget-curve model is
+            # validated directly rather than by its consequences.
+            measured_cost = float(cell["cost"].iloc[0])
             rows.append({
                 "backbone": backbone, "budget": int(B), "probe_calls": int(p),
                 "predicted_ceiling": pred.ceiling,
                 "predicted_displacement": pred.displacement,
+                "measured_probe_cost": measured_cost,
+                "displacement_abs_error": abs(pred.displacement - measured_cost),
                 "predicted_margin": pred.margin,
                 "predicted_can_pay": pred.can_pay,
                 "best_policy": str(best["policy"]),
@@ -380,7 +390,28 @@ def criterion_PAY(df: pd.DataFrame, rule: dict, shape: dict) -> dict:
     sign_agree = (n_sign_ok / n_sign) if n_sign else float("nan")
     viol_rate = (n_violation / n_bound) if n_bound else float("nan")
     passed = bool(sign_agree >= 0.80 and viol_rate <= 0.05) if n_sign else None
+
+    # Independent validation of the displacement model itself (descriptive; it
+    # gates nothing, because the frozen rule's C_PAY gates are the two above).
+    disp_check = None
+    if rows:
+        pred_d = np.array([r["predicted_displacement"] for r in rows], dtype=float)
+        meas_d = np.array([r["measured_probe_cost"] for r in rows], dtype=float)
+        ok = np.isfinite(pred_d) & np.isfinite(meas_d)
+        if ok.sum() >= 3:
+            disp_check = {
+                "n_cells": int(ok.sum()),
+                "mean_abs_error": float(np.mean(np.abs(pred_d[ok] - meas_d[ok]))),
+                "median_abs_error": float(np.median(np.abs(pred_d[ok] - meas_d[ok]))),
+                "pearson_r": float(np.corrcoef(pred_d[ok], meas_d[ok])[0, 1]),
+                "mean_predicted": float(np.mean(pred_d[ok])),
+                "mean_measured": float(np.mean(meas_d[ok])),
+                "what": "ladder-fitted D(B,p) vs Study 5's empirically measured probe "
+                        "cost. Independent data, independent budgets; nothing from the "
+                        "controller study enters the prediction.",
+            }
     return {
+        "displacement_validation": disp_check,
         "available": True,
         "cells": rows,
         "n_policy_predictions": n_sign,
@@ -552,9 +583,17 @@ def verdict(status: dict, res: dict, shape: dict, pay: dict, scale: dict) -> dic
 
 
 def main() -> int:
+    import argparse
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--runs-dir", default=None,
+                    help="read records from here instead of Ladder/runs (used to "
+                         "rehearse the pipeline on synthetic records)")
+    args = ap.parse_args()
+
     rule = load_rule()
     print(f"rule verified  sha256 {rule['_sha256'][:16]}")
-    df, status = load_cells(rule)
+    df, status = load_cells(rule, Path(args.runs_dir) if args.runs_dir else None)
     if df.empty:
         # Two very different situations, and they must not print the same thing.
         if status["backbones_incomplete_and_EXCLUDED"]:
@@ -577,8 +616,9 @@ def main() -> int:
         }, indent=2, default=str) + "\n")
         print(f"wrote {OUT_JSON.relative_to(ROOT)} (status only)")
         return 2
-    print(f"cells: {len(df)} rows  |  backbones present {status['backbones_present']}  "
-          f"absent {status['backbones_absent']}")
+    print(f"cells: {len(df)} rows  |  analysed {status['backbones_complete_and_analysed']}"
+          f"  |  excluded {sorted(status['backbones_incomplete_and_EXCLUDED'])}"
+          f"  |  absent {status['backbones_absent']}")
     print(f"  missing {status['n_missing']}, errored {status['n_errored']}")
 
     res = criterion_RES(df, rule)

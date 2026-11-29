@@ -1,0 +1,7 @@
+backbone,setting,budget,auc_top10,best_family
+graph_ga,explore_high,250,0.29832209389409703,log
+graph_ga,explore_high,500,0.3194886258073978,log
+graph_ga,explore_high,1000,0.3392711216723009,log
+graph_ga,explore_high,2000,0.3583910861103375,log
+graph_ga,explore_high,5000,0.3829502562764171,log
+graph_ga,explore_high,10000,0.40125586868011776,log
