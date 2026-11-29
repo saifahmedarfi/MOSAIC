@@ -1,5 +1,46 @@
 # What to run on the Windows box, and what to send back
 
+> [!IMPORTANT]
+> **Status as of 2026-11-29 — most of this list is now closed from the Linux box.**
+>
+> | block | what | status |
+> |---|---|---|
+> | 1 | isomer oracle version check | **DONE** (Linux) — see `docs/NOVELTY_CHECK.md` §5.1 |
+> | 1b | the same check on optimizer-produced molecules | **CLOSED DIFFERENTLY** — see below |
+> | 2 | Phase 3 artefacts + `analysis/` scripts | **DONE** except the three pilot logs |
+> | 3 | environment manifest | **still needs the Windows box** |
+> | 4 | regenerate the Phase 2 PDF | **DONE** (Linux) — `tools/render_report_pdf.py` |
+> | 5 | Phase 2 logs | **still needs the Windows box** |
+> | 6 | the stray root pre-registration | **VERIFIED a duplicate**; left in place |
+>
+> **What is genuinely still blocked on the Windows box:**
+> 1. `logs/phase3_pilot_*.log` — the three Study 4 pilot logs. They exist nowhere
+>    else; `logs/` is not on the Linux box at all. Needs `git add -f` (the root
+>    `.gitignore` excludes `logs/` and re-includes only Phases 0–2).
+> 2. `Phase 2/logs/` — if that directory exists on that machine.
+> 3. `tools/collect_env_manifest.py` — one command, records pandas and PyTDC.
+>
+> Nothing else. Items 1–3 are provenance, not results: no verdict depends on them.
+>
+> **Block 1b, closed differently.** It asked for the molecules Phase 0's runs
+> produced. Those records are gitignored and are not on this machine, so they
+> cannot be recovered — and re-running Phase 0 would not reproduce them either.
+> The question behind the block is a *mechanism* claim, and that was answered
+> instead with fresh optimizer populations under Phase 0's own configuration:
+> `tools/generate_optimizer_population.py`, 9,305 molecules, 1,944 above 0.4.
+> The divergence is far worse than on ZINC (overall ρ 0.769 / 0.701 against ZINC's
+> 0.993 / 0.972; top-10 ρ **−0.408** on `isomers_c7h8n2o2`). See
+> `docs/NOVELTY_CHECK.md` §5.2. If the original molecules ever turn up, running
+> the same tool on them would still be worth doing, but the mechanism is settled.
+>
+> **Block 6, verified.** Root `preregistration.json` (5,087 B) and
+> `Phase 0/preregistration.json` (5,177 B) have **identical parsed content** and
+> the **same inner `_sha256`** (`fca4982097668bd9…`), which recomputes correctly
+> from the root file's own content. They differ only in whitespace. It is a true
+> duplicate and is safe to remove — but it is untracked and harmless, so it has
+> been left alone rather than deleted on an agent's initiative.
+
+
 **For:** the machine that produced every result (Windows 11, env `lce`, PyTDC 1.1.15).
 Nothing here re-runs a sweep, changes a frozen file, or touches a pre-registration.
 

@@ -43,12 +43,21 @@ the purpose of having a gate.
 | §8 | ≥3 seeds with variance; statistical tests | **Part 10** | Done — hierarchical bootstrap + exact permutation tests |
 | §7.1 | The decision: H0 survives iff rank order flips **and** a diagnostic correlates | **Part 10** | Done — executed mechanically, not by eye |
 | §10 | Step-0 novelty check | — | Done — `docs/NOVELTY_CHECK.md` (literature search, not a coding task) |
-| §7.2 | Phase 1 — all 23 oracles, add Genetic-GFN and Mol GA | `Phase 1/` | Partly — run at 23 oracles and returned `NULL`; Genetic-GFN and Mol GA were never added |
-| §7.3 | Phase 2 — the controller and its ablations | — | **Never built.** Gated on a `GO` that no study produced |
-| §7.4 | Phase 3 — transfer, docking oracle, sensitivity | — | Never built |
+| §7.2 | Phase 1 — all 23 oracles, add Genetic-GFN and Mol GA | `Phase 1/`, `Ladder/` | Partly — run at 23 oracles and returned `NULL`. **Mol GA added 2026-11-29** in `Ladder/ladder_lib.py` (reimplemented from arXiv 2310.09267 and the MIT reference). **Genetic-GFN needs a GPU**: declared NOT RUN before any result, hand-off in `Ladder/remote/` |
+| §7.3 | Phase 2 — the controller and its ablations | `Controller/` | **Built and measured 2026-11-29**, outside the chain and labelled exploratory, because the chain never produced the gating `GO`. Verdict `CONTROLLER-FREE-POSITIVE` |
+| §7.4 | Phase 3 — transfer, docking oracle, sensitivity | `Phase 3/` (stress) | Done as Study 5, verdict `NULL-ROBUST`, 240/240 runs — except the docking oracle, reported NOT RUN |
+| — | **Not in the proposal:** the budget ladder to PMO's official 10,000 calls, the Probe-Payoff Inequality and the resolution floor | `Ladder/` | Study 6, frozen 2026-11-29 before any run |
 
-**Scope summary.** Four studies were run. None returned `GO`, so §7.3 — the controller, the
-proposal's actual thesis — was never built, and §7.4 was never opened.
+**Scope summary.** Five pre-registered studies were run inside the chain and none returned `GO`.
+So §7.3 — the controller, the proposal's actual thesis — was never built *inside* the chain. It
+was later built and measured as explicitly exploratory work (`Controller/`), which overturns
+nothing in the chain. §7.4 was satisfied by Study 5. A sixth study (`Ladder/`) was then
+pre-registered to answer the question every earlier study deferred: what happens at the
+benchmark's official 10,000-call budget, rather than the 1,000 everything else ran at.
+
+> **Budget is on the do-not-adjust list.** Study 6 is therefore *not* a re-run of any existing
+> study at a different budget. It is a separate study with its own frozen rule, its own criteria
+> and its own verdict, and it cannot overturn anything in the chain.
 
 > **Numbering warning.** The section numbers above are the *proposal's*. The repository
 > directories `Phase 0/`–`Phase 3/` use the same words for different content, and the two do not

@@ -34,6 +34,8 @@
 > | [`MOSAIC_final_analysis.ipynb`](MOSAIC_final_analysis.ipynb) | **The final run.** Executed, 3 figures embedded. Reproduces every headline number from committed data. Needs only numpy/pandas/scipy/matplotlib. |
 > | [`docs/PAPER_DRAFT.md`](docs/PAPER_DRAFT.md) | Full paper draft. |
 > | [`Controller/CONTROLLER_RESULTS.md`](Controller/CONTROLLER_RESULTS.md) | **The controller (proposal §7.3), built and measured.** It beats the best fixed setting by ~1 AUC point in 100; the probe costs ten times that. Exploratory, outside the chain. |
+> | [`Ladder/LADDER_RESULTS.md`](Ladder/LADDER_RESULTS.md) | **Study 6 — the budget ladder to PMO's official 10,000 calls.** Carries the project's one piece of theory: the Probe-Payoff Inequality, which says from a ladder sweep alone whether *any* selector could pay, and the resolution floor, which says what no number of seeds can detect. |
+> | [`Ladder/theory.py`](Ladder/theory.py) | The derivation, written and frozen before the sweep ran. |
 > | [`docs/SUBMISSION_CHECKLIST.md`](docs/SUBMISSION_CHECKLIST.md) | **Read before submitting or sharing.** Anonymity exposure, what is not yet independently verifiable, and the claims to re-check. |
 > | [`Phase 2/PHASE2_RESOLUTION_REANALYSIS.md`](Phase%202/PHASE2_RESOLUTION_REANALYSIS.md) | The headline result (post hoc, no verdict). |
 > | [`docs/NOVELTY_CHECK.md`](docs/NOVELTY_CHECK.md) | Literature check + the TDC PR #171 finding. |
