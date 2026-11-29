@@ -1,0 +1,5 @@
+# Study 6 run records: ~600 KB each (a 10,000-call buffer per run), ~160 MB
+# for the full grid. Bulk data, like results/runs_phase2/ in the root ignore.
+# The analysis JSON and the ladder CSVs ARE committed; these are their input.
+runs/
+runs_checkonly/
