@@ -8,6 +8,37 @@ warning about. Open the files to see what they say.
 
 ---
 
+## 0. Study 6 — what must be true before its numbers are quoted
+
+Added 2026-11-29. The budget ladder (`Ladder/`) introduces the project's only piece
+of theory, so it carries claims that are easy to overstate.
+
+- [ ] **Do not claim budget-charged selection as novel.** It is not. arXiv 2605.04954
+      already deducts feature cost from the same evaluation budget. What is new is the
+      closed-form condition and the shape corollary. The honest framing is in
+      `docs/NOVELTY_CHECK.md` §6.1, including that the same paper found the OPPOSITE
+      sign in continuous black-box optimization — which is the interesting part.
+- [ ] **Credit Bouthillier et al.** for variance decomposition in benchmarks before
+      claiming anything about the resolution floor. §6.4.
+- [ ] **Never report C_RES as "we found nothing."** The test is low-powered by
+      construction. The claim is "nothing above this measured threshold was
+      detectable, here is the threshold, and here is the oracle count that would be
+      needed." If a draft ever states the null without the threshold beside it, the
+      claim has drifted.
+- [ ] **Check the degenerate-contrast count.** `mol_ga`'s 500-molecule starting
+      population makes the three settings identical at the lowest rungs. Those
+      contrasts are marked degenerate and must never be counted as nulls.
+- [ ] **Say which backbones were measured.** Any backbone with an incomplete grid is
+      excluded by the analysis and reported as excluded; the paper must carry that
+      forward rather than implying five backbones were run.
+- [ ] **`genetic_gfn` was never run**, and the adapter in `Ladder/remote/` was never
+      executed. Both facts are in writing in the code and must stay in the write-up.
+- [ ] **The §2.5 optimizer molecules are not Phase 0's molecules.** Fresh runs under
+      Phase 0's configuration. `Phase 3/optimizer_population_provenance.json`.
+- [ ] **Mol GA is a reimplementation**, not the authors' code.
+
+---
+
 ## 1. Anonymity — do this first, it is the only irreversible one
 
 **This repository is public and its URL contains the author's GitHub username.**
