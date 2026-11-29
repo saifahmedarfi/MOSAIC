@@ -1,0 +1,162 @@
+{
+  "what": "molecules produced and scored by an optimizer on the two pre-registered isomer oracles",
+  "not_what": "NOT a reconstruction of Phase 0's runs. Phase 0's run records are not on this machine. These are fresh runs under Phase 0's configuration, used to test the mechanism, not to re-derive the original numbers.",
+  "backbone": "graph_ga",
+  "budget": 1000,
+  "oracles": [
+    "isomers_c7h8n2o2",
+    "isomers_c9h10n2o2pf2cl"
+  ],
+  "settings": [
+    "explore_low",
+    "explore_mid"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "n_unique_molecules": 9305,
+  "score_range": [
+    6.574170699660739e-37,
+    1.0
+  ],
+  "n_above_0.2": 3707,
+  "n_above_0.4": 1944,
+  "runs": [
+    {
+      "oracle": "isomers_c7h8n2o2",
+      "backbone": "graph_ga",
+      "setting": "explore_low",
+      "seed": 0,
+      "budget": 1000,
+      "n_calls": 1000,
+      "auc_top10": 0.7826632528167351,
+      "top10_mean": 0.942542673829313,
+      "wall_s": 6.3
+    },
+    {
+      "oracle": "isomers_c7h8n2o2",
+      "backbone": "graph_ga",
+      "setting": "explore_low",
+      "seed": 1,
+      "budget": 1000,
+      "n_calls": 1000,
+      "auc_top10": 0.7042471945254697,
+      "top10_mean": 0.8936671603102775,
+      "wall_s": 8.6
+    },
+    {
+      "oracle": "isomers_c7h8n2o2",
+      "backbone": "graph_ga",
+      "setting": "explore_low",
+      "seed": 2,
+      "budget": 1000,
+      "n_calls": 1000,
+      "auc_top10": 0.613274780966935,
+      "top10_mean": 0.8487053159709002,
+      "wall_s": 7.1
+    },
+    {
+      "oracle": "isomers_c7h8n2o2",
+      "backbone": "graph_ga",
+      "setting": "explore_mid",
+      "seed": 0,
+      "budget": 1000,
+      "n_calls": 1000,
+      "auc_top10": 0.7684048356633484,
+      "top10_mean": 0.8981352634005504,
+      "wall_s": 6.0
+    },
+    {
+      "oracle": "isomers_c7h8n2o2",
+      "backbone": "graph_ga",
+      "setting": "explore_mid",
+      "seed": 1,
+      "budget": 1000,
+      "n_calls": 1000,
+      "auc_top10": 0.6821705975522985,
+      "top10_mean": 0.8592244943270865,
+      "wall_s": 6.8
+    },
+    {
+      "oracle": "isomers_c7h8n2o2",
+      "backbone": "graph_ga",
+      "setting": "explore_mid",
+      "seed": 2,
+      "budget": 1000,
+      "n_calls": 1000,
+      "auc_top10": 0.6081509134552912,
+      "top10_mean": 0.8464712644257636,
+      "wall_s": 6.8
+    },
+    {
+      "oracle": "isomers_c9h10n2o2pf2cl",
+      "backbone": "graph_ga",
+      "setting": "explore_low",
+      "seed": 0,
+      "budget": 1000,
+      "n_calls": 1000,
+      "auc_top10": 0.5182748166107648,
+      "top10_mean": 0.6996784035677249,
+      "wall_s": 6.5
+    },
+    {
+      "oracle": "isomers_c9h10n2o2pf2cl",
+      "backbone": "graph_ga",
+      "setting": "explore_low",
+      "seed": 1,
+      "budget": 1000,
+      "n_calls": 1000,
+      "auc_top10": 0.5313148719692005,
+      "top10_mean": 0.7020134918700922,
+      "wall_s": 7.8
+    },
+    {
+      "oracle": "isomers_c9h10n2o2pf2cl",
+      "backbone": "graph_ga",
+      "setting": "explore_low",
+      "seed": 2,
+      "budget": 1000,
+      "n_calls": 1000,
+      "auc_top10": 0.5525458963457927,
+      "top10_mean": 0.722449449307001,
+      "wall_s": 8.7
+    },
+    {
+      "oracle": "isomers_c9h10n2o2pf2cl",
+      "backbone": "graph_ga",
+      "setting": "explore_mid",
+      "seed": 0,
+      "budget": 1000,
+      "n_calls": 1000,
+      "auc_top10": 0.5241826777395622,
+      "top10_mean": 0.7176751191484314,
+      "wall_s": 6.3
+    },
+    {
+      "oracle": "isomers_c9h10n2o2pf2cl",
+      "backbone": "graph_ga",
+      "setting": "explore_mid",
+      "seed": 1,
+      "budget": 1000,
+      "n_calls": 1000,
+      "auc_top10": 0.5132272650777185,
+      "top10_mean": 0.671294528655112,
+      "wall_s": 6.9
+    },
+    {
+      "oracle": "isomers_c9h10n2o2pf2cl",
+      "backbone": "graph_ga",
+      "setting": "explore_mid",
+      "seed": 2,
+      "budget": 1000,
+      "n_calls": 1000,
+      "auc_top10": 0.5560828957793891,
+      "top10_mean": 0.7228586609305652,
+      "wall_s": 8.4
+    }
+  ],
+  "wall_s_total": 86.4,
+  "smiles_file": "data/optimizer_population.txt"
+}

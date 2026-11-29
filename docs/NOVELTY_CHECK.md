@@ -299,6 +299,137 @@ literature. A claim of "nobody has reported statistical indistinguishability on 
 methodological contribution is promoted from supporting material to a headline. One study loses
 most of its claim to novelty, and one new threat needs verifying.
 
+## 5.2 MEASURED ON OPTIMIZER-PRODUCED MOLECULES, 2026-11-29
+
+`docs/RUN_LIST.md` Block 1b asked the Windows box for the molecules Phase 0's runs produced, so
+the PR-#171 divergence could be measured on the population that actually drove the flip. **Those
+run records are gitignored and are not on this machine, so the original molecules cannot be
+recovered.** What the question is really about, though, is a *mechanism* — an optimizer climbs
+into the score regime where the two oracle versions disagree — and that is testable with fresh
+optimizer populations generated under Phase 0's own configuration.
+
+`tools/generate_optimizer_population.py` ran `graph_ga` at Phase 0's budget (1,000 calls) on both
+pre-registered isomer oracles, at `explore_low` and `explore_mid`, seeds 0–2, and pooled every
+molecule scored: **9,305 unique molecules**, of which **1,944 score above 0.4**. ZINC, by contrast,
+puts ~96% of its mass below 0.2. The optimizer went exactly where the mechanism said it would.
+
+Divergence on that population (`Phase 3/isomer_oracle_version_check-optimizer-population.json`):
+
+| oracle | ZINC overall ρ | **optimizer overall ρ** | optimizer frac differ | optimizer mean &#124;Δ&#124; | **top-10 ρ** |
+|---|---:|---:|---:|---:|---:|
+| `isomers_c7h8n2o2` | 0.993 | **0.769** | 0.896 | 0.139 | **−0.408** |
+| `isomers_c9h10n2o2pf2cl` | 0.972 | **0.701** | 0.976 | 0.147 | 0.191 |
+
+**This is substantially worse than the ZINC measurement, and it is the measurement that counts.**
+On ZINC the aggregate Spearman was 0.993/0.972, which reads as "ranking preserved, threat
+cosmetic". On the molecules an optimizer actually produces it is 0.769/0.701, with ~90–98% of
+molecules scoring differently between the two oracle versions. For `isomers_c7h8n2o2` the top-10
+Spearman is **−0.408**: over the ten molecules AUC-top-10 integrates, the two versions order them
+in close to *opposite* sequence.
+
+Note also the mid-score strata, where the optimizer spends most of its time: ρ = −0.014 (0.2–0.4)
+and 0.088 (0.4–0.6) for `c7h8n2o2`. The two versions are essentially uncorrelated there.
+
+**What this does and does not change.** It does not invalidate a single run: every comparison in
+this project is within-project, against one fixed oracle version. What it does is retire the
+"cosmetic" reading. The honest statement for the paper is now stronger and more specific:
+
+> Phase 0's isomer-cluster scores are **version-contingent**, and the flip must be reported as
+> specific to the post-PR-#171 oracles. Comparability with PMO's published numbers is void for
+> these oracles, not merely uncertain.
+
+**Caveat, stated plainly:** these are *fresh* runs, not Phase 0's. They share Phase 0's backbone,
+budget, settings and oracles, but not its molecules. They are evidence about the mechanism and the
+regime, and they are not a reconstruction of Phase 0's population. `Phase 3/optimizer_population_provenance.json`
+records that distinction.
+
+---
+
+## 6. Study 6: the budget ladder, checked 2026-11-29
+
+Four searches against the claims Study 6 would make. Same honesty categories.
+
+### 6.1 Claim: charging the selector's probe to the same budget it is scored on
+
+**Status: already done, and recently.** This framing is *not* novel and the paper must not claim it.
+
+- **"On the Influence of the Feature Computation Budget on Per-Instance Algorithm Selection for
+  Black-Box Optimization"** (arXiv 2605.04954) argues that for a fair comparison the selected
+  algorithm's budget should be reduced by what feature computation consumed — exactly the
+  accounting this project uses. It reports that per-instance selection stayed *reliable* even when
+  **25% of the budget** went to feature computation.
+- A general algorithm-selection overview states the informal rule: feature cost should not exceed
+  the gain from selection.
+- Per-run selection work notes the overhead is significant because the initial sample used to
+  extract features is usually not reused by the chosen algorithm.
+
+**The interesting part is the disagreement, not the framing.** That paper found selection survives
+a 25% probe in continuous black-box optimization; this project measured the opposite sign in
+molecular optimization, where the probe cost exceeded the gross gain by roughly an order of
+magnitude. A cross-domain contradiction is a real finding, and it is the honest way to position
+§5c — not as "we invented budget-charged selection".
+
+### 6.2 Claim: a closed-form break-even condition for budget-charged selection
+
+**Status: genuinely open, as far as four searches reach.** This is Study 6's strongest theoretical
+claim.
+
+The search for a canonical break-even formula returned none. The only explicit break-even
+calculation found was an *amortized* one from the coreset literature — the number of repeated runs
+needed to recover a one-time construction cost — which is a different quantity: it applies to
+amortization across runs, not to a per-instance split of one shared budget. The only break-even
+statement for the per-instance case was the informal "cost should not exceed gain".
+
+What the Probe-Payoff Inequality adds over that informal rule is the part that makes it usable:
+
+1. it decomposes the net gain into a gross term and a **displacement** term `D(B,p) = A(B)−A(B−p)`,
+   which is a property of the budget curve and nothing else;
+2. it bounds the gross term by the **hindsight ceiling** `G*`, giving a condition that forbids a
+   win for *every* selector rather than for one particular selector — so a direction can be ruled
+   out before a model is built;
+3. it derives the budget dependence from the curve's shape: under `A(B)=α+β·ln B`, a
+   **proportional** probe costs `β·ln(1/(1-ρ))` at every budget, so scaling the budget never
+   rescues selection, while an **absolute** probe decays as `β·p/B`.
+
+Point 3 is the one that contradicts the field's working assumption ("it will pay off at the real
+budget"). None of the searched sources derives it.
+
+**Caveat:** "did not surface in four searches" is not "does not exist". The claim in the paper
+should be the narrow one — no closed-form condition surfaced for the same-budget per-instance case
+— and should cite 2605.04954 as the nearest prior art.
+
+### 6.3 Claim: the shape of the AUC-top-10 budget curve
+
+**Status: not measured anywhere that surfaced.** Searches returned adjacent results only:
+diminishing returns in *model size* for molecular language models; a log-linear scaling law for
+test-time training in drug design; a single-agent saturation point at 40,000. **No source measures
+the concavity of AUC-top-10 against oracle budget directly.** Study 6's ladder does, which is why
+C_SHAPE is worth reporting on its own.
+
+### 6.4 Claim: the resolution floor, and whether PMO's leaderboard gaps are significant
+
+**Status: partially done for ML benchmarks generally; open for PMO specifically.**
+
+- **Bouthillier et al., "Accounting for Variance in Machine Learning Benchmarks"** is the direct
+  prior art for variance decomposition in benchmarking and must be cited. Minimum-detectable-effect
+  reasoning is well established: MDE falls with sample size and rises with variance, and clustered
+  observations inflate it through an intraclass-correlation term.
+- Several 2026 preprints apply MDE reasoning to LLM benchmarks — sampling more responses per
+  question cut one MDE from 13.2% to 7.5%; small benchmarks cannot resolve small differences
+  (4.3 pts for HumanEval at n=164 vs 0.5 pts for full MMLU).
+- **For PMO specifically: nothing surfaced.** No source quantifies rank stability across seeds on
+  the official leaderboard, and none tests whether leaderboard gaps survive multiple-comparison
+  correction.
+
+So the general method is prior art and must be credited; the **instantiation** — that a
+fixed-oracle-budget benchmark has a floor set by its *task count* rather than its seed count, and
+what that floor is for PMO — is open. The sharp, citable form is the limit: as seeds → ∞,
+`MDD → (z+z)·σ_oracle/√n`. The standard response to a noisy benchmark result, "run more seeds",
+**cannot** work below that floor. That turns this project's existing empirical observation into a
+design rule.
+
+---
+
 ## Sources
 
 - [Automated Algorithm Selection: Survey and Perspectives](https://arxiv.org/html/1811.11597.pdf)
@@ -322,3 +453,12 @@ most of its claim to novelty, and one new threat needs verifying.
 - [Pre-registered tests of solid-state-physics-inspired LLM compression: a cluster-level negative result](https://arxiv.org/pdf/2609.34292)
 - [Re-evaluating sample efficiency in de novo molecule generation (Thomas et al. 2022)](https://arxiv.org/pdf/2212.01385) — the nearest prior art for §5A
 - [Genetic-guided GFlowNets for Sample Efficient Molecular Optimization](https://proceedings.neurips.cc/paper_files/paper/2024/file/4b25c000967af9036fb9b207b198a626-Paper-Conference.pdf)
+- [On the Influence of the Feature Computation Budget on Per-Instance Algorithm Selection for Black-Box Optimization](https://arxiv.org/html/2605.04954) — nearest prior art for Study 6's budget accounting
+- [Per-run Algorithm Selection with Warm-starting using Trajectory-based Features](https://arxiv.org/html/2204.09483v2)
+- [Accounting for Variance in Machine Learning Benchmarks (Bouthillier et al.)](https://www.researchgate.net/publication/349787257_Accounting_for_Variance_in_Machine_Learning_Benchmarks) — prior art for the variance decomposition
+- [Are Coreset Selection Methods Worth Their Cost?](https://arxiv.org/pdf/2609.22894) — the amortized break-even, a different quantity
+- [Genetic algorithms are strong baselines for molecule generation (mol_ga)](https://arxiv.org/pdf/2310.09267)
+- [AustinT/mol_ga reference implementation (MIT)](https://github.com/AustinT/mol_ga)
+- [hyeonahkimm/genetic_gfn reference implementation](https://github.com/hyeonahkimm/genetic_gfn)
+- [Test-Time Training Scaling Laws for Chemical Exploration in Drug Design](https://arxiv.org/html/2501.19153)
+- [A Large Scale Investigation of Scaling Limits in Chemical Language Models (NovoMolGen)](https://arxiv.org/html/2508.13408)

@@ -1,0 +1,1051 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>PHASE2_RESULTS</title>
+<link rel="stylesheet" href="_report.css">
+</head><body>
+<h1>Phase 2 — Metric Sensitivity: Results</h1>
+<p><strong>Landscape-Conditional Exploration</strong> · Phase 2 (metric sensitivity), gated on Phase 1's <code>NULL</code></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Verdict</strong></td>
+<td><strong><code>REFUSED</code></strong> — the Phase 1 overlap gate did not pass</td>
+</tr>
+<tr>
+<td>Branch the criteria map to</td>
+<td><code>BENCHMARK-INSENSITIVE</code> (recorded, <strong>not</strong> this phase's verdict — see §3)</td>
+</tr>
+<tr>
+<td>Sweep completion</td>
+<td><strong>405 / 405 runs ok (100.0%)</strong>, 0 failed, 0 crashed, 0 missing cells</td>
+</tr>
+<tr>
+<td>Pre-registration</td>
+<td><code>sha256 42243abd61d9d5e6d6ca7d2d0f935baf3ea46fcc74f9af545eb2f1e5d4b2dd3e</code> (v3.0.0, frozen 2026-11-20)</td>
+</tr>
+<tr>
+<td>Prereg status at decision time</td>
+<td><code>verified</code> — in-code rule matched the frozen file</td>
+</tr>
+<tr>
+<td>Metric set</td>
+<td><code>sha256 6f2b454fb736a7c9105bb6588ec1dde2b5b68a5dc0a03163bc057f67ed200939</code> (7 metrics, of which <strong>6 are distinct</strong> — see §4), matched</td>
+</tr>
+<tr>
+<td>Component table</td>
+<td><code>sha256 c9bd0126888847a0248dd2dbfb943631d3b27300e1bc3f279373881df78c422a</code></td>
+</tr>
+<tr>
+<td>Gated by</td>
+<td>Phase 1 <code>sha256 bad00ca8186a…</code>, verdict <code>NULL</code> — recorded inside the Phase 2 prereg</td>
+</tr>
+<tr>
+<td>Reproduction gate</td>
+<td><strong>9 / 9 oracles survive</strong>, 0 excluded (floor is 5)</td>
+</tr>
+<tr>
+<td>Phase 1 overlap gate</td>
+<td><strong>FAILED</strong> — 0 of 63 cells within the 1e-6 tolerance</td>
+</tr>
+<tr>
+<td>Sweep window</td>
+<td>2026-11-21 22:03:44 → 2026-11-22 01:04:18 (<strong>180.4 min</strong>, 12 workers)</td>
+</tr>
+<tr>
+<td>Machine</td>
+<td>NVIDIA GeForce RTX 4070 SUPER (Ada sm_89, 11.99 GB), 16 cores, Windows 11</td>
+</tr>
+<tr>
+<td>Provenance</td>
+<td>prereg committed <code>d3a4657</code> at <strong>2026-11-21 14:54:11</strong>, first sweep record written at <strong>22:04:43</strong> (7 h 10 min later)</td>
+</tr>
+</tbody>
+</table>
+<p>The pre-registration was committed <strong>before any Phase 2 run existed</strong>. As in Phases 0 and 1, the
+ordering is verifiable from timestamps rather than asserted.</p>
+<hr />
+<h2>1. What happened, in one paragraph</h2>
+<p>The sweep ran clean: 405 of 405 runs completed <code>ok</code> at the full budget in 180.4 minutes, and the
+reproduction gate confirmed all nine reimplemented multi-property oracles match TDC's to machine
+epsilon. The phase then halted at the <strong>Phase 1 overlap gate</strong>, which re-checks that the 63
+<code>(oracle, backbone, seed)</code> cells shared with Phase 1 reproduce run-for-run. None did. The
+deviations are small and unbiased — Pearson r = 0.9980, mean signed difference −0.00073, worst
+0.0389 — but the frozen tolerance is 1e-6, so the gate failed and <strong>Part 10 refuses a verdict</strong>.
+The cause is now established and is not a bug in Phase 2: the sweep runs twelve optimizations
+concurrently in one interpreter, and the run path seeds <strong>process-global</strong> RNGs, so concurrent runs
+reseed and draw from each other's stream. The run path is bit-reproducible single-threaded and is
+not reproducible under the pool. Bit-exact cross-phase equality is therefore unattainable by
+construction, and no change to the data can make this gate pass.</p>
+<hr />
+<h2>2. Four caveats that must accompany any number in this document</h2>
+<p><strong>1. There is no Phase 2 verdict.</strong> The frozen rule refuses one when the overlap gate does not
+pass, and it did not pass. Section 3 reports what the criteria compute to, because suppressing
+them would be worse than labelling them, but they are <strong>descriptive</strong>: the cross-phase
+comparability they are supposed to rest on is unestablished. The gate's refusal is the mechanism
+working, exactly as a hash mismatch would be.</p>
+<p><strong>2. The criteria in §3 were computed outside Part 10.</strong> Pass 2 of the notebook raised <code>GateHalt</code>
+at the overlap gate, so Parts 6–10 never executed. The numbers below come from calling the
+<strong>frozen</strong> <code>phase2_stats</code> functions on the 405-run analysis frame, in
+<code>logs/phase2_analysis.log</code>. No criterion, α, threshold, tolerance, metric list, oracle set, seed
+set or budget was altered — the tolerance that failed is still 1e-6 in the frozen file.</p>
+<p><strong>4. Criterion B's one significant row is an artifact.</strong> The <code>novelty</code> result in §4 rests on a
+single oracle, not nine. It is corrected in place there and recorded as defect 5 in §8. <strong>Phase 2
+produced no positive finding</strong>, and nothing in this document may be cited as one.</p>
+<p><strong>3. AUC-top-10 is not a mean reward.</strong> The PMO integral ramps in from <code>prev = 0</code>, so a
+constant-0.42 run scores 0.4179. Absolute AUC values here must never be described as mean rewards.
+This caveat carries forward unchanged from Phases 0 and 1.</p>
+<hr />
+<h2>3. The overlap gate, and why it failed</h2>
+<h3>3.1 What the gate found</h3>
+<pre><code>GateHalt: Phase 1 overlap NOT reproduced: max |auc_top10 diff| = 0.0389 &gt; 1e-06
+over 63 cells (mean signed diff -0.000731).
+</code></pre>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cells compared</td>
+<td>63 of 63 expected (7 oracles × 3 backbones × 3 seeds)</td>
+</tr>
+<tr>
+<td>Within tolerance</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>Tolerance</td>
+<td>1e-6, absolute, per cell</td>
+</tr>
+<tr>
+<td>Max |difference|</td>
+<td>0.038934</td>
+</tr>
+<tr>
+<td>Median |difference|</td>
+<td>0.008387</td>
+</tr>
+<tr>
+<td>Mean signed difference (P2 − P1)</td>
+<td>+0.000731</td>
+</tr>
+<tr>
+<td>SD of differences</td>
+<td>0.012564</td>
+</tr>
+<tr>
+<td>Pearson r (P1 vs P2)</td>
+<td><strong>0.997978</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Per backbone, the deviation is of the same order everywhere — this is not one broken backbone:</p>
+<table>
+<thead>
+<tr>
+<th>backbone</th>
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">max |diff|</th>
+<th style="text-align: right;">median |diff|</th>
+<th style="text-align: right;">mean signed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>REINVENT</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">0.025870</td>
+<td style="text-align: right;">0.009900</td>
+<td style="text-align: right;">+0.000094</td>
+</tr>
+<tr>
+<td>Augmented Memory</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">0.038934</td>
+<td style="text-align: right;">0.011375</td>
+<td style="text-align: right;">−0.002491</td>
+</tr>
+<tr>
+<td>Graph GA</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">0.020738</td>
+<td style="text-align: right;">0.007475</td>
+<td style="text-align: right;">+0.004590</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Phase 1 vs Phase 2 AUC on the 63 shared cells" src="phase2_overlap_scatter.png" /></p>
+<p>The points sit on the diagonal — the two phases agree on level and on ranking almost perfectly —
+but not one of them sits <em>exactly</em> on it, and exactness is what the gate demands.</p>
+<p><img alt="Signed differences by backbone" src="phase2_overlap_diffs.png" /></p>
+<p>The differences straddle zero in all three backbones. There is no systematic drift, which is what
+a genuine code or environment regression would look like.</p>
+<h3>3.2 Root cause: global RNG state plus a thread pool</h3>
+<p><code>src/phase0_lib.py:330</code> defines the only seeding entry point:</p>
+<pre><code class="language-python">def set_all_seeds(seed: int) -&gt; None:
+    random.seed(seed)
+    np.random.seed(seed)
+    if HAS_TORCH:
+        torch.manual_seed(seed)
+        torch.cuda.manual_seed_all(seed)
+</code></pre>
+<p>Every run calls it — <code>run_lm_optimizer</code> at line 1002, <code>run_ga_optimizer</code> at line 1187 — and every
+one of those RNGs is <strong>process-global</strong>. The sweep then runs twelve of them at once in a
+<code>ThreadPoolExecutor</code> (<code>run_sweep2</code>, chosen deliberately so the workers share one CUDA context).
+Thread A seeds the global stream with its seed; thread B immediately reseeds it with a different
+one; both then draw from whatever state they find. The consumers are on the hot path:
+<code>np.random.choice</code> in Graph GA's mating pool (<code>phase0_lib.py:1172</code>) and in the experience-replay
+buffer (<code>phase0_lib.py:939</code>).</p>
+<p>Three experiments settle it. Full output in <code>logs/determinism_probe.log</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Experiment</th>
+<th>Setup</th>
+<th>AUC</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong></td>
+<td><code>(median1, reinvent, 1)</code> twice, sequentially</td>
+<td><code>0.1265119026</code>, <code>0.1265119026</code></td>
+<td><strong>bit-identical</strong></td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td>the same cell inside a 12-wide pool</td>
+<td><code>0.1262594795</code></td>
+<td>differs by <strong>2.5e-4</strong></td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td>2 threads seeding the global RNG and drawing, 200 rounds</td>
+<td>—</td>
+<td><strong>58/200</strong> rounds returned a contaminated value</td>
+</tr>
+</tbody>
+</table>
+<p>So the run path <em>is</em> deterministic — single-threaded. Under the pool it is not, and Phase 1's
+manifest and Phase 2's records were each produced under a different interleaving. <strong>A gate that
+demands 1e-6 agreement between two threaded sweeps cannot pass, in either direction, no matter how
+correct the code is.</strong> This is a defect in the gate's design assumption, not in the runs it judged.</p>
+<h3>3.3 What this does and does not invalidate</h3>
+<p>It does <strong>not</strong> invalidate Phase 1's verdict or Phase 2's 405 runs. Every run is internally
+consistent, every record carries the pre-registration hash it was produced under, and the
+cross-phase agreement is r = 0.998 with a mean signed difference three orders of magnitude below
+the smallest effect either phase was powered to detect.</p>
+<p>It <strong>does</strong> mean that no run in this project is individually reproducible from its seed, which is a
+claim the write-up must not make, and that seed-level provenance is weaker than the
+pre-registration implies.</p>
+<hr />
+<h2>4. What the criteria compute to — descriptive, not a verdict</h2>
+<p>Computed by the frozen <code>phase2_stats</code> functions on the 405-run analysis frame (9 oracles × 3
+backbones × 15 seeds, all <code>ok</code>). Read §2, caveat 1 first.</p>
+<h3>Criterion 0 — is there anything to rank?</h3>
+<p>Neither metric has a winner that survives resampling. The bar is 0.95 of 10,000 hierarchical
+bootstrap draws.</p>
+<table>
+<thead>
+<tr>
+<th>metric</th>
+<th>point-estimate winner</th>
+<th style="text-align: right;">replication</th>
+<th>stable?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>auc_top10</code></td>
+<td>Augmented Memory</td>
+<td style="text-align: right;"><strong>0.4453</strong></td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>hypervolume</code></td>
+<td>Augmented Memory</td>
+<td style="text-align: right;"><strong>0.9419</strong></td>
+<td>no — misses by 0.0081</td>
+</tr>
+</tbody>
+</table>
+<p>State: <code>neither</code> (0 of 2 stable).</p>
+<p><img alt="Criterion 0 winner replication" src="phase2_criterion0_replication.png" /></p>
+<p>Hypervolume comes within a hair of the bar and still fails it. That near-miss is the single most
+fragile number in this phase: at n = 15 seeds it would not take much to move it either way.</p>
+<h3>Criterion A — do the two metrics crown different backbones?</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AUC winner</td>
+<td>Augmented Memory</td>
+</tr>
+<tr>
+<td>Hypervolume winner</td>
+<td>Augmented Memory</td>
+</tr>
+<tr>
+<td>Differ?</td>
+<td><strong>no</strong></td>
+</tr>
+<tr>
+<td>Joint replication</td>
+<td>0.5072</td>
+</tr>
+<tr>
+<td>Passes</td>
+<td><strong>no</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The primary pair agrees. The margins are small in both metrics — scores are in pooled seed SDs,
+so every backbone sits within half a seed's noise of the field on AUC:</p>
+<p><img alt="Primary pair scores" src="phase2_primary_pair.png" /></p>
+<table>
+<thead>
+<tr>
+<th>backbone</th>
+<th style="text-align: right;"><code>auc_top10</code></th>
+<th style="text-align: right;"><code>hypervolume</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Augmented Memory</td>
+<td style="text-align: right;">+0.0646</td>
+<td style="text-align: right;">+0.4682</td>
+</tr>
+<tr>
+<td>Graph GA</td>
+<td style="text-align: right;">+0.0043</td>
+<td style="text-align: right;">−0.3744</td>
+</tr>
+<tr>
+<td>REINVENT</td>
+<td style="text-align: right;">−0.0688</td>
+<td style="text-align: right;">−0.0938</td>
+</tr>
+</tbody>
+</table>
+<p>Hypervolume separates the field about seven times more than AUC does, and in a different order —
+Graph GA goes from the middle to last. That ordering difference is real but, per Criterion 0, not
+stable.</p>
+<h3>Criterion C — the honesty veto</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gap</td>
+<td><strong>0.0</strong></td>
+</tr>
+<tr>
+<td>Threshold</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>Passes</td>
+<td><strong>no</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The gap is exactly zero because Criterion A's two argmaxes are the same backbone, so the
+comparator is the winner itself. Nothing to veto.</p>
+<h3>Criterion B — the secondary metrics (reported, outside the verdict rule)</h3>
+<p>Fraction of surviving oracles whose within-oracle winner differs from <code>auc_top10</code>'s, against a
+null of 2/3, Benjamini–Hochberg at q = 0.05. <strong>The denominator is the number of <em>surviving</em>
+oracles</strong> — those in which both the metric and <code>auc_top10</code> have a unique winner — and is not
+nine. Read the two notes under the table before reading any row in it.</p>
+<table>
+<thead>
+<tr>
+<th>metric</th>
+<th style="text-align: right;">fraction</th>
+<th>95% CI</th>
+<th style="text-align: right;">p</th>
+<th style="text-align: right;">BH threshold</th>
+<th>significant</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>front_size</code></td>
+<td style="text-align: right;">0.333</td>
+<td>[0.111, 0.778]</td>
+<td style="text-align: right;">0.2728</td>
+<td style="text-align: right;">0.0375</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>front_coverage</code></td>
+<td style="text-align: right;">0.333</td>
+<td>[0.111, 0.778]</td>
+<td style="text-align: right;">0.2764</td>
+<td style="text-align: right;">0.0500</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>novelty</code></td>
+<td style="text-align: right;"><strong>1.000</strong></td>
+<td>[1.000, 1.000]</td>
+<td style="text-align: right;"><strong>0.0003</strong></td>
+<td style="text-align: right;">0.0125</td>
+<td><strong>yes</strong></td>
+</tr>
+<tr>
+<td><code>diversity</code></td>
+<td style="text-align: right;">1.000</td>
+<td>[0.556, 1.000]</td>
+<td style="text-align: right;">0.2390</td>
+<td style="text-align: right;">0.0250</td>
+<td>no</td>
+</tr>
+</tbody>
+</table>
+<p>Two defects in this table. Both were found after the run, and neither is corrected by editing the
+frozen rule:</p>
+<ul>
+<li><strong><code>front_coverage</code> is not a second metric.</strong> It equals <code>front_size</code> / 1000 <strong>exactly</strong>, in all
+  405 rows. The two rows above are therefore the same test run twice, and their p-values differ
+  only because each metric draws its own bootstrap stream. The metric set is effectively <strong>6, not
+  7</strong>, and the Benjamini–Hochberg denominator of 4 double-counted one metric. The thresholds above
+  are the ones the frozen rule produced and are left exactly as they are: correcting the
+  denominator after seeing the result would be editing the rule.</li>
+<li><strong><code>novelty</code>'s denominator is 1, not 9.</strong> See the paragraph under the figure.</li>
+</ul>
+<p><img alt="Criterion B secondaries" src="phase2_criterionB_secondaries.png" /></p>
+<p><strong>The <code>novelty</code> row is an artifact, not a finding.</strong> <code>novelty</code> is <strong>exactly 1.0 in all 135 runs</strong>
+for eight of the nine oracles, so those eight are perfect three-way ties, and <code>_differing_fraction</code>
+drops a tied oracle from the <em>denominator</em> rather than counting it as agreement. The fraction 1.000
+is therefore <strong>1 of 1 surviving oracle</strong>: <code>median1</code>, the only oracle in which novelty varies at all
+(Augmented Memory 0.966, Graph GA 0.994, REINVENT 0.990). The CI [1.000, 1.000] is degenerate
+because the bootstrap has a single cluster to resample, not because the effect is tight, and
+p = 0.0003 is a two-sided test at <strong>n = 1 oracle</strong>. The degeneracy guard in
+<code>phase2_stats.criterion_B</code> names a metric degenerate only when <em>zero</em> oracles survive, so one
+survivor passes through it unflagged.</p>
+<p>An earlier revision of this document read the 1.000 as nine-of-nine and called it "the one place
+where the choice of metric demonstrably changes which backbone wins." That was wrong. <strong>Phase 2
+produced no positive finding.</strong> Recorded as defect 5 in §8.</p>
+<h3>Criterion G2 — scalarization loss (descriptive)</h3>
+<p>Mean <strong>0.5134</strong>, 95% CI [0.3668, 0.6679]. Roughly half the achievable Pareto quality is discarded
+by scalarizing, which is a measurement that informs whether a Pareto optimizer is worth building —
+not a decision, and it enters no rule.</p>
+<h3>Per-oracle picture</h3>
+<p><img alt="Within-oracle z by backbone" src="phase2_per_oracle_z.png" /></p>
+<p>The winner moves oracle by oracle in both metrics — <code>zaleplon_mpo</code> favours REINVENT on AUC
+(+0.89) while <code>median1</code> favours Augmented Memory (+1.12). Averaged over oracles these cancel,
+which is why the pooled scores in Criterion A are so small and why nothing replicates.</p>
+<h3>The branch this maps to</h3>
+<p>Feeding these five criteria to the frozen <code>phase2_verdict</code> gives <strong><code>BENCHMARK-INSENSITIVE</code></strong>:</p>
+<blockquote>
+<p>No metric distinguishes these three backbones at 1000 calls. Phase 1's null is then partly a
+measurement-ceiling result, and the contribution is about the benchmark's resolution.</p>
+</blockquote>
+<p>This was the pre-declared modal outcome (design §5.3.3). <strong>It is recorded here, not adopted.</strong> The
+phase's verdict is <code>REFUSED</code>.</p>
+<hr />
+<h2>5. Sweep execution</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grid</td>
+<td>9 oracles × 3 backbones × 15 seeds = <strong>405 runs</strong>, <code>explore_mid</code>, budget 1000</td>
+</tr>
+<tr>
+<td>Workers</td>
+<td><strong>12</strong>, single process, <code>ThreadPoolExecutor</code> (one shared CUDA context)</td>
+</tr>
+<tr>
+<td>Wall clock</td>
+<td><strong>180.4 min</strong> (22:03:44 → 01:04:18)</td>
+</tr>
+<tr>
+<td>Total run-seconds</td>
+<td>129,328.6 s = <strong>35.92 h</strong> → <strong>11.95× speedup</strong></td>
+</tr>
+<tr>
+<td>Mean wall time per run</td>
+<td>319.3 s (median 65.2 s, min 19.1 s, max 10,815.7 s)</td>
+</tr>
+<tr>
+<td>Outcome</td>
+<td>405 <code>ok</code>, 0 <code>error</code>, 0 crashed, 0 retried</td>
+</tr>
+<tr>
+<td>Records</td>
+<td><code>results/runs_phase2/</code>, 31.8 MB, full <code>(smiles, score, call_index)</code> buffer per run</td>
+</tr>
+</tbody>
+</table>
+<p>Mean per-run wall time by backbone: REINVENT 598.8 s, Augmented Memory 304.7 s, Graph GA 54.5 s.</p>
+<p>The 10,815 s maximum is <strong>wall time under contention, not compute</strong> — a run's clock starts when its
+thread is submitted, and with twelve GIL-bound workers a REINVENT run spends much of that interval
+waiting. The 35.92 h total is likewise an upper bound on true compute. Treat these as scheduling
+figures, not cost estimates.</p>
+<p>Phase 2 persists the <strong>full molecule buffer</strong> per run, which Phase 1 did not: Phase 1 kept only
+<code>(score, call_index)</code> and so held 4,050 molecules where Phase 2 holds roughly 405,000. Every metric
+in §4 beyond AUC is computable only because of that.</p>
+<hr />
+<h2>6. Gates</h2>
+<h3>Reproduction gate — 9/9 oracles survive</h3>
+<p>Each oracle's components are reimplemented in <code>src/phase2_components.py</code> and scored against TDC's
+oracle on a frozen probe set. The bar is <code>max |gmean(ours) − tdc| ≤ 1e-6</code>.</p>
+<table>
+<thead>
+<tr>
+<th>oracle</th>
+<th style="text-align: right;">probes</th>
+<th style="text-align: right;">max deviation</th>
+<th style="text-align: right;">min component range</th>
+<th style="text-align: right;">frac nonzero</th>
+<th>reproduces</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>amlodipine_mpo</code></td>
+<td style="text-align: right;">247</td>
+<td style="text-align: right;">5.55e-17</td>
+<td style="text-align: right;">1.0000</td>
+<td style="text-align: right;">0.996</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>fexofenadine_mpo</code></td>
+<td style="text-align: right;">233</td>
+<td style="text-align: right;">1.11e-16</td>
+<td style="text-align: right;">0.9997</td>
+<td style="text-align: right;">0.906</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>median1</code></td>
+<td style="text-align: right;">274</td>
+<td style="text-align: right;">5.55e-17</td>
+<td style="text-align: right;">1.0000</td>
+<td style="text-align: right;">0.894</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>median2</code></td>
+<td style="text-align: right;">326</td>
+<td style="text-align: right;">5.55e-17</td>
+<td style="text-align: right;">0.9843</td>
+<td style="text-align: right;">0.994</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>osimertinib_mpo</code></td>
+<td style="text-align: right;">238</td>
+<td style="text-align: right;">5.55e-17</td>
+<td style="text-align: right;">0.6753</td>
+<td style="text-align: right;">0.945</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>perindopril_mpo</code></td>
+<td style="text-align: right;">295</td>
+<td style="text-align: right;">5.55e-17</td>
+<td style="text-align: right;">0.9997</td>
+<td style="text-align: right;">0.942</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>ranolazine_mpo</code></td>
+<td style="text-align: right;">232</td>
+<td style="text-align: right;">5.55e-17</td>
+<td style="text-align: right;">0.9889</td>
+<td style="text-align: right;">0.996</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>sitagliptin_mpo</code></td>
+<td style="text-align: right;">219</td>
+<td style="text-align: right;">6.94e-18</td>
+<td style="text-align: right;">0.9928</td>
+<td style="text-align: right;">0.594</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>zaleplon_mpo</code></td>
+<td style="text-align: right;">170</td>
+<td style="text-align: right;">1.11e-16</td>
+<td style="text-align: right;">0.6065</td>
+<td style="text-align: right;">0.747</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<p>Deviations are at machine epsilon, six to seventeen orders of magnitude inside the tolerance. The
+reimplementation is exact.</p>
+<h3>The <code>drd2</code> tripwire — live</h3>
+<p><code>[0.0052, 0.0057, 0.0003, 0.0891]</code>, identical to the four probe values Phase 1 recorded. On
+scikit-learn ≥ 1.3 TDC's <code>drd2</code> pickle loads without error and returns 0.0 for everything; this
+check is the only thing standing between that and a silently garbage bioactivity cluster. The
+installed environment has scikit-learn 1.2.2.</p>
+<h3>Phase 1 overlap gate — failed</h3>
+<p>See §3. Persisted to <code>phase2_overlap_gate.json</code> including the failure, as the spec requires:</p>
+<pre><code class="language-json">{&quot;max_deviation&quot;: 0.038934073097212196, &quot;mean_signed_difference&quot;: 0.00073110486651921,
+ &quot;n_compared&quot;: 63, &quot;n_expected&quot;: 63, &quot;status&quot;: &quot;failed&quot;, &quot;tolerance&quot;: 1e-06}
+</code></pre>
+<p>The stored sign was negative as first written and is corrected here and in the file to match
+<code>phase2_overlap_cells.csv</code>, the primary record, where mean(P2 − P1) = +0.00073110486651921. See
+§8, defect 7.</p>
+<hr />
+<h2>7. Environment</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python</td>
+<td>3.11.18 (Windows)</td>
+</tr>
+<tr>
+<td>PyTorch</td>
+<td>2.14.1+cu126</td>
+</tr>
+<tr>
+<td>RDKit</td>
+<td>2026.09.2</td>
+</tr>
+<tr>
+<td>NumPy</td>
+<td>1.26.4</td>
+</tr>
+<tr>
+<td>scikit-learn</td>
+<td>1.2.2 (<strong>required</strong> — ≥1.3 breaks TDC's <code>drd2</code>/<code>jnk3</code> pickles)</td>
+</tr>
+<tr>
+<td>GPU</td>
+<td>NVIDIA GeForce RTX 4070 SUPER, 11.99 GB, sm_89</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>16 logical cores</td>
+</tr>
+<tr>
+<td>VRAM observed</td>
+<td>~4.4 GB of 11.99 GB at 12 concurrent workers</td>
+</tr>
+<tr>
+<td>Prior</td>
+<td><code>Prior.ckpt</code> sha256 <code>6fa349413b1ab701…</code>, 4,173,239 parameters</td>
+</tr>
+<tr>
+<td>Vendored</td>
+<td><code>mol_opt</code> shallow clone; <code>crossover.py</code> <code>c980bd2f…</code>, <code>mutate.py</code> <code>db4ee75e…</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>environment.yml</code> does not match this environment.</strong> It pins <code>scikit-learn&gt;=1.3</code> and
+<code>pytorch-cuda=11.8</code>; the environment that produced these results has scikit-learn 1.2.2 and
+CUDA 12.6. Rebuilding from the committed recipe would produce a stack whose <code>drd2</code> oracle is
+silently dead. Unfixed — see §8.</p>
+<hr />
+<h2>8. Defects found and fixed during execution</h2>
+<p>Four blocked the phase. The first two are code defects the pushed repository carried; both fixes
+already existed in unpushed local commits (<code>a269d4f</code>, <code>858229b</code>) and were restored here.</p>
+<p><strong>1. Graph GA could not import at all</strong> (<code>bbb3071</code>). Upstream's <code>mutate.py</code> uses the absolute
+import <code>main.graph_ga.crossover</code>, which needs the mol_opt root on <code>sys.path</code>; only
+<code>main/graph_ga</code> was on it, so <code>import mutate</code> raised <code>ModuleNotFoundError: No module named 'main'</code>
+at <code>phase0_lib</code> import time. That is load-time, so it killed <strong>all 405 runs</strong>, not just Graph GA's
+135. Fixed by putting both directories on the path.</p>
+<p><strong>2. The PMO suite could not be enumerated</strong> (<code>f5024a4</code>). <code>retrieve_all_benchmarks()</code> takes no
+positional argument, so <code>retrieve_all_benchmarks("PMO")</code> raised <code>TypeError</code> on every call and fell
+through to a fallback that globbed <code>*.yaml</code> stems under <code>mol_opt/main</code>, returning
+<code>hparams_default</code>, <code>hparams_tune</code>, <code>theme</code> — hyperparameter configs, not oracles. Part 2 then
+halted with all nine candidates reported absent from the suite. Fixed by parsing the
+<code>oracle_array</code> out of the vendored <code>make_run_prod.sh</code>, asserting exactly 23 oracles and that every
+Phase 0 oracle is among them.</p>
+<p><strong>3. The <code>mosaic</code> Jupyter kernel pointed at the wrong tree.</strong> Its <code>kernel.json</code> hard-coded
+<code>LCE_ROOT=&lt;old-checkout&gt;</code>, the old checkout, which has no Phase 2 code; the kernelspec's
+<code>env</code> block overrides the parent process, so setting <code>LCE_ROOT</code> on the command line had no effect.
+Repointed at this checkout; backup at <code>kernel.json.bak-20261121</code>. Environment fix, no commit.</p>
+<p><strong>4. The overlap gate's determinism assumption</strong> (§3.2). Found, diagnosed, <strong>not fixed</strong> — the fix
+is a design decision, not a patch. See §9.</p>
+<p>Three further defects were found after the run, in this document's own reporting rather than in the
+code that produced the numbers. All three are corrected in place above; none required touching the
+frozen rule, and no number the run produced was changed.</p>
+<p><strong>5. Criterion B's <code>novelty</code> row was read as nine oracles when its denominator is one</strong> (§4).
+Eight of the nine oracles are perfect three-way ties on <code>novelty</code> — exactly 1.0 in all 135 of their
+runs — and <code>_differing_fraction</code> excludes a tied oracle from the denominator. The reported 1.000 is
+one surviving oracle out of one. This was the only significant row in the phase and the only
+positive claim in the document; it does not survive. The underlying statistic is correct, the
+interpretation was not. The guard at <code>phase2_stats.criterion_B</code> fires only at <em>zero</em> survivors, so
+a single survivor is not flagged — a reporting gap, not a rule defect, and the fix is a survivor
+count in the output rather than a change to any threshold. That code change is <strong>pending, not
+applied</strong>: <code>tests/test_phase2.py</code> requires pandas, which the machine this correction was written on
+does not have, and an untested edit to the analysis code is a worse defect than the one it fixes.
+It belongs on the machine that ran the phase, together with a re-run of the 473 assertions and of
+<code>phase2_analysis.json</code>.</p>
+<p><strong>6. <code>front_coverage</code> is <code>front_size</code> / 1000 exactly</strong> (§4), in all 405 rows. Two of the four
+secondary metrics are one metric, so the metric set is 6 distinct quantities rather than 7 and the
+BH denominator of 4 counted one of them twice. Criterion B is explicitly non-verdict-bearing and
+the verdict is <code>REFUSED</code>, so nothing downstream moves; the rule is left as frozen and the defect is
+recorded instead.</p>
+<p><strong>7. <code>phase2_overlap_gate.json</code> stored the signed mean with the wrong sign.</strong> It held
+<code>mean_signed_difference: -0.00073110486651921</code>, while <code>phase2_analysis.json</code> and
+<code>phase2_overlap_cells.csv</code> both give mean(P2 − P1) = <strong>+</strong>0.00073110486651921. §3.1 quoted the
+positive value and §6 quoted the negative one from the same run. Corrected in the gate file to
+<code>+0.00073110486651921</code>, matching the cells CSV, which is the primary record. The magnitude, the
+<code>status: "failed"</code> and every other field are untouched.</p>
+<p>Not fixed, and recorded rather than silently corrected:</p>
+<ul>
+<li><code>Phase 2/oracle/</code> was created as a side effect of running the notebook from a kernel whose
+  working directory is the notebook's own folder; the real oracle cache is at the repo root.</li>
+<li><strong><code>src/phase1_lib.py</code> is not importable</strong> (design doc L9), and <strong>regenerating it does not fix
+  this</strong>. <code>python src/build_phase1.py</code> was re-run on 2026-11-22 and produced output byte-identical
+  to the committed file, so the library is not stale. The defect is structural: <code>phase1_source.py</code>
+  places <code>import phase0_lib as P0</code> inside a <code># %% @notebook-only</code> cell (line 228), which the
+  builder correctly excludes from the library, leaving six <code>P0.</code> references with no import. Fixing
+  it requires moving that import to a library cell in <code>src/phase1_source.py</code>, which is frozen.
+  Phase 1's notebook is unaffected, since the notebook keeps the cell.</li>
+<li><strong><code>Phase 2/phase2_power_gate.json</code> has an uncommitted whole-file diff</strong> of 649 insertions and 649
+  deletions, i.e. every line, with no content change — a line-ending rewrite from running on
+  Windows. Harmless, but it means the committed gate file and the working copy differ byte-for-byte
+  and the diff is unreadable. Normalise the line endings before committing.</li>
+</ul>
+<p>Fixed on 2026-11-22, in the generated files rather than upstream, because the generator
+(<code>src/phase0_source.py</code> Part 11) is frozen — so <strong>re-running <code>python src/build_notebook.py</code> reverts
+both</strong>, and both now carry header comments saying so:</p>
+<ul>
+<li><strong><code>environment.yml</code> pinned <code>scikit-learn&gt;=1.3</code></strong> (§7), the version on which TDC's <code>drd2</code> and
+  <code>jnk3</code> load without raising and return 0.0 for every molecule. Rebuilding from the committed
+  recipe produced a stack whose bioactivity oracles are silently dead. Now pinned <code>=1.2.2</code>, with
+  <code>numpy=1.26.4</code>, <code>python=3.11</code> and <code>pytorch-cuda=12.6</code> corrected to the environment of §7.</li>
+<li><strong><code>.gitignore</code> ignored every phase's logs.</strong> It covered <code>results/runs/</code> but not
+  <code>results/runs_phase2/</code>, and its bare <code>logs/</code> pattern matches at any depth — so <code>Phase 0/logs/</code>,
+  <code>Phase 1/logs/</code> and <code>Phase 2/logs/</code> were all excluded, including the directory this document
+  cites as the provenance for each of its numbers. <code>results/runs_phase2/</code> is now ignored and the
+  three phase log directories are explicitly re-included (§11).</li>
+</ul>
+<hr />
+<h2>9. The decision this phase hands back</h2>
+<p>The overlap gate cannot pass as written, because what it tests for does not exist. Three options,
+none of which may be taken by editing the frozen tolerance after seeing the result:</p>
+<ol>
+<li><strong>Make the runs deterministic and re-run.</strong> Replace the global-RNG seeding with per-run
+   <code>np.random.Generator</code> / <code>torch.Generator</code> objects threaded through the optimizers, then re-run
+   both phases' shared cells. This is the only option that makes the pre-registration's implicit
+   reproducibility claim true. It is also the most work and changes <code>phase0_lib</code>, which Phases 0
+   and 1 were run against.</li>
+<li><strong>~~Run the overlap check single-threaded.~~ — withdrawn; this cannot close the gate.</strong> The
+   proposal was to re-run the 63 shared cells with one worker, where experiment A shows the path
+   is bit-reproducible, and compare against Phase 1's manifest. It does not work: <strong>Phase 1's
+   sweep also ran at 12 workers through <code>ThreadPoolExecutor</code></strong> (<code>PHASE1_RESULTS.md</code> §"Sweep
+   execution"), so Phase 1's recorded values are themselves one threaded interleaving. A
+   single-threaded Phase 2 re-run yields the deterministic value, which differs from Phase 1's
+   threaded record by the same 1e-4 to 1e-2 and fails the 1e-6 tolerance just as the threaded run
+   did. Closing the gate this way would require re-running Phase 1's 63 cells single-threaded too,
+   and those cannot overwrite Phase 1's frozen manifest. What the re-run <em>can</em> establish — that
+   the path is bit-reproducible with one worker — is worth having as a standalone determinism
+   audit written to its own location, but it is not this gate.</li>
+<li><strong>Replace the gate with a statistical equivalence test</strong>, pre-registered before it is run — for
+   example, cross-phase mean difference within a stated fraction of the pooled seed SD. This
+   concedes that run-level equality is not available and tests distributional agreement instead.
+   It must be frozen before being evaluated, or it is post-hoc.</li>
+</ol>
+<p>With option 2 withdrawn, the gate is <strong>permanently unsatisfiable against the existing Phase 1
+manifest</strong>, and no re-run of any kind changes that. Two further facts bound the choice:</p>
+<ul>
+<li><code>src/phase0_lib.py</code> has not changed since commit <code>8692ea0</code> (2026-11-19), which predates both
+  sweeps. There is no code drift between the phases for the gate to have caught, so the gate had
+  nothing to find as well as no way to pass.</li>
+<li>Option 3 is now compromised in substance even if executed correctly in form. The 63 differences
+  have been seen — r = 0.998, max 0.0389, mean signed +0.00073 — so any equivalence bound chosen
+  from here is informed by the result it will be used to judge. Pre-registering it would make it
+  procedurally clean and still post-hoc in fact.</li>
+</ul>
+<p>That leaves option 1 as the only route to a <em>passing</em> cross-phase check, at the cost of changing
+<code>phase0_lib</code>, which Phases 0 and 1 were run against — and it buys a verdict on a hypothesis the
+criteria already place at the measurement ceiling. <strong>The recommendation of this document is
+therefore to close Phase 2 as <code>REFUSED</code> and not to pursue a verdict</strong>: fix the reporting defects
+(§8, done), run the determinism audit as a standalone fact, carry the non-reproducibility
+disclosure back into Phases 0 and 1, and spend the remaining effort on the Phase 1 write-up the
+<code>NULL</code> verdict already mandates. <strong>The choice remains a controller decision and is not taken
+here.</strong></p>
+<hr />
+<h2>10. What this phase decided, and what it did not</h2>
+<p><strong>Decided:</strong> nothing about metric sensitivity. The verdict is <code>REFUSED</code>.</p>
+<p><strong>Established:</strong></p>
+<ul>
+<li>Nine PMO multi-property oracles are reimplemented component-wise and reproduce TDC's scores to
+  machine epsilon (§6).</li>
+<li>A 405-run, full-buffer Phase 2 dataset exists, internally consistent and complete.</li>
+<li>The run path is bit-reproducible single-threaded and <strong>not</strong> reproducible under the thread pool,
+  with the mechanism identified and demonstrated (§3.2).</li>
+<li>Phase 2 and Phase 1 agree at r = 0.998 on their shared cells with no systematic drift.</li>
+<li>The cross-phase gate as frozen is unsatisfiable in principle, not merely unmet in this run, and
+  <code>phase0_lib.py</code> is unchanged since before either sweep (§9).</li>
+<li>Of the seven metrics, six are distinct: <code>front_coverage</code> is a rescaling of <code>front_size</code> (§4).</li>
+</ul>
+<p><strong>Not decided:</strong></p>
+<ul>
+<li>The novelty check (L4) — still an unperformed literature search.</li>
+<li>Oracle reuse (L1) — all nine candidates appeared in Phases 0–1; no clean held-out set exists
+  inside PMO.</li>
+<li>Whether a Pareto optimizer is worth building — <code>scalarization_loss</code> measures the cost, it does
+  not decide.</li>
+<li>Which of §9's options to take. Option 2 is withdrawn as unworkable and option 3 is
+  compromised by having seen the data; this document recommends closing as <code>REFUSED</code> rather than
+  pursuing option 1, but the choice is the controller's.</li>
+</ul>
+<hr />
+<h2>11. Artifacts</h2>
+<p>Everything in <code>Phase 2/</code>:</p>
+<table>
+<thead>
+<tr>
+<th>file</th>
+<th>what</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PHASE2_RESULTS.md</code></td>
+<td>this document</td>
+</tr>
+<tr>
+<td><code>landscape_phase2.ipynb</code></td>
+<td>the notebook, executed through Part 5 (pass 2 halted at the gate)</td>
+</tr>
+<tr>
+<td><code>preregistration_phase2.json</code></td>
+<td>the frozen rule, <code>42243abd61d9…</code></td>
+</tr>
+<tr>
+<td><code>phase2_power_gate.json</code></td>
+<td>the seed-count power analysis (committed before the sweep)</td>
+</tr>
+<tr>
+<td><code>phase2_reproduction_gate.json</code></td>
+<td>9/9 survivors, per-oracle deviations</td>
+</tr>
+<tr>
+<td><code>phase2_overlap_gate.json</code></td>
+<td>the failure, persisted</td>
+</tr>
+<tr>
+<td><code>phase2_analysis.json</code></td>
+<td>every number in §3–§4, machine-readable</td>
+</tr>
+<tr>
+<td><code>phase2_run_manifest.csv</code></td>
+<td>405 runs, one row each, metrics but not buffers</td>
+</tr>
+<tr>
+<td><code>phase2_overlap_cells.csv</code></td>
+<td>the 63 shared cells, both phases' AUC and the difference</td>
+</tr>
+<tr>
+<td><code>phase2_overlap_scatter.png</code></td>
+<td>figure 1</td>
+</tr>
+<tr>
+<td><code>phase2_overlap_diffs.png</code></td>
+<td>figure 2</td>
+</tr>
+<tr>
+<td><code>phase2_criterion0_replication.png</code></td>
+<td>figure 3</td>
+</tr>
+<tr>
+<td><code>phase2_primary_pair.png</code></td>
+<td>figure 4</td>
+</tr>
+<tr>
+<td><code>phase2_per_oracle_z.png</code></td>
+<td>figure 5</td>
+</tr>
+<tr>
+<td><code>phase2_criterionB_secondaries.png</code></td>
+<td>figure 6</td>
+</tr>
+<tr>
+<td><code>logs/</code></td>
+<td>every terminal log quoted in §12 — <strong>see the note below</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Run records are at <code>results/runs_phase2/</code> (405 files, 31.8 MB) — not in this folder because they
+are bulk data, and not in git.</p>
+<blockquote>
+<p><strong><code>Phase 2/logs/</code> is not in the repository.</strong> The root <code>.gitignore</code> carried a bare <code>logs/</code>
+pattern, which matches at any depth, so every phase's log directory was excluded — including the
+one this document cites as the provenance for each of its numbers. The same gap applies to
+<code>Phase 0/logs/</code> and <code>Phase 1/logs/</code>: no phase has ever had its logs committed. The pattern was
+corrected on 2026-11-22 with explicit re-inclusions for the three phase log directories, so they
+can now be tracked, but <strong>the files themselves still exist only on the machine that ran the
+phase</strong> and must be copied into the clone and committed. Until that happens, §12's excerpts are
+the only record of those logs that this repository holds, and the provenance claim in §13 cannot
+be checked from a fresh clone.</p>
+</blockquote>
+<hr />
+<h2>12. Terminal record</h2>
+<p>Full logs are copied into <code>Phase 2/logs/</code>. Excerpts below are verbatim.</p>
+<h3>Test suite — <code>logs/test_phase2.log</code></h3>
+<pre><code>==========================================================================
+473 assertions passed
+==========================================================================
+</code></pre>
+<h3>Notebook pass 1 — <code>logs/nb_phase2_pass1.log</code>, outputs read from the executed notebook</h3>
+<pre><code>project root     &lt;repo-root&gt;
+metric set       7 metrics, sha256 6f2b454fb736a7c9...
+primary pair     ('auc_top10', 'hypervolume')
+
+python  3.11.18   (Windows 10)
+torch   2.14.1+cu126
+rdkit   2026.09.2
+numpy   1.26.4
+CPU cores : 16
+GPU 0     : NVIDIA GeForce RTX 4070 SUPER  11.99 GB  (sm_89)
+
+  Prior.ckpt       16305.9 KB  sha256=6fa349413b1ab701...
+  crossover.py         5.7 KB  sha256=c980bd2f39f77c30...
+  mutate.py            4.4 KB  sha256=db4ee75ef64185c6...
+
+drd2 probe scores: [0.0052, 0.0057, 0.0003, 0.0891]
+tripwire OK -- drd2 is live
+
+candidates (9), derived from phase2_components and confirmed in the PMO suite:
+  amlodipine_mpo       2 components
+  fexofenadine_mpo     3 components
+  median1              2 components
+  median2              2 components
+  osimertinib_mpo      4 components
+  perindopril_mpo      2 components
+  ranolazine_mpo       4 components
+  sitagliptin_mpo      4 components
+  zaleplon_mpo         2 components
+
+Phase 2 sweep: 405 runs (9 oracles x 3 backbones x 15 seeds), 2.8 h at 12 workers
+
+dry check (2 runs at reduced budget, temporary directory) ...
+  amlodipine_mpo/reinvent AUC 0.4128 ok  buffer 200 molecules
+  amlodipine_mpo/graph_ga AUC 0.4280 ok  buffer 200 molecules
+
+pipeline OK
+</code></pre>
+<h3>The sweep — <code>logs/sweep_phase2.log</code></h3>
+<pre><code>405 jobs, budget 1000
+405 jobs, 405 to run, 12 workers, budget 1000
+[1/405] amlodipine_mpo__reinvent__explore_mid__seed7             AUC 0.4767 ok
+...
+[403/405] perindopril_mpo__reinvent__explore_mid__seed2            AUC 0.3925 ok
+[404/405] amlodipine_mpo__reinvent__explore_mid__seed5             AUC 0.4743 ok
+[405/405] ranolazine_mpo__reinvent__explore_mid__seed2             AUC 0.5272 ok
+
+sweep finished in 180.4 min
+all 405 jobs have a complete ok record
+</code></pre>
+<h3>Notebook pass 2 — <code>logs/nb_phase2_pass2.log</code></h3>
+<pre><code>GateHalt: Phase 1 overlap NOT reproduced: max |auc_top10 diff| = 0.0389 &gt; 1e-06
+over 63 cells (mean signed diff -0.000731). Worst:
+          oracle         backbone  seed  auc_top10_p1  auc_top10_p2
+    zaleplon_mpo augmented_memory     1      0.398591      0.359657
+         median2 augmented_memory     2      0.193570      0.164930
+    zaleplon_mpo         reinvent     2      0.395797      0.369927
+         median1         reinvent     1      0.196836      0.171344
+fexofenadine_mpo augmented_memory     2      0.630253      0.652983
+</code></pre>
+<h3>Determinism investigation — <code>logs/determinism_probe.log</code></h3>
+<pre><code>========================================================================
+A. sequential repeats of ('median1', 'reinvent', 1) at budget 200
+========================================================================
+  run 1 : 0.1265119026
+  run 2 : 0.1265119026
+  |diff|: 0.000e+00   identical=True
+
+========================================================================
+B. the same cell inside a 12-wide thread pool (11 other jobs alongside)
+========================================================================
+  ('median1', 'reinvent', 1) concurrent : 0.1262594795406512
+  ('median1', 'reinvent', 1) sequential : 0.1265119026
+  |diff| vs sequential: 2.524e-04   identical=False
+
+========================================================================
+C. bare-RNG control: two threads, each seeding the global RNG then drawing
+========================================================================
+  sequential  seed1=0.4170220047  seed2=0.4359949021
+  concurrent  rounds where a draw differed from its sequential value: 58/200
+</code></pre>
+<h3>Criteria — <code>logs/phase2_analysis.log</code></h3>
+<p>The first three lines are verbatim; the five criterion lines are <strong>condensed</strong> from that log's
+JSON blocks, and the last line is verbatim. The full JSON is in <code>phase2_analysis.json</code>.</p>
+<pre><code>loaded 405 Phase 2 records
+analysis frame: 405 rows
+overlap cells: 63
+
+--- criterion_0   auc_top10 0.4453 (augmented_memory), hypervolume 0.9419 (augmented_memory)
+                  n_stable 0, state &quot;neither&quot;
+--- criterion_A   winner_auc augmented_memory, winner_hv augmented_memory,
+                  differ false, replication 0.5072, passes false
+--- criterion_B   novelty fraction 1.0, p 0.000319, threshold 0.0125, significant
+--- criterion_C   gap 0.0, threshold 1.0, passes false
+--- criterion_G2  mean 0.5134, CI [0.3668, 0.6679]
+
+branch the frozen rule maps these criteria to: BENCHMARK-INSENSITIVE
+</code></pre>
+<hr />
+<h2>13. Reproducing this</h2>
+<p>Every command goes through <code>conda run</code> (the MSVC delay-load defect), with <code>PYTHONUTF8=1</code>
+everywhere, from the repository root with <code>LCE_ROOT</code> set to it.</p>
+<pre><code class="language-powershell">$env:LCE_ROOT = (Get-Location).Path; $env:PYTHONUTF8 = &quot;1&quot;
+
+# 1. the test suite -- 473 assertions, no GPU
+conda run --no-capture-output -n lce python -u tests/test_phase2.py
+
+# 2. notebook pass 1: environment, tripwire, PMO check, reproduction gate, dry check
+conda run --no-capture-output -n lce python -u -m jupyter nbconvert --to notebook `
+    --execute --inplace --ExecutePreprocessor.timeout=7200 `
+    --ExecutePreprocessor.kernel_name=mosaic &quot;Phase 2/landscape_phase2.ipynb&quot;
+
+# 3. the sweep (resumable; completed runs are skipped; never pass --force)
+conda run --no-capture-output -n lce python -u scripts/run_sweep_phase2.py --workers 12 `
+    *&gt; logs/sweep_phase2.log
+
+# 4. notebook pass 2: overlap gate, criteria, verdict, figures
+#    -- currently halts at the overlap gate, by design
+</code></pre>
+<p>The <code>mosaic</code> kernelspec must have <code>LCE_ROOT</code> pointing at this checkout, or pass 1 fails in its
+first cell with <code>ModuleNotFoundError: No module named 'phase2_components'</code>.</p>
+<p>The sweep is resumable: a record counts as complete only if it is <code>status: "ok"</code> <strong>and</strong> at the
+full budget of 1000, so error records and reduced-budget dry runs are retried rather than
+mistaken for results.</p>
+<hr />
+<p><em>Phase 2 executed 2026-11-21 → 2026-11-22. Verdict <code>REFUSED</code>. Every number in this document comes
+from a command whose output is in <code>Phase 2/logs/</code>; none is estimated, and none is carried over from
+a runbook.</em></p>
+</body></html>
