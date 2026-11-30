@@ -35,6 +35,36 @@ five backbones, and says so.
 
 ---
 
+## 0. First: pull, and copy the existing records across
+
+Two things bite every fresh clone, and a GPU operator hit both on 2026-12-01.
+
+**Pull before you read anything else.** `run_all_remote.sh`, `monitor.sh` and
+`environment-gpu.yml` were added after the first push. If `ls Ladder/remote/`
+shows only this README and the two runners, your clone is stale — `git pull
+origin main`. Do not write a substitute pipeline; it exists.
+
+**The completed records are NOT in git, and you need them.** `Ladder/.gitignore`
+excludes `runs/` (270 files, 207 MB), so a fresh clone has no `Ladder/runs/` at
+all. The sweeps will run fine without it, but the analysis will not be
+comparable: `graph_ga` and `mol_ga` are the baseline that every cross-backbone
+statement rests on. Without those 270 records you lose the budget-dependent rank
+flip comparison, and the ladder-wide parts of C_SCALE and C_FLOOR.
+
+Ask for `ladder_runs_graph_ga_mol_ga.tar.gz` and unpack it before STEP 5:
+
+```bash
+mkdir -p Ladder/runs
+tar xzf ladder_runs_graph_ga_mol_ga.tar.gz -C .
+ls Ladder/runs/ | grep -c graph_ga    # expect 135
+ls Ladder/runs/ | grep -c mol_ga      # expect 135
+```
+
+Running the sweeps first and the analysis later is fine — the records only
+matter at analysis time, so a missing tarball is not a reason to delay STEP 3.
+
+---
+
 ## 1. Environment
 
 The oracles must match the rest of the project exactly, or the runs are not
@@ -53,7 +83,9 @@ scikit-learn 1.2.2      # pinned project-wide; see the hazard note below
 > the pin is project-wide and `phase0_lib` runs a tripwire on it, so keep it.
 
 ```bash
+git pull origin main          # see 0. below; a stale clone lacks the scripts
 conda env create -f Ladder/remote/environment-gpu.yml
+conda activate mosaic-gpu
 conda activate mosaic-gpu
 python -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_name(0))"
 ```

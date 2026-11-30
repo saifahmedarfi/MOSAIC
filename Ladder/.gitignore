@@ -4,3 +4,6 @@
 runs/
 runs_checkonly/
 runs_checkonly_lm/
+
+# The evidence archive is committed deliberately; see Ladder/evidence/README.md
+!evidence/

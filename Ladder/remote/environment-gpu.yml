@@ -1,0 +1,65 @@
+# ---------------------------------------------------------------------------
+# GPU environment for Study 6's remaining backbones.
+#
+# Written 2026-12-01 because Ladder/remote/README.md section 1 told an operator
+# to `conda env create -f Ladder/remote/environment-gpu.yml` and that file did
+# not exist. A GPU operator reported it missing before installing anything,
+# which was the right call.
+#
+# Every version here is the version MEASURED in the environment that produced
+# the completed graph_ga and mol_ga sweeps (270 records), read out of that
+# interpreter with importlib.metadata, not copied from a wish-list. If a run on
+# this spec disagrees with those two backbones, the environment is the first
+# suspect and this header is the record of what it was supposed to be.
+#
+# TWO PINS ARE LOAD-BEARING. Neither is a preference.
+#
+#   scikit-learn=1.2.2   DO NOT RAISE. On scikit-learn >= 1.3 TDC's drd2, jnk3
+#                        and gsk3b pickles load WITHOUT ERROR and return 0.0
+#                        for every molecule. Nothing raises, nothing warns, and
+#                        three of the nine oracles are silently dead. The run
+#                        completes and the numbers are garbage.
+#
+#   PyTDC==1.1.15        DO NOT CHANGE, in either direction. The root
+#                        environment.yml says `PyTDC>=0.4.1`, which is wrong and
+#                        is corrected here: an unpinned install takes whatever
+#                        is current, and section 8 of the paper measures what a
+#                        PyTDC version change does - top-10 rank correlation
+#                        falls to 0.769 / 0.701 on optimizer molecules and one
+#                        oracle's top ten comes out ANTI-correlated. The
+#                        genetic_gfn authors ask for 0.4.0; installing it would
+#                        make that backbone incomparable with the two already
+#                        finished. See README.md section 2.2.
+#
+# numpy is held at 1.26.4 because scikit-learn 1.2.2 requires numpy < 2.
+#
+# pytorch-cuda: 12.6 is what the completed sweeps ran on. An operator on a
+# different driver should change ONLY this line - it is the one value here that
+# is about the hardware rather than about comparability. A reported node with
+# 2x RTX 2080 Ti on CUDA 13.2 will need a build matching that driver.
+# ---------------------------------------------------------------------------
+name: mosaic-gpu
+channels: [conda-forge, pytorch, nvidia]
+dependencies:
+  - python=3.11
+  - pip
+  - numpy=1.26.4            # pinned: scikit-learn 1.2.2 requires numpy < 2
+  - scipy=1.13.1
+  - pandas=2.3.3
+  - scikit-learn=1.2.2      # DO NOT RAISE. >=1.3 silently kills drd2/jnk3/gsk3b.
+  - matplotlib=3.11.2
+  - joblib=1.6.0
+  - tqdm
+  - rdkit=2026.9.2
+  - pytorch=2.15.0
+  - pytorch-cuda=12.6       # the ONLY line to change for your driver
+  # --- needed by the genetic_gfn adapter only (README section 2)
+  - polyleven
+  # --- needed to build deliverables/ in run_all_remote.sh
+  - nbconvert
+  - ipykernel
+  - pip:
+      - PyTDC==1.1.15       # EXACT. Not >=, not 0.4.0. See the header.
+      - wandb
+      - weasyprint
+      - markdown

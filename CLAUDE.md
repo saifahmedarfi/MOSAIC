@@ -2,7 +2,7 @@
 
 Phase 0 — the pre-registered falsification.
 
-**To run Phase 0 — or any part of it — follow [RUN_PHASE0.md](RUN_PHASE0.md) exactly.** It is
+**To run Phase 0 — or any part of it — follow [Phase 0/RUN_PHASE0.md](Phase%200/RUN_PHASE0.md) exactly.** It is
 the execution contract: stage order, exact commands, hard gates and stop conditions.
 [GUIDE.md](GUIDE.md) explains what the code does and which proposal section each part satisfies;
 [README.md](README.md) is the overview.
