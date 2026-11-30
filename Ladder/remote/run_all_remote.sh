@@ -23,6 +23,7 @@ ROOT="$PWD"
 PY="${PY:-python}"
 WORKERS="${WORKERS:-4}"
 STATE="Ladder/remote/.pipeline_state"
+PIDFILE="Ladder/remote/.pipeline_pid"
 LOGDIR="Ladder/remote/logs"
 mkdir -p "$LOGDIR" deliverables
 
@@ -31,7 +32,8 @@ stage() { echo "$1" > "$STATE"; log "STAGE $1"; }
 
 trap 'stage "ABORTED"; log "aborted"; exit 130' INT TERM
 
-log "pipeline start   workers=$WORKERS   python=$PY"
+echo $$ > "$PIDFILE"
+log "pipeline start   pid=$$   workers=$WORKERS   python=$PY"
 $PY -c "import torch;print('cuda',torch.cuda.is_available(),
 torch.cuda.get_device_name(0) if torch.cuda.is_available() else '')" 2>&1 | tail -2
 
@@ -214,4 +216,5 @@ done
 log "deliverables/ is built. Raw archive is ${SZ:-?} MB."
 log "If the archive is over 90 MB do NOT git add it; copy it across directly."
 log "=========================================================="
+rm -f "$PIDFILE"
 echo "REMOTE_PIPELINE_DONE"

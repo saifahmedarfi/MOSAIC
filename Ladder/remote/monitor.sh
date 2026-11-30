@@ -10,6 +10,7 @@ cd "$(dirname "$0")/../.." || exit 1
 
 INTERVAL="${INTERVAL:-30}"
 STATE="Ladder/remote/.pipeline_state"
+PIDFILE="Ladder/remote/.pipeline_pid"
 LOGDIR="Ladder/remote/logs"
 TOTAL=405                       # 3 remaining backbones x 135 cells
 
@@ -19,32 +20,36 @@ bar() {                         # bar <done> <total> <width>
   f=$(( d * w / t ))
   [ "$f" -gt "$w" ] && f=$w
   printf '['
-  printf '%0.s#' $(seq 1 $f) 2>/dev/null
-  printf '%0.s.' $(seq 1 $(( w - f ))) 2>/dev/null
+  [ "$f" -gt 0 ] && printf '%0.s#' $(seq 1 "$f")
+  [ $(( w - f )) -gt 0 ] && printf '%0.s.' $(seq 1 $(( w - f )))
   printf ']'
 }
 
 count() { ls Ladder/runs/ 2>/dev/null | grep -c "$1"; }
 
 while :; do
-  clear
+  clear 2>/dev/null || printf '\033[H\033[2J'
   NOW=$(date '+%F %T')
   ST=$(cat "$STATE" 2>/dev/null || echo "NOT STARTED")
-  ALIVE=$(pgrep -fc 'run_all_remote.sh' 2>/dev/null || echo 0)
+  # Liveness from the pipeline's OWN pid file, not a pattern match: a pgrep for
+  # the script name also matches anything merely mentioning it, which reads as
+  # RUNNING when nothing is.
+  PPID_=$(cat "$PIDFILE" 2>/dev/null || echo "")
+  if [ -n "$PPID_" ] && kill -0 "$PPID_" 2>/dev/null; then ALIVE=1; else ALIVE=0; fi
 
   echo "=============================================================================="
   echo " MOSAIC Study 6 — remote pipeline            $NOW"
   echo "=============================================================================="
   printf " stage        %s\n" "$ST"
   if [ "$ALIVE" -gt 0 ]; then
-    printf " pipeline     RUNNING (pid %s)\n" "$(pgrep -f 'run_all_remote.sh' | head -1)"
+    printf " pipeline     RUNNING (pid %s)\n" "$PPID_"
   elif [ "$ST" = "DONE" ]; then
     printf " pipeline     FINISHED\n"
   else
     printf " pipeline     NOT RUNNING  <-- if stage is not DONE, it died; relaunch\n"
   fi
-  printf " workers      %s python processes busy\n" \
-         "$(pgrep -fc 'spawn_main' 2>/dev/null || echo 0)"
+  NW=$(pgrep -fc 'spawn_main' 2>/dev/null); NW=${NW:-0}
+  printf " workers      %s worker processes busy\n" "$NW"
   echo "------------------------------------------------------------------------------"
 
   # ---- per-backbone
