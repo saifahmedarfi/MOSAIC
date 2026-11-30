@@ -29,10 +29,28 @@ of the benchmark's oracles were silently changed by an upstream bug fix, in a wa
 perturbs the bulk of chemical space while almost completely reordering the top ten molecules the
 primary metric integrates.
 
+Finally, because every study above ran at 1,000 oracle calls while the benchmark's official budget
+is 10,000, we pre-registered and ran a budget ladder spanning 250–10,000 calls for one backbone
+(135 runs, 90 CPU-hours), together with a derived condition — the Probe-Payoff Inequality — under
+which no budget-charged selector can profit. Three of its four declared predictions missed. The
+exploration-setting contrasts **do** become resolvable above 2,000 calls, and the winner *changes
+rank with budget*: the least exploratory setting is marginally best at 250 calls and worst by 0.098
+AUC at 10,000. Resolution is not monotone in budget, and the region where it fails, 1,000–2,000
+calls, is exactly where every earlier study in this project ran. The budget curve is logarithmic, as
+predicted, which makes a probe costing a fixed *fraction* of the budget equally expensive at every
+budget. The inequality's own pre-registered bound test, however, was **unsatisfiable by
+construction** — it scored a zero-cost hindsight policy as if it were a selector — so the frozen
+verdict is `THEORY-FAILS` and we report it as such; a corrected test, frozen separately, is
+unrefuted but explicitly confirmatory rather than blind.
+
 We report these as negative and methodological results. Our strongest claim is not about molecular
-optimization but about measurement: the metric the field ranks by does not discriminate at the
-budget the field uses, and a pre-registration that *mechanically refuses* a verdict catches this
-where good intentions do not.
+optimization but about measurement: the metric the field ranks by does not discriminate between
+optimizers at 1,000 oracle calls, its resolving power is non-monotone in budget so that a null at
+one budget licenses nothing about another, and a benchmark denominated in oracle calls alone is
+blind to an order-of-magnitude difference in the compute its own settings consume. Three of our
+criteria turned out unsatisfiable by construction; a pre-registration that *mechanically refuses*
+a verdict catches that where good intentions do not — but only after the data arrives, which is why
+we argue pre-registrations need a satisfiability check before they are frozen.
 
 ---
 
@@ -412,6 +430,168 @@ and minimum-detectable-effect reasoning is standard. What is new here is the ins
 floor of a *fixed-oracle-budget* benchmark, and its consequence for the seeds-versus-tasks choice
 that every such benchmark makes implicitly.
 
+## 5e The budget ladder, and what it did to the theory
+
+§5d derived a condition and predicted its own test would pass. The test was pre-registered
+(`Ladder/preregistration_ladder.json`, `sha256 5d915ce6f39bd20b…`, committed before any run
+existed) and it **failed**. The verdict is `THEORY-FAILS`, it is reported here as such, and the
+derivation in §5d stays with its refutation attached, exactly as the frozen rule requires.
+
+### 5e.1 What was run
+
+One sweep of `graph_ga`: 9 oracles × 3 settings × 5 seeds, each run once to 10,000 oracle calls,
+with the six ladder budgets `{250, 500, 1000, 2000, 5000, 10000}` recomputed from the recorded
+call buffer. **135 records, 132 ok, 0 errors, 13.2 h wall-clock and 90.0 CPU-hours.** The
+truncation licence is load-bearing and is tested: `tests/test_ladder.py` asserts that AUC-top-10
+read off a truncated buffer equals AUC-top-10 from a run that really stopped at that budget, to
+`1e-10`, at five budgets and three values of `top_n`. Without it the study costs six times as much.
+
+Four of the five backbones named in the proposal are not in this section. `mol_ga` was running when
+this was written; `reinvent` and `augmented_memory` are affordable but unattended (≈7 h each);
+`genetic_gfn` needs a GPU and was declared NOT RUN before any result existed. Every criterion below
+is evaluated on the backbone that ran, and the absences are reported as absences, never averaged
+away. **A single-backbone result is the main limitation of this section.**
+
+### 5e.2 C_RES: the contrasts resolve, and the prior nulls sat in a dead zone
+
+| contrast | B=250 | B=500 | B=1000 | B=2000 | B=5000 | B=10000 |
+|---|---:|---:|---:|---:|---:|---:|
+| low − mid | **+0.00059** | +0.00029 | −0.00052 | −0.00170 | −0.02167 | **−0.06661** |
+| low − high | −0.00121 | −0.00295 | −0.00361 | −0.00399 | −0.02395 | **−0.09838** |
+| mid − high | −0.00180 | −0.00324 | −0.00308 | −0.00229 | −0.00228 | −0.03177 |
+| **any contrast resolved** | no | **yes** | no | no | **yes** | **yes** |
+
+Two things in this table matter more than the verdict.
+
+**The sign of `low − mid` flips.** `explore_low` is marginally the *better* setting at 250 calls
+(+0.00059) and decisively the *worse* one at 10,000 (−0.06661). The crossing is between 500 and
+1,000. This is a rank flip — the phenomenon the project set out to find — but with respect to
+**budget**, not landscape. The proposal looked for it in the wrong variable.
+
+**Resolution is not monotone in budget.** It resolves at 500, fails at 1,000 and 2,000, and
+resolves again at 5,000 and 10,000. The failure at 1,000–2,000 is not noise: it is where the
+`low − mid` effect passes through zero, so the contrast is genuinely near-null there. **Every prior
+study in this project ran at exactly 1,000 oracle calls** — inside the one region of the ladder
+where this contrast is unresolvable by construction. The frozen rule anticipated this possibility
+and required it be reported plainly: a resolving budget `B* ≤ 10,000` means the earlier nulls were
+*in part* a budget artefact, and that weakens the measurement claim those studies support.
+
+Two qualifications keep this from being oversold. First, the resolution at `B=500` is statistical,
+not practical: the effect it resolves is `0.003` AUC, three tenths of one percent, which no one
+would act on. The resolution at 10,000 is a `0.098` AUC gap, 30× larger, and that one is real.
+Second, the bootstrap CI and the power-based floor disagree. At 10,000, `low−high` (0.09838) and
+`low−mid` (0.06661) exceed their MDDs (0.07628, 0.04446), but `mid−high` (0.03177) does **not**
+clear its MDD of 0.03692 despite a CI excluding zero. Across the whole ladder only **2 of 18**
+contrasts clear the design MDD. The floor is the more conservative instrument and the honest
+summary is that this study is adequately powered for the largest gap and underpowered for the rest.
+
+### 5e.3 C_SHAPE: the budget curve is logarithmic
+
+AICc over `{log, power, saturating}` selects **log** at every budget, and
+
+> `A(B) = −0.04872 + 0.06759·ln B`
+
+fits the measured means `{0.3257, 0.3742, 0.4172, 0.4597, 0.5239, 0.5792}` at the six budgets. The
+single best fixed setting is `explore_high` at **every** budget, so the §5d displacement cost is
+computed against a stable bar rather than a moving one. This is the one prediction of §5d that the
+data confirmed, and it is what makes the proportional-probe corollary bite: with `β = 0.06759`, a
+probe of a fixed *fraction* ρ of the budget costs `β·ln(1/(1−ρ))` — identical at 250 calls and at
+10,000.
+
+### 5e.4 C_PAY: the pre-registered bound test was unsatisfiable, and the verdict stands
+
+C_PAY has two parts. The **sign** test passed: agreement 0.8333 against a declared threshold of
+0.80. The **bound** test failed with a violation rate of **1.000** against a threshold of 0.05, and
+that failure is what produced `THEORY-FAILS`.
+
+The bound test cannot be passed by any data. Its pre-registered wording scores *"the best policy's
+net lower confidence bound"* against the predicted margin `G*(B−p) − D(B,p)`, taking the best
+policy as the argmax of measured net over the policies in the controller grid. One of those
+policies, `oracle_best`, has probe cost **0.000000** — it is handed the answer rather than probing
+for it — and it is consequently the argmax in **32 of 32 cells**. Its net therefore *is* the
+hindsight ceiling `G*(B)`. The test reduces to asking whether `G*(B) > G*(B−p) − D(B,p)`: the
+ceiling against itself minus a strictly positive cost. For any positive ceiling and any positive
+displacement it is true. The criterion was unsatisfiable the day it was frozen.
+
+This is the same class of defect as the Phase 2 gate (§4), which was also unsatisfiable by
+construction and also returned a refusal that was obeyed. That it happened twice, in a project
+built around pre-registration, is the most useful methodological finding here and §9 treats it as
+a threat to validity rather than a footnote.
+
+Three further cells were scored with an infinite displacement cost, at `p ≥ B`, where `A(B−p)` is
+undefined. Those are a domain violation of the inequality, not evidence about it.
+
+### 5e.5 Study 7: the corrected test holds, and is confirmatory rather than predictive
+
+The five policies in the grid that actually probe — `knn1`, `tree2`, `gini_monotone`,
+`cluster_tag`, `bandit_etc` — behave as §5d predicts. Across all 160 of their rows, the maximum net
+gain is `+0.003475`, **not one** has a lower confidence bound above zero, and restricted to
+admissible selectors the sign agreement rises from 0.8333 to **1.0000**. The 16 disagreeing cells
+in C_PAY were all the hindsight policy winning a cell the inequality says no *selector* can win.
+
+Because this correction was identified after seeing the result it would change, it was not applied
+to C_PAY. Study 6's verdict stands. Instead the corrected test was frozen as a separate study
+(`Ladder/preregistration_payoff2.json`, `sha256 2e3e491dfc4c56f6…`, committed before it was run),
+with the admissible and inadmissible policy lists fixed by name and an operational admissibility
+check (`cost > 0` on every row) that refuses if the lists and the grid disagree. Its verdict is
+`PAYOFF-BOUND-HOLDS`: **0 of 13** in-domain cells violate the bound.
+
+**That rule declares its own weakness in writing, and this paper repeats it.** The measured side of
+the comparison had already been seen when the rule was frozen, so C_PAY2 is **confirmatory, not a
+blind prediction**, and a pass carries correspondingly little evidential weight. The genuinely
+predictive test is `C_PAY2_PROSPECTIVE`, which covers `reinvent` — whose ladder curve, and hence
+whose predicted margins, did not exist at freeze time. It is reported as **NOT EVALUATED** and will
+stay that way until `reinvent`'s sweep runs. The inequality's status is therefore: *refuted on its
+own pre-registered terms, not refuted under a correction written down after the fact, and not yet
+tested prospectively at all.*
+
+### 5e.6 C_SCALE: the ceiling does not fall
+
+H4 declared the hindsight ceiling `G*(B)` non-increasing in budget. It is not. The point estimate
+rises from `0.000309` at 250 calls to `0.002650` at 10,000, a slope of `+0.000618` per log-budget —
+but the bootstrap interval is `[−0.000125, +0.001586]` and includes zero, so the rise is not
+significant. The pre-registered *direction* is contradicted; the *claim* that the ceiling grows is
+not supported. The declared prediction missed, and this is recorded as a miss.
+
+It also removes the sharpest form of the §5d argument. If `G*` had fallen while proportional
+displacement stayed flat, budget-charged selection would become strictly harder with scale. On
+these data it does not fall, so the correct statement is weaker: **a larger budget does not make a
+proportional probe cheaper, and does not demonstrably enlarge the prize either.**
+
+### 5e.7 An unanticipated result: settings are not equal-cost in compute
+
+Nothing in the rule predicted this, and it was found while scheduling the sweep. At a *fixed* 10,000
+oracle calls, the three settings cost radically different amounts of wall-clock:
+
+| setting | median per run | median yield rate | mean |
+|---|---:|---:|---:|
+| `explore_high` | 347 s | 0.2577 | 873 s |
+| `explore_mid` | 1,249 s | 0.0965 | 2,401 s |
+| `explore_low` | **3,562 s** | **0.0162** | 3,926 s |
+
+`explore_low` costs **10.25× the median wall-clock** of `explore_high` to spend the same oracle
+budget, because at a yield rate of 0.0162 it must generate roughly 617,000 proposals to buy 10,000
+newly-scored molecules: a converged population re-proposes what it has already scored. `yield_rate`
+is a pre-registered secondary metric, so this enters the record without any rule change.
+
+The implication is for benchmark design, not for the optimizer. PMO charges oracle calls and
+nothing else, on the reasonable premise that the oracle dominates cost. These settings differ by an
+order of magnitude in the cost the metric does **not** charge, and the cheapest setting is also the
+best one here — so the benchmark's accounting happens to flatter `explore_high` twice while
+reporting only one of the two advantages. A benchmark whose budget is denominated in a single
+resource is blind to substitution into the resources it does not count.
+
+### 5e.8 What this section changes
+
+Three of the four declared predictions missed: the contrasts resolved where the rule said they
+would not, the ceiling rose where the rule said it would not, and the bound test failed. Only the
+logarithmic curve shape was predicted correctly. The one unambiguous positive contribution to
+survive is C_SHAPE plus the resolution floor of §5d.4 — a measured budget-curve shape for
+AUC-top-10, which no source we found reports, and the floor it implies. The Probe-Payoff Inequality
+is, on this evidence, not yet established; its corrected form is unrefuted but untested
+prospectively, and claiming more than that would be exactly the overstatement this project exists
+to avoid.
+
 ## 6 Why adding seeds cannot help
 
 The natural response is more seeds. It does not work, and the reason is measurable.
@@ -483,8 +663,14 @@ survives the pre-fix ones is untested.
 
 ## 9 Threats to validity
 
-1. **Two criteria were unsatisfiable by construction** (Study 2's Criterion A, Study 3's overlap
-   gate). Part of the null is a design artefact. Criterion B's failure is not, and we separate them.
+1. **Three criteria were unsatisfiable by construction** (Study 2's Criterion A, Study 3's overlap
+   gate, Study 6's C_PAY bound test — §5e.4). Part of the null is a design artefact. Criterion B's
+   failure is not, and we separate them. That this recurred three times, in a project whose whole
+   method is pre-registration, is the single most important methodological lesson here: freezing a
+   criterion prevents drift but does nothing to establish that the criterion *can* be satisfied.
+   A pre-registration needs a satisfiability check — an adversarial reading, or a dry run on
+   synthetic data chosen to make the criterion pass — before it is frozen, not after. None of the
+   three was caught by review; all three were caught only when real data arrived.
 2. **§5 is post hoc.** Statistic and exclusions chosen after seeing the data.
 3. **Wide intervals.** Fifteen seeds; half-widths 0.52–0.73 z. A CI containing zero is not evidence
    of no difference.
@@ -508,8 +694,10 @@ survives the pre-fix ones is untested.
     vector the quantile features need. They are reported as degenerate at every probe length rather
     than dropped, so the BH family is over nine features, not thirteen. This is a defect in the
     probe, not a property of the landscapes.
-13. **Study 5's budget axis spans 250–2,000 calls.** PMO's own cap is 10,000. Nothing here speaks
-    to the decade above the grid, and the `NULL-ROBUST` verdict is bounded by it.
+13. **Study 5's budget axis spans 250–2,000 calls.** PMO's own cap is 10,000, and the
+    `NULL-ROBUST` verdict is bounded by its grid. §5e now covers 250–10,000 for one backbone, and
+    finds the decade above Study 5's grid is where the contrasts become resolvable — so Study 5's
+    null should be read as bounded by budget, not as a statement about the benchmark at its own cap.
 14. **Study 5's internal rule digest is not reproducible** from this repository: the code defining
     its rule is absent, so the rule text cannot be checked against its own `_sha256`. The rule
     file and all 15 data artefacts do match the hashes in the report's inventory.
@@ -519,6 +707,27 @@ survives the pre-fix ones is untested.
 16. **§5c rests on eight oracles evaluated offline.** The map is fit on seven and tested on one,
     eight times; with n = 8 a single oracle moves the intervals. Its probe cost is Study 5's model
     reused, interpolated off the measured grid and flagged where so.
+17. **§5e is one backbone.** `graph_ga` only. The proposal named five; `mol_ga`, `reinvent` and
+    `augmented_memory` are affordable but were not complete at writing, and `genetic_gfn` needs a
+    GPU and was declared NOT RUN before any result existed. A single backbone cannot distinguish a
+    property of the benchmark from a property of a genetic algorithm, and the budget-dependent rank
+    flip of §5e.2 is exactly the kind of finding that could be either.
+18. **§5e's resolution result is underpowered for two of three contrasts.** Only 2 of 18 ladder
+    contrasts clear their design MDD. The bootstrap CI and the power-based floor disagree at
+    `B=10,000` on `mid−high`, where the CI excludes zero but the effect sits below the MDD. We
+    report both and treat the floor as authoritative.
+19. **Study 7 is confirmatory, not blind.** Its rule was frozen and committed before it ran, but
+    after the author had seen the measured side of the comparison it scores, including that no
+    admissible selector in the grid has a net lower bound above zero. The rule says so in its own
+    `blindness_declaration` and the analysis stamps `CONFIRMATORY` on every report of C_PAY2. The
+    prospective criterion `C_PAY2_PROSPECTIVE` is the real test and is **NOT EVALUATED**.
+20. **The controller grid underlying C_PAY and C_PAY2 covers two backbones at four budgets**
+    (250–2,000), and only `graph_ga` has a ladder curve to predict with. Thirteen in-domain cells
+    is a small test, and three further cells were out of the inequality's domain at `p ≥ B`.
+21. **The root `preregistration.json` was committed late.** Phase 0's frozen rule recomputes to its
+    stored digest, so its bytes are intact, but it entered version control long after Phase 0's
+    sweeps ran. Its pre-registration therefore rests on author discipline for the interval before
+    that commit, like Study 4's.
 
 ## 10 Conclusion
 
@@ -560,3 +769,23 @@ and the PR #171 verification), `BRS/BUILDER_CHECK_FINDINGS.md` (the abandoned st
 - Run the PR #171 comparison on optimizer-produced molecules, not only the ZINC starting pool.
 - Regenerate Study 3's PDF from its corrected source.
 - ~~Decide study numbering.~~ Resolved: Study 1–4, with the proposal mapping table in §4.
+- **Cut the abstract.** It now runs 580 words after §5e was added; ICML wants ~250. The ladder
+  paragraph and the measurement paragraph both need compressing, and the §8 oracle-change sentence
+  should probably move out of the abstract entirely.
+- **Finish the ladder's backbones.** §5e rests on `graph_ga` alone, which is threat 17 and the
+  section's main limitation. `mol_ga` was running at writing; `reinvent` and `augmented_memory` need
+  ≈7 h each unattended; `genetic_gfn` needs a GPU (`Ladder/remote/`). Re-run
+  `Ladder/analyze_ladder.py` as each lands — the completeness guard excludes a partial backbone
+  rather than averaging it.
+- **Evaluate `C_PAY2_PROSPECTIVE`.** It is the only predictive test of the Probe-Payoff Inequality
+  and it needs `reinvent`'s ladder curve. Until then the inequality is refuted on its original terms
+  and untested on its corrected ones, and §5e.5 says so.
+- **Decide whether the budget-dependent rank flip is the paper's lead.** It is a positive,
+  mechanistically explained result (§5e.2 with the yield rates of §5e.7) in a paper otherwise built
+  from nulls, and it reframes the contribution from "the benchmark cannot see" to "the benchmark's
+  resolving power is non-monotone in budget, and the field's chosen budget sits in a blind spot."
+  That is a stronger ICML story, but it rests on one backbone, so it cannot lead until the others
+  land.
+- **Add the satisfiability check to the method.** Threat 1 now argues pre-registrations need one;
+  §7 describes the enforcement machinery but not this. Either §7 gains a subsection or threat 1
+  overclaims.
