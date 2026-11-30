@@ -9,19 +9,19 @@ Declared modal outcome (frozen before the sweep): `LADDER-NULL-PERSISTS` → **m
 Pre-registration sha256 `5d915ce6f39bd20b666d8c2615aed6be...`, verified at analysis time.
 
 > [!NOTE]
-> 540 missing and 0 errored cells, reported in `sweep_status`
+> 405 missing and 0 errored cells, reported in `sweep_status`
 
 > [!NOTE]
-> backbones with no records at all: augmented_memory, genetic_gfn, mol_ga, reinvent
+> backbones with no records at all: augmented_memory, genetic_gfn, reinvent
 
 ## 1. What ran
 
 | field | value |
 |---|---|
-| backbones analysed | graph_ga |
+| backbones analysed | graph_ga, mol_ga |
 | backbones excluded (incomplete grid) | none |
-| backbones absent (no records) | augmented_memory, genetic_gfn, mol_ga, reinvent |
-| missing cells | 540 |
+| backbones absent (no records) | augmented_memory, genetic_gfn, reinvent |
+| missing cells | 405 |
 | errored cells | 0 |
 | rows expected per backbone | 810 |
 
@@ -31,24 +31,45 @@ Paired per-oracle differences in AUC-top-10, 95% bootstrap CI with the oracle as
 
 | backbone | budget | contrast | mean Δ | 95% CI | Holm p | resolved |
 |---|---:|---|---:|---|---:|---|
-| `graph_ga` | 250 | explore_low_vs_explore_high | -0.00121 | [-0.00317, 0.00034] | 0.1372 | no |
-| `graph_ga` | 250 | explore_low_vs_explore_mid | 0.00059 | [0.00006, 0.00121] | 0.0216 | no |
-| `graph_ga` | 250 | explore_mid_vs_explore_high | -0.00180 | [-0.00400, -0.00013] | 0.0280 | no |
-| `graph_ga` | 500 | explore_low_vs_explore_high | -0.00295 | [-0.00668, -0.00007] | 0.0410 | no |
-| `graph_ga` | 500 | explore_low_vs_explore_mid | 0.00029 | [-0.00072, 0.00133] | 0.6000 | no |
-| `graph_ga` | 500 | explore_mid_vs_explore_high | -0.00324 | [-0.00627, -0.00082] | 0.0018 | **YES** |
-| `graph_ga` | 1000 | explore_low_vs_explore_high | -0.00361 | [-0.01113, 0.00169] | 0.3254 | no |
-| `graph_ga` | 1000 | explore_low_vs_explore_mid | -0.00052 | [-0.00337, 0.00183] | 0.7590 | no |
-| `graph_ga` | 1000 | explore_mid_vs_explore_high | -0.00308 | [-0.00818, 0.00070] | 0.1482 | no |
-| `graph_ga` | 2000 | explore_low_vs_explore_high | -0.00399 | [-0.01300, 0.00251] | 0.3594 | no |
-| `graph_ga` | 2000 | explore_low_vs_explore_mid | -0.00170 | [-0.00675, 0.00236] | 0.4860 | no |
-| `graph_ga` | 2000 | explore_mid_vs_explore_high | -0.00229 | [-0.00677, 0.00121] | 0.2484 | no |
-| `graph_ga` | 5000 | explore_low_vs_explore_high | -0.02395 | [-0.04478, -0.00628] | 0.0020 | **YES** |
-| `graph_ga` | 5000 | explore_low_vs_explore_mid | -0.02167 | [-0.04104, -0.00434] | 0.0102 | **YES** |
-| `graph_ga` | 5000 | explore_mid_vs_explore_high | -0.00228 | [-0.00662, 0.00201] | 0.3016 | no |
-| `graph_ga` | 10000 | explore_low_vs_explore_high | -0.09838 | [-0.14941, -0.05067] | 0.0001 | **YES** |
-| `graph_ga` | 10000 | explore_low_vs_explore_mid | -0.06661 | [-0.09608, -0.03747] | 0.0001 | **YES** |
-| `graph_ga` | 10000 | explore_mid_vs_explore_high | -0.03177 | [-0.05733, -0.00935] | 0.0042 | **YES** |
+| `graph_ga` | 250 | explore_low_vs_explore_high | -0.00121 | [-0.00318, 0.00035] | 0.1450 | no |
+| `graph_ga` | 250 | explore_low_vs_explore_mid | 0.00059 | [0.00007, 0.00123] | 0.0242 | no |
+| `graph_ga` | 250 | explore_mid_vs_explore_high | -0.00180 | [-0.00402, -0.00012] | 0.0288 | no |
+| `graph_ga` | 500 | explore_low_vs_explore_high | -0.00295 | [-0.00679, -0.00008] | 0.0398 | no |
+| `graph_ga` | 500 | explore_low_vs_explore_mid | 0.00029 | [-0.00072, 0.00134] | 0.5980 | no |
+| `graph_ga` | 500 | explore_mid_vs_explore_high | -0.00324 | [-0.00632, -0.00080] | 0.0016 | **YES** |
+| `graph_ga` | 1000 | explore_low_vs_explore_high | -0.00361 | [-0.01134, 0.00166] | 0.3070 | no |
+| `graph_ga` | 1000 | explore_low_vs_explore_mid | -0.00052 | [-0.00328, 0.00187] | 0.7374 | no |
+| `graph_ga` | 1000 | explore_mid_vs_explore_high | -0.00308 | [-0.00815, 0.00069] | 0.1492 | no |
+| `graph_ga` | 2000 | explore_low_vs_explore_high | -0.00399 | [-0.01306, 0.00238] | 0.3540 | no |
+| `graph_ga` | 2000 | explore_low_vs_explore_mid | -0.00170 | [-0.00673, 0.00248] | 0.4802 | no |
+| `graph_ga` | 2000 | explore_mid_vs_explore_high | -0.00229 | [-0.00675, 0.00120] | 0.2456 | no |
+| `graph_ga` | 5000 | explore_low_vs_explore_high | -0.02395 | [-0.04446, -0.00621] | 0.0016 | **YES** |
+| `graph_ga` | 5000 | explore_low_vs_explore_mid | -0.02167 | [-0.04089, -0.00449] | 0.0092 | **YES** |
+| `graph_ga` | 5000 | explore_mid_vs_explore_high | -0.00228 | [-0.00663, 0.00206] | 0.3088 | no |
+| `graph_ga` | 10000 | explore_low_vs_explore_high | -0.09838 | [-0.14962, -0.04939] | 0.0001 | **YES** |
+| `graph_ga` | 10000 | explore_low_vs_explore_mid | -0.06661 | [-0.09595, -0.03773] | 0.0001 | **YES** |
+| `graph_ga` | 10000 | explore_mid_vs_explore_high | -0.03177 | [-0.05738, -0.00933] | 0.0034 | **YES** |
+| `mol_ga` | 250 | explore_low_vs_explore_high | 0 | -- | -- | *degenerate* |
+| `mol_ga` | 250 | explore_low_vs_explore_mid | 0 | -- | -- | *degenerate* |
+| `mol_ga` | 250 | explore_mid_vs_explore_high | 0 | -- | -- | *degenerate* |
+| `mol_ga` | 500 | explore_low_vs_explore_high | 0 | -- | -- | *degenerate* |
+| `mol_ga` | 500 | explore_low_vs_explore_mid | 0 | -- | -- | *degenerate* |
+| `mol_ga` | 500 | explore_mid_vs_explore_high | 0 | -- | -- | *degenerate* |
+| `mol_ga` | 1000 | explore_low_vs_explore_high | -0.00084 | [-0.00359, 0.00207] | 0.5510 | no |
+| `mol_ga` | 1000 | explore_low_vs_explore_mid | 0.00093 | [-0.00096, 0.00278] | 0.3256 | no |
+| `mol_ga` | 1000 | explore_mid_vs_explore_high | -0.00178 | [-0.00450, 0.00105] | 0.2082 | no |
+| `mol_ga` | 2000 | explore_low_vs_explore_high | -0.00254 | [-0.01597, 0.00797] | 0.7332 | no |
+| `mol_ga` | 2000 | explore_low_vs_explore_mid | 0.00000 | [-0.00656, 0.00477] | 0.9286 | no |
+| `mol_ga` | 2000 | explore_mid_vs_explore_high | -0.00254 | [-0.01037, 0.00473] | 0.5274 | no |
+| `mol_ga` | 5000 | explore_low_vs_explore_high | -0.00887 | [-0.02825, 0.00688] | 0.3384 | no |
+| `mol_ga` | 5000 | explore_low_vs_explore_mid | -0.00213 | [-0.01087, 0.00529] | 0.6338 | no |
+| `mol_ga` | 5000 | explore_mid_vs_explore_high | -0.00674 | [-0.02063, 0.00479] | 0.3030 | no |
+| `mol_ga` | 10000 | explore_low_vs_explore_high | -0.02433 | [-0.04339, -0.00797] | 0.0016 | **YES** |
+| `mol_ga` | 10000 | explore_low_vs_explore_mid | -0.01314 | [-0.02309, -0.00249] | 0.0164 | **YES** |
+| `mol_ga` | 10000 | explore_mid_vs_explore_high | -0.01119 | [-0.02553, 0.00196] | 0.1006 | no |
+
+> [!NOTE]
+> **6 contrasts are marked *degenerate***: every per-oracle difference is exactly zero, because the two settings produced identical runs at that budget. This is a real property of a configuration, not a null result about the settings — `mol_ga`'s 500-molecule starting population is scored before any exploration setting takes effect, so at the lowest ladder rungs the three settings are byte-identical at a given seed. Degenerate contrasts are excluded from the Holm family, so they do not make the real tests harder to pass, and they are never counted as evidence of a null.
 
 **Smallest resolving budget: 500.** The earlier nulls are, at least in part, a budget artefact.
 
@@ -59,12 +80,14 @@ Paired per-oracle differences in AUC-top-10, 95% bootstrap CI with the oracle as
 | backbone | fixed setting | best family | AICc log | AICc power | AICc saturating | concave |
 |---|---|---|---:|---:|---:|---|
 | `graph_ga` | explore_high | **log** | -59.54 | -54.51 | -27.78 | yes |
+| `mol_ga` | explore_high | **log** | -47.70 | -37.69 | -27.07 | yes |
 
 ### 3.1 The curve itself
 
 | backbone | 250 | 500 | 1000 | 2000 | 5000 | 10000 |
 |---|---:|---:|---:|---:|---:|---:|
 | `graph_ga` | 0.3257 | 0.3742 | 0.4172 | 0.4597 | 0.5239 | 0.5792 |
+| `mol_ga` | 0.3122 | 0.3459 | 0.4172 | 0.4887 | 0.5587 | 0.6025 |
 
 Log family wins for every analysed backbone: **True**.
 
@@ -118,10 +141,15 @@ The bolded cell is the falsifier: a case the inequality forbids in which a selec
 | backbone | 250 | 500 | 1000 | 2000 | 5000 | 10000 | slope / ln B | 95% CI | non-increasing |
 |---|---:|---:|---:|---:|---:|---:|---:|---|---|
 | `graph_ga` | 0.00031 | 0.00039 | 0.00165 | 0.00238 | 0.00173 | 0.00265 | 0.00062 | [-0.00012, 0.00159] | no |
+| `mol_ga` | 0.00000 | 0.00000 | 0.00138 | 0.00468 | 0.00599 | 0.00368 | 0.00152 | [0.00025, 0.00317] | no |
 
 Which single setting is best on average, at each budget — the bar a selector has to clear:
 
 - `graph_ga` — 250: explore_high, 500: explore_high, 1000: explore_high, 2000: explore_high, 5000: explore_high, 10000: explore_high  (**same at every budget**)
+- `mol_ga` — 250: explore_low, 500: explore_low, 1000: explore_high, 2000: explore_high, 5000: explore_high, 10000: explore_high  (**CHANGES with budget**)
+
+> [!NOTE]
+> Where the best fixed setting changes with budget, the ceiling's subtrahend is the winner *at that budget*, while §3 fits the budget curve to the single setting that wins at the top budget — held fixed so the curve describes one setting rather than a moving target. The two are reported separately here rather than assumed equal.
 
 ## 6. C_FLOOR — the resolution floor
 
@@ -147,6 +175,24 @@ Which single setting is best on average, at each budget — the bar a selector h
 | graph_ga@500:explore_low_vs_explore_high | 0.00000 | 0.01437 | 0.000 | -0.00295 | 0.00600 | 0.00000 | 0.00000 | -- |
 | graph_ga@500:explore_low_vs_explore_mid | 0.00000 | 0.00769 | 0.000 | 0.00029 | 0.00321 | 0.00000 | 0.00000 | -- |
 | graph_ga@500:explore_mid_vs_explore_high | 0.00000 | 0.01338 | 0.000 | -0.00324 | 0.00559 | 0.00000 | 0.00000 | -- |
+| mol_ga@10000:explore_low_vs_explore_high | 0.01956 | 0.04900 | 0.137 | -0.02433 | 0.02743 | 0.01826 | 0.01142 | 6 |
+| mol_ga@10000:explore_low_vs_explore_mid | 0.00000 | 0.04013 | 0.000 | -0.01314 | 0.01676 | 0.00000 | 0.00000 | -- |
+| mol_ga@10000:explore_mid_vs_explore_high | 0.01251 | 0.04073 | 0.086 | -0.01119 | 0.02064 | 0.01168 | 0.00731 | 10 |
+| mol_ga@1000:explore_low_vs_explore_high | 0.00000 | 0.01207 | 0.000 | -0.00084 | 0.00504 | 0.00000 | 0.00000 | -- |
+| mol_ga@1000:explore_low_vs_explore_mid | 0.00000 | 0.01116 | 0.000 | 0.00093 | 0.00466 | 0.00000 | 0.00000 | -- |
+| mol_ga@1000:explore_mid_vs_explore_high | 0.00000 | 0.01489 | 0.000 | -0.00178 | 0.00622 | 0.00000 | 0.00000 | -- |
+| mol_ga@2000:explore_low_vs_explore_high | 0.01495 | 0.02825 | 0.219 | -0.00254 | 0.01828 | 0.01396 | 0.00873 | 272 |
+| mol_ga@2000:explore_low_vs_explore_mid | 0.00000 | 0.02915 | 0.000 | 0.00000 | 0.01217 | 0.00000 | 0.00000 | -- |
+| mol_ga@2000:explore_mid_vs_explore_high | 0.00000 | 0.03294 | 0.000 | -0.00254 | 0.01376 | 0.00000 | 0.00000 | -- |
+| mol_ga@250:explore_low_vs_explore_high | 0.00000 | 0.00000 | -- | 0.00000 | -- | -- | -- | -- |
+| mol_ga@250:explore_low_vs_explore_mid | 0.00000 | 0.00000 | -- | 0.00000 | -- | -- | -- | -- |
+| mol_ga@250:explore_mid_vs_explore_high | 0.00000 | 0.00000 | -- | 0.00000 | -- | -- | -- | -- |
+| mol_ga@5000:explore_low_vs_explore_high | 0.02126 | 0.04364 | 0.192 | -0.00887 | 0.02695 | 0.01985 | 0.01242 | 46 |
+| mol_ga@5000:explore_low_vs_explore_mid | 0.00000 | 0.03889 | 0.000 | -0.00213 | 0.01624 | 0.00000 | 0.00000 | -- |
+| mol_ga@5000:explore_mid_vs_explore_high | 0.00573 | 0.04432 | 0.016 | -0.00674 | 0.01927 | 0.00536 | 0.00335 | 6 |
+| mol_ga@500:explore_low_vs_explore_high | 0.00000 | 0.00000 | -- | 0.00000 | -- | -- | -- | -- |
+| mol_ga@500:explore_low_vs_explore_mid | 0.00000 | 0.00000 | -- | 0.00000 | -- | -- | -- | -- |
+| mol_ga@500:explore_mid_vs_explore_high | 0.00000 | 0.00000 | -- | 0.00000 | -- | -- | -- | -- |
 
 Between-oracle variance accounts for a median **0.0%** of the variance of these contrasts. That is the quantity seeds cannot buy down.
 

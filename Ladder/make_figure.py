@@ -135,7 +135,16 @@ def main() -> int:
     # ---------------------------------------------------------------- C
     ax = axes[2]
     style(ax)
+    # A contrast whose per-seed differences are all exactly zero has no MDD:
+    # the analysis marks it `degenerate` and refuses to compute one, because a
+    # zero-variance difference is a design fact, not a measurement. Those rows
+    # are excluded from the plot and COUNTED in the panel, never dropped
+    # silently - mol_ga at B in {250, 500} is six such contrasts, and the
+    # reason is that its 500-molecule starting population is identical across
+    # settings at those budgets.
     keys = sorted(floor)
+    degenerate = [k for k in keys if floor[k].get("mdd_at_design") is None]
+    keys = [k for k in keys if floor[k].get("mdd_at_design") is not None]
     if keys:
         obs = np.array([abs(floor[k]["observed_difference"]) for k in keys])
         mdd = np.array([floor[k]["mdd_at_design"] for k in keys])
@@ -164,8 +173,10 @@ def main() -> int:
         ax.set_title(f"C   {len(keys) - n_det} of {len(keys)} contrasts sit below "
                      f"what is detectable", fontsize=10.5, color=INK,
                      fontweight="bold", loc="left")
-        ax.set_ylabel(f"{len(keys)} contrasts (backbone x budget x setting pair)",
-                      fontsize=8.5, color=INK2)
+        ylab = f"{len(keys)} contrasts (backbone x budget x setting pair)"
+        if degenerate:
+            ylab += f"\n+ {len(degenerate)} with zero variance, excluded"
+        ax.set_ylabel(ylab, fontsize=8.5, color=INK2)
     else:
         ax.text(0.5, 0.5, "no contrasts", ha="center", va="center", color=INK2)
 

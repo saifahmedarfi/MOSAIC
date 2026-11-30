@@ -2,7 +2,7 @@
   "prereg_sha256": "5d915ce6f39bd20b666d8c2615aed6bea0b0493ada0c501d893b8d0137ecaf5d",
   "declared_modal_outcome": "LADDER-NULL-PERSISTS",
   "sweep_status": {
-    "n_missing": 540,
+    "n_missing": 405,
     "n_errored": 0,
     "missing_cells": [
       [
@@ -187,96 +187,6 @@
       ],
       [
         "amlodipine_mpo",
-        "mol_ga",
-        "explore_low",
-        0
-      ],
-      [
-        "amlodipine_mpo",
-        "mol_ga",
-        "explore_low",
-        1
-      ],
-      [
-        "amlodipine_mpo",
-        "mol_ga",
-        "explore_low",
-        2
-      ],
-      [
-        "amlodipine_mpo",
-        "mol_ga",
-        "explore_low",
-        3
-      ],
-      [
-        "amlodipine_mpo",
-        "mol_ga",
-        "explore_low",
-        4
-      ],
-      [
-        "amlodipine_mpo",
-        "mol_ga",
-        "explore_mid",
-        0
-      ],
-      [
-        "amlodipine_mpo",
-        "mol_ga",
-        "explore_mid",
-        1
-      ],
-      [
-        "amlodipine_mpo",
-        "mol_ga",
-        "explore_mid",
-        2
-      ],
-      [
-        "amlodipine_mpo",
-        "mol_ga",
-        "explore_mid",
-        3
-      ],
-      [
-        "amlodipine_mpo",
-        "mol_ga",
-        "explore_mid",
-        4
-      ],
-      [
-        "amlodipine_mpo",
-        "mol_ga",
-        "explore_high",
-        0
-      ],
-      [
-        "amlodipine_mpo",
-        "mol_ga",
-        "explore_high",
-        1
-      ],
-      [
-        "amlodipine_mpo",
-        "mol_ga",
-        "explore_high",
-        2
-      ],
-      [
-        "amlodipine_mpo",
-        "mol_ga",
-        "explore_high",
-        3
-      ],
-      [
-        "amlodipine_mpo",
-        "mol_ga",
-        "explore_high",
-        4
-      ],
-      [
-        "amlodipine_mpo",
         "genetic_gfn",
         "explore_low",
         0
@@ -547,96 +457,6 @@
       ],
       [
         "fexofenadine_mpo",
-        "mol_ga",
-        "explore_low",
-        0
-      ],
-      [
-        "fexofenadine_mpo",
-        "mol_ga",
-        "explore_low",
-        1
-      ],
-      [
-        "fexofenadine_mpo",
-        "mol_ga",
-        "explore_low",
-        2
-      ],
-      [
-        "fexofenadine_mpo",
-        "mol_ga",
-        "explore_low",
-        3
-      ],
-      [
-        "fexofenadine_mpo",
-        "mol_ga",
-        "explore_low",
-        4
-      ],
-      [
-        "fexofenadine_mpo",
-        "mol_ga",
-        "explore_mid",
-        0
-      ],
-      [
-        "fexofenadine_mpo",
-        "mol_ga",
-        "explore_mid",
-        1
-      ],
-      [
-        "fexofenadine_mpo",
-        "mol_ga",
-        "explore_mid",
-        2
-      ],
-      [
-        "fexofenadine_mpo",
-        "mol_ga",
-        "explore_mid",
-        3
-      ],
-      [
-        "fexofenadine_mpo",
-        "mol_ga",
-        "explore_mid",
-        4
-      ],
-      [
-        "fexofenadine_mpo",
-        "mol_ga",
-        "explore_high",
-        0
-      ],
-      [
-        "fexofenadine_mpo",
-        "mol_ga",
-        "explore_high",
-        1
-      ],
-      [
-        "fexofenadine_mpo",
-        "mol_ga",
-        "explore_high",
-        2
-      ],
-      [
-        "fexofenadine_mpo",
-        "mol_ga",
-        "explore_high",
-        3
-      ],
-      [
-        "fexofenadine_mpo",
-        "mol_ga",
-        "explore_high",
-        4
-      ],
-      [
-        "fexofenadine_mpo",
         "genetic_gfn",
         "explore_low",
         0
@@ -902,96 +722,6 @@
       [
         "median1",
         "augmented_memory",
-        "explore_high",
-        4
-      ],
-      [
-        "median1",
-        "mol_ga",
-        "explore_low",
-        0
-      ],
-      [
-        "median1",
-        "mol_ga",
-        "explore_low",
-        1
-      ],
-      [
-        "median1",
-        "mol_ga",
-        "explore_low",
-        2
-      ],
-      [
-        "median1",
-        "mol_ga",
-        "explore_low",
-        3
-      ],
-      [
-        "median1",
-        "mol_ga",
-        "explore_low",
-        4
-      ],
-      [
-        "median1",
-        "mol_ga",
-        "explore_mid",
-        0
-      ],
-      [
-        "median1",
-        "mol_ga",
-        "explore_mid",
-        1
-      ],
-      [
-        "median1",
-        "mol_ga",
-        "explore_mid",
-        2
-      ],
-      [
-        "median1",
-        "mol_ga",
-        "explore_mid",
-        3
-      ],
-      [
-        "median1",
-        "mol_ga",
-        "explore_mid",
-        4
-      ],
-      [
-        "median1",
-        "mol_ga",
-        "explore_high",
-        0
-      ],
-      [
-        "median1",
-        "mol_ga",
-        "explore_high",
-        1
-      ],
-      [
-        "median1",
-        "mol_ga",
-        "explore_high",
-        2
-      ],
-      [
-        "median1",
-        "mol_ga",
-        "explore_high",
-        3
-      ],
-      [
-        "median1",
-        "mol_ga",
         "explore_high",
         4
       ],
@@ -1201,6 +931,276 @@
       ],
       [
         "median2",
+        "augmented_memory",
+        "explore_low",
+        4
+      ],
+      [
+        "median2",
+        "augmented_memory",
+        "explore_mid",
+        0
+      ],
+      [
+        "median2",
+        "augmented_memory",
+        "explore_mid",
+        1
+      ],
+      [
+        "median2",
+        "augmented_memory",
+        "explore_mid",
+        2
+      ],
+      [
+        "median2",
+        "augmented_memory",
+        "explore_mid",
+        3
+      ],
+      [
+        "median2",
+        "augmented_memory",
+        "explore_mid",
+        4
+      ],
+      [
+        "median2",
+        "augmented_memory",
+        "explore_high",
+        0
+      ],
+      [
+        "median2",
+        "augmented_memory",
+        "explore_high",
+        1
+      ],
+      [
+        "median2",
+        "augmented_memory",
+        "explore_high",
+        2
+      ],
+      [
+        "median2",
+        "augmented_memory",
+        "explore_high",
+        3
+      ],
+      [
+        "median2",
+        "augmented_memory",
+        "explore_high",
+        4
+      ],
+      [
+        "median2",
+        "genetic_gfn",
+        "explore_low",
+        0
+      ],
+      [
+        "median2",
+        "genetic_gfn",
+        "explore_low",
+        1
+      ],
+      [
+        "median2",
+        "genetic_gfn",
+        "explore_low",
+        2
+      ],
+      [
+        "median2",
+        "genetic_gfn",
+        "explore_low",
+        3
+      ],
+      [
+        "median2",
+        "genetic_gfn",
+        "explore_low",
+        4
+      ],
+      [
+        "median2",
+        "genetic_gfn",
+        "explore_mid",
+        0
+      ],
+      [
+        "median2",
+        "genetic_gfn",
+        "explore_mid",
+        1
+      ],
+      [
+        "median2",
+        "genetic_gfn",
+        "explore_mid",
+        2
+      ],
+      [
+        "median2",
+        "genetic_gfn",
+        "explore_mid",
+        3
+      ],
+      [
+        "median2",
+        "genetic_gfn",
+        "explore_mid",
+        4
+      ],
+      [
+        "median2",
+        "genetic_gfn",
+        "explore_high",
+        0
+      ],
+      [
+        "median2",
+        "genetic_gfn",
+        "explore_high",
+        1
+      ],
+      [
+        "median2",
+        "genetic_gfn",
+        "explore_high",
+        2
+      ],
+      [
+        "median2",
+        "genetic_gfn",
+        "explore_high",
+        3
+      ],
+      [
+        "median2",
+        "genetic_gfn",
+        "explore_high",
+        4
+      ],
+      [
+        "osimertinib_mpo",
+        "reinvent",
+        "explore_low",
+        0
+      ],
+      [
+        "osimertinib_mpo",
+        "reinvent",
+        "explore_low",
+        1
+      ],
+      [
+        "osimertinib_mpo",
+        "reinvent",
+        "explore_low",
+        2
+      ],
+      [
+        "osimertinib_mpo",
+        "reinvent",
+        "explore_low",
+        3
+      ],
+      [
+        "osimertinib_mpo",
+        "reinvent",
+        "explore_low",
+        4
+      ],
+      [
+        "osimertinib_mpo",
+        "reinvent",
+        "explore_mid",
+        0
+      ],
+      [
+        "osimertinib_mpo",
+        "reinvent",
+        "explore_mid",
+        1
+      ],
+      [
+        "osimertinib_mpo",
+        "reinvent",
+        "explore_mid",
+        2
+      ],
+      [
+        "osimertinib_mpo",
+        "reinvent",
+        "explore_mid",
+        3
+      ],
+      [
+        "osimertinib_mpo",
+        "reinvent",
+        "explore_mid",
+        4
+      ],
+      [
+        "osimertinib_mpo",
+        "reinvent",
+        "explore_high",
+        0
+      ],
+      [
+        "osimertinib_mpo",
+        "reinvent",
+        "explore_high",
+        1
+      ],
+      [
+        "osimertinib_mpo",
+        "reinvent",
+        "explore_high",
+        2
+      ],
+      [
+        "osimertinib_mpo",
+        "reinvent",
+        "explore_high",
+        3
+      ],
+      [
+        "osimertinib_mpo",
+        "reinvent",
+        "explore_high",
+        4
+      ],
+      [
+        "osimertinib_mpo",
+        "augmented_memory",
+        "explore_low",
+        0
+      ],
+      [
+        "osimertinib_mpo",
+        "augmented_memory",
+        "explore_low",
+        1
+      ],
+      [
+        "osimertinib_mpo",
+        "augmented_memory",
+        "explore_low",
+        2
+      ],
+      [
+        "osimertinib_mpo",
+        "augmented_memory",
+        "explore_low",
+        3
+      ],
+      [
+        "osimertinib_mpo",
         "augmented_memory",
         "explore_low",
         4
@@ -1208,13 +1208,13 @@
     ],
     "errored_cells": [],
     "backbones_complete_and_analysed": [
-      "graph_ga"
+      "graph_ga",
+      "mol_ga"
     ],
     "backbones_incomplete_and_EXCLUDED": {},
     "backbones_absent": [
       "augmented_memory",
       "genetic_gfn",
-      "mol_ga",
       "reinvent"
     ],
     "rows_expected_per_backbone": 810
@@ -1230,35 +1230,35 @@
         "contrasts": {
           "explore_low_vs_explore_mid": {
             "mean": 0.0005909745376963446,
-            "lo": 5.5236819131586966e-05,
-            "hi": 0.0012081398630339872,
+            "lo": 7.054769098337753e-05,
+            "hi": 0.0012280706681444772,
             "ci_excludes_zero": true,
             "n_oracles": 9,
             "holm_p_threshold": 0.016666666666666666,
             "holm_reject": false,
-            "p": 0.0216,
+            "p": 0.0242,
             "resolved": false
           },
           "explore_low_vs_explore_high": {
             "mean": -0.0012100297475435378,
-            "lo": -0.0031720821908509974,
-            "hi": 0.0003409757348792457,
+            "lo": -0.0031840872088866852,
+            "hi": 0.0003491482977072259,
             "ci_excludes_zero": false,
             "n_oracles": 9,
             "holm_p_threshold": 0.05,
             "holm_reject": false,
-            "p": 0.1372,
+            "p": 0.145,
             "resolved": false
           },
           "explore_mid_vs_explore_high": {
             "mean": -0.0018010042852398822,
-            "lo": -0.003999671423012903,
-            "hi": -0.0001303782354398548,
+            "lo": -0.004020622961588401,
+            "hi": -0.00011883231166797762,
             "ci_excludes_zero": true,
             "n_oracles": 9,
             "holm_p_threshold": 0.025,
             "holm_reject": false,
-            "p": 0.028,
+            "p": 0.0288,
             "resolved": false
           }
         }
@@ -1272,35 +1272,35 @@
         "contrasts": {
           "explore_low_vs_explore_mid": {
             "mean": 0.0002854255580845011,
-            "lo": -0.0007168713084290889,
-            "hi": 0.0013256907959869678,
+            "lo": -0.0007230755668105247,
+            "hi": 0.0013350687740846796,
             "ci_excludes_zero": false,
             "n_oracles": 9,
             "holm_p_threshold": 0.05,
             "holm_reject": false,
-            "p": 0.6,
+            "p": 0.598,
             "resolved": false
           },
           "explore_low_vs_explore_high": {
             "mean": -0.0029545625165679243,
-            "lo": -0.006681781470278665,
-            "hi": -7.498043214038052e-05,
+            "lo": -0.006791186163183936,
+            "hi": -7.890257409888128e-05,
             "ci_excludes_zero": true,
             "n_oracles": 9,
             "holm_p_threshold": 0.025,
             "holm_reject": false,
-            "p": 0.041,
+            "p": 0.0398,
             "resolved": false
           },
           "explore_mid_vs_explore_high": {
             "mean": -0.0032399880746524254,
-            "lo": -0.0062666677423928166,
-            "hi": -0.0008160181047566235,
+            "lo": -0.00631545942268363,
+            "hi": -0.000797786861517861,
             "ci_excludes_zero": true,
             "n_oracles": 9,
             "holm_p_threshold": 0.016666666666666666,
             "holm_reject": true,
-            "p": 0.0018,
+            "p": 0.0016,
             "resolved": true
           }
         }
@@ -1314,35 +1314,35 @@
         "contrasts": {
           "explore_low_vs_explore_mid": {
             "mean": -0.0005236281426408665,
-            "lo": -0.003370493398473771,
-            "hi": 0.0018336440268236507,
+            "lo": -0.0032760230462597537,
+            "hi": 0.0018742164125865016,
             "ci_excludes_zero": false,
             "n_oracles": 9,
             "holm_p_threshold": 0.05,
             "holm_reject": false,
-            "p": 0.759,
+            "p": 0.7374,
             "resolved": false
           },
           "explore_low_vs_explore_high": {
             "mean": -0.0036054607278386335,
-            "lo": -0.011133670788725753,
-            "hi": 0.0016879571683095205,
+            "lo": -0.011338755547859822,
+            "hi": 0.0016550133718520445,
             "ci_excludes_zero": false,
             "n_oracles": 9,
             "holm_p_threshold": 0.025,
             "holm_reject": false,
-            "p": 0.3254,
+            "p": 0.307,
             "resolved": false
           },
           "explore_mid_vs_explore_high": {
             "mean": -0.003081832585197767,
-            "lo": -0.00818375302171461,
-            "hi": 0.0007009950922668196,
+            "lo": -0.008152497073442037,
+            "hi": 0.0006858779532018398,
             "ci_excludes_zero": false,
             "n_oracles": 9,
             "holm_p_threshold": 0.016666666666666666,
             "holm_reject": false,
-            "p": 0.1482,
+            "p": 0.1492,
             "resolved": false
           }
         }
@@ -1356,35 +1356,35 @@
         "contrasts": {
           "explore_low_vs_explore_mid": {
             "mean": -0.0016980123082340976,
-            "lo": -0.006752803903841772,
-            "hi": 0.002361022623302283,
+            "lo": -0.006727884316996335,
+            "hi": 0.0024751833735856456,
             "ci_excludes_zero": false,
             "n_oracles": 9,
             "holm_p_threshold": 0.05,
             "holm_reject": false,
-            "p": 0.486,
+            "p": 0.4802,
             "resolved": false
           },
           "explore_low_vs_explore_high": {
             "mean": -0.003991467680325492,
-            "lo": -0.01300176326681097,
-            "hi": 0.0025054576513341338,
+            "lo": -0.013057245971425055,
+            "hi": 0.0023782208821699798,
             "ci_excludes_zero": false,
             "n_oracles": 9,
             "holm_p_threshold": 0.025,
             "holm_reject": false,
-            "p": 0.3594,
+            "p": 0.354,
             "resolved": false
           },
           "explore_mid_vs_explore_high": {
             "mean": -0.0022934553720913944,
-            "lo": -0.0067654585542955125,
-            "hi": 0.0012140155725052573,
+            "lo": -0.006749262337340374,
+            "hi": 0.0012047584252241122,
             "ci_excludes_zero": false,
             "n_oracles": 9,
             "holm_p_threshold": 0.016666666666666666,
             "holm_reject": false,
-            "p": 0.2484,
+            "p": 0.2456,
             "resolved": false
           }
         }
@@ -1398,35 +1398,35 @@
         "contrasts": {
           "explore_low_vs_explore_mid": {
             "mean": -0.021667727786637364,
-            "lo": -0.041040923634921046,
-            "hi": -0.004338572637467191,
+            "lo": -0.04088889483814942,
+            "hi": -0.004487888940010773,
             "ci_excludes_zero": true,
             "n_oracles": 9,
             "holm_p_threshold": 0.025,
             "holm_reject": true,
-            "p": 0.0102,
+            "p": 0.0092,
             "resolved": true
           },
           "explore_low_vs_explore_high": {
             "mean": -0.02394813274946222,
-            "lo": -0.04477934661624502,
-            "hi": -0.006276394553893365,
+            "lo": -0.04446082880457598,
+            "hi": -0.0062086392688327436,
             "ci_excludes_zero": true,
             "n_oracles": 9,
             "holm_p_threshold": 0.016666666666666666,
             "holm_reject": true,
-            "p": 0.002,
+            "p": 0.0016,
             "resolved": true
           },
           "explore_mid_vs_explore_high": {
             "mean": -0.002280404962824855,
-            "lo": -0.006617975178584275,
-            "hi": 0.0020095701822455177,
+            "lo": -0.006625495408782969,
+            "hi": 0.0020596854146807085,
             "ci_excludes_zero": false,
             "n_oracles": 9,
             "holm_p_threshold": 0.05,
             "holm_reject": false,
-            "p": 0.3016,
+            "p": 0.3088,
             "resolved": false
           }
         }
@@ -1440,8 +1440,8 @@
         "contrasts": {
           "explore_low_vs_explore_mid": {
             "mean": -0.0666099458709614,
-            "lo": -0.09608319422772249,
-            "hi": -0.03746712272062276,
+            "lo": -0.09594588354397365,
+            "hi": -0.037731768873219544,
             "ci_excludes_zero": true,
             "n_oracles": 9,
             "holm_p_threshold": 0.016666666666666666,
@@ -1451,8 +1451,8 @@
           },
           "explore_low_vs_explore_high": {
             "mean": -0.09837847562022069,
-            "lo": -0.14940573741319751,
-            "hi": -0.05067187550888875,
+            "lo": -0.14961746040362975,
+            "hi": -0.049393501624193065,
             "ci_excludes_zero": true,
             "n_oracles": 9,
             "holm_p_threshold": 0.025,
@@ -1462,14 +1462,260 @@
           },
           "explore_mid_vs_explore_high": {
             "mean": -0.03176852974925929,
-            "lo": -0.05733354388505372,
-            "hi": -0.0093453049190731,
+            "lo": -0.057378001289344956,
+            "hi": -0.009334740370632656,
             "ci_excludes_zero": true,
             "n_oracles": 9,
             "holm_p_threshold": 0.05,
             "holm_reject": true,
-            "p": 0.0042,
+            "p": 0.0034,
             "resolved": true
+          }
+        }
+      },
+      "mol_ga@250": {
+        "backbone": "mol_ga",
+        "budget": 250,
+        "any_resolved": false,
+        "n_degenerate_contrasts": 3,
+        "n_tested_contrasts": 0,
+        "contrasts": {
+          "explore_low_vs_explore_mid": {
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "ci_excludes_zero": false,
+            "n_oracles": 9,
+            "degenerate": true,
+            "degenerate_reason": "every per-oracle difference is exactly 0: the two settings produced identical runs at this budget, so the contrast carries no information and is not a null result about the settings",
+            "resolved": false
+          },
+          "explore_low_vs_explore_high": {
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "ci_excludes_zero": false,
+            "n_oracles": 9,
+            "degenerate": true,
+            "degenerate_reason": "every per-oracle difference is exactly 0: the two settings produced identical runs at this budget, so the contrast carries no information and is not a null result about the settings",
+            "resolved": false
+          },
+          "explore_mid_vs_explore_high": {
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "ci_excludes_zero": false,
+            "n_oracles": 9,
+            "degenerate": true,
+            "degenerate_reason": "every per-oracle difference is exactly 0: the two settings produced identical runs at this budget, so the contrast carries no information and is not a null result about the settings",
+            "resolved": false
+          }
+        }
+      },
+      "mol_ga@500": {
+        "backbone": "mol_ga",
+        "budget": 500,
+        "any_resolved": false,
+        "n_degenerate_contrasts": 3,
+        "n_tested_contrasts": 0,
+        "contrasts": {
+          "explore_low_vs_explore_mid": {
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "ci_excludes_zero": false,
+            "n_oracles": 9,
+            "degenerate": true,
+            "degenerate_reason": "every per-oracle difference is exactly 0: the two settings produced identical runs at this budget, so the contrast carries no information and is not a null result about the settings",
+            "resolved": false
+          },
+          "explore_low_vs_explore_high": {
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "ci_excludes_zero": false,
+            "n_oracles": 9,
+            "degenerate": true,
+            "degenerate_reason": "every per-oracle difference is exactly 0: the two settings produced identical runs at this budget, so the contrast carries no information and is not a null result about the settings",
+            "resolved": false
+          },
+          "explore_mid_vs_explore_high": {
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "ci_excludes_zero": false,
+            "n_oracles": 9,
+            "degenerate": true,
+            "degenerate_reason": "every per-oracle difference is exactly 0: the two settings produced identical runs at this budget, so the contrast carries no information and is not a null result about the settings",
+            "resolved": false
+          }
+        }
+      },
+      "mol_ga@1000": {
+        "backbone": "mol_ga",
+        "budget": 1000,
+        "any_resolved": false,
+        "n_degenerate_contrasts": 0,
+        "n_tested_contrasts": 3,
+        "contrasts": {
+          "explore_low_vs_explore_mid": {
+            "mean": 0.0009339520472620125,
+            "lo": -0.0009622711607484551,
+            "hi": 0.00278089554675822,
+            "ci_excludes_zero": false,
+            "n_oracles": 9,
+            "holm_p_threshold": 0.025,
+            "holm_reject": false,
+            "p": 0.3256,
+            "resolved": false
+          },
+          "explore_low_vs_explore_high": {
+            "mean": -0.0008434224883037843,
+            "lo": -0.0035898109373959813,
+            "hi": 0.0020749242466199525,
+            "ci_excludes_zero": false,
+            "n_oracles": 9,
+            "holm_p_threshold": 0.05,
+            "holm_reject": false,
+            "p": 0.551,
+            "resolved": false
+          },
+          "explore_mid_vs_explore_high": {
+            "mean": -0.0017773745355657968,
+            "lo": -0.004498301271156736,
+            "hi": 0.0010467641812303388,
+            "ci_excludes_zero": false,
+            "n_oracles": 9,
+            "holm_p_threshold": 0.016666666666666666,
+            "holm_reject": false,
+            "p": 0.2082,
+            "resolved": false
+          }
+        }
+      },
+      "mol_ga@2000": {
+        "backbone": "mol_ga",
+        "budget": 2000,
+        "any_resolved": false,
+        "n_degenerate_contrasts": 0,
+        "n_tested_contrasts": 3,
+        "contrasts": {
+          "explore_low_vs_explore_mid": {
+            "mean": 4.377401497961274e-06,
+            "lo": -0.006562445758691824,
+            "hi": 0.004765279024903226,
+            "ci_excludes_zero": false,
+            "n_oracles": 9,
+            "holm_p_threshold": 0.05,
+            "holm_reject": false,
+            "p": 0.9286,
+            "resolved": false
+          },
+          "explore_low_vs_explore_high": {
+            "mean": -0.0025403561475508788,
+            "lo": -0.015970705622759474,
+            "hi": 0.007970524802964991,
+            "ci_excludes_zero": false,
+            "n_oracles": 9,
+            "holm_p_threshold": 0.025,
+            "holm_reject": false,
+            "p": 0.7332,
+            "resolved": false
+          },
+          "explore_mid_vs_explore_high": {
+            "mean": -0.00254473354904884,
+            "lo": -0.01037079684246183,
+            "hi": 0.004732369907022539,
+            "ci_excludes_zero": false,
+            "n_oracles": 9,
+            "holm_p_threshold": 0.016666666666666666,
+            "holm_reject": false,
+            "p": 0.5274,
+            "resolved": false
+          }
+        }
+      },
+      "mol_ga@5000": {
+        "backbone": "mol_ga",
+        "budget": 5000,
+        "any_resolved": false,
+        "n_degenerate_contrasts": 0,
+        "n_tested_contrasts": 3,
+        "contrasts": {
+          "explore_low_vs_explore_mid": {
+            "mean": -0.002131590583389057,
+            "lo": -0.010865721159577641,
+            "hi": 0.005294544879124286,
+            "ci_excludes_zero": false,
+            "n_oracles": 9,
+            "holm_p_threshold": 0.05,
+            "holm_reject": false,
+            "p": 0.6338,
+            "resolved": false
+          },
+          "explore_low_vs_explore_high": {
+            "mean": -0.008873295118128406,
+            "lo": -0.028246389811164237,
+            "hi": 0.006881618578515148,
+            "ci_excludes_zero": false,
+            "n_oracles": 9,
+            "holm_p_threshold": 0.025,
+            "holm_reject": false,
+            "p": 0.3384,
+            "resolved": false
+          },
+          "explore_mid_vs_explore_high": {
+            "mean": -0.006741704534739348,
+            "lo": -0.020627485655800897,
+            "hi": 0.004787232536021907,
+            "ci_excludes_zero": false,
+            "n_oracles": 9,
+            "holm_p_threshold": 0.016666666666666666,
+            "holm_reject": false,
+            "p": 0.303,
+            "resolved": false
+          }
+        }
+      },
+      "mol_ga@10000": {
+        "backbone": "mol_ga",
+        "budget": 10000,
+        "any_resolved": true,
+        "n_degenerate_contrasts": 0,
+        "n_tested_contrasts": 3,
+        "contrasts": {
+          "explore_low_vs_explore_mid": {
+            "mean": -0.01314409896330945,
+            "lo": -0.02309012245569824,
+            "hi": -0.002486320836431942,
+            "ci_excludes_zero": true,
+            "n_oracles": 9,
+            "holm_p_threshold": 0.025,
+            "holm_reject": true,
+            "p": 0.0164,
+            "resolved": true
+          },
+          "explore_low_vs_explore_high": {
+            "mean": -0.024331035354001163,
+            "lo": -0.043385492378481584,
+            "hi": -0.007970694894643375,
+            "ci_excludes_zero": true,
+            "n_oracles": 9,
+            "holm_p_threshold": 0.016666666666666666,
+            "holm_reject": true,
+            "p": 0.0016,
+            "resolved": true
+          },
+          "explore_mid_vs_explore_high": {
+            "mean": -0.011186936390691713,
+            "lo": -0.025530338855358246,
+            "hi": 0.001962115359694969,
+            "ci_excludes_zero": false,
+            "n_oracles": 9,
+            "holm_p_threshold": 0.05,
+            "holm_reject": false,
+            "p": 0.1006,
+            "resolved": false
           }
         }
       }
@@ -1485,6 +1731,10 @@
       },
       {
         "backbone": "graph_ga",
+        "budget": 10000
+      },
+      {
+        "backbone": "mol_ga",
         "budget": 10000
       }
     ],
@@ -1540,6 +1790,54 @@
           "5000": 1.3518624279806879e-05,
           "10000": 6.759312139892337e-06
         }
+      },
+      "mol_ga": {
+        "fixed_setting": "explore_high",
+        "points": [
+          {
+            "budget": 250,
+            "auc_top10": 0.3122199312824986
+          },
+          {
+            "budget": 500,
+            "auc_top10": 0.34587018476687165
+          },
+          {
+            "budget": 1000,
+            "auc_top10": 0.4172064800553385
+          },
+          {
+            "budget": 2000,
+            "auc_top10": 0.48868910024277334
+          },
+          {
+            "budget": 5000,
+            "auc_top10": 0.5586540832911076
+          },
+          {
+            "budget": 10000,
+            "auc_top10": 0.6024547071158224
+          }
+        ],
+        "aicc": {
+          "log": -47.69678654847566,
+          "power": -37.69398502673286,
+          "saturating": -27.067750725868407
+        },
+        "best_family": "log",
+        "params": [
+          -0.15355444307699642,
+          0.08292548799696463
+        ],
+        "concave_over_range": true,
+        "slope_at": {
+          "250": 0.00033170206255528356,
+          "500": 0.00016585103127753076,
+          "1000": 8.292551563876538e-05,
+          "2000": 4.1462757819410445e-05,
+          "5000": 1.658510312776418e-05,
+          "10000": 8.292551563876538e-06
+        }
       }
     },
     "curves": [
@@ -1583,6 +1881,48 @@
         "setting": "explore_high",
         "budget": 10000,
         "auc_top10": 0.5791724411365622,
+        "best_family": "log"
+      },
+      {
+        "backbone": "mol_ga",
+        "setting": "explore_high",
+        "budget": 250,
+        "auc_top10": 0.3122199312824986,
+        "best_family": "log"
+      },
+      {
+        "backbone": "mol_ga",
+        "setting": "explore_high",
+        "budget": 500,
+        "auc_top10": 0.34587018476687165,
+        "best_family": "log"
+      },
+      {
+        "backbone": "mol_ga",
+        "setting": "explore_high",
+        "budget": 1000,
+        "auc_top10": 0.4172064800553385,
+        "best_family": "log"
+      },
+      {
+        "backbone": "mol_ga",
+        "setting": "explore_high",
+        "budget": 2000,
+        "auc_top10": 0.48868910024277334,
+        "best_family": "log"
+      },
+      {
+        "backbone": "mol_ga",
+        "setting": "explore_high",
+        "budget": 5000,
+        "auc_top10": 0.5586540832911076,
+        "best_family": "log"
+      },
+      {
+        "backbone": "mol_ga",
+        "setting": "explore_high",
+        "budget": 10000,
+        "auc_top10": 0.6024547071158224,
         "best_family": "log"
       }
     ],
@@ -1916,6 +2256,29 @@
         "slope_lo": -0.00012485081403536364,
         "slope_hi": 0.0015856964846934559,
         "non_increasing": false
+      },
+      "mol_ga": {
+        "ceiling_by_budget": {
+          "250": 0.0,
+          "500": 0.0,
+          "1000": 0.00137966683032725,
+          "2000": 0.004683666641925966,
+          "5000": 0.0059937479155996514,
+          "10000": 0.0036802172910155554
+        },
+        "best_fixed_setting_by_budget": {
+          "250": "explore_low",
+          "500": "explore_low",
+          "1000": "explore_high",
+          "2000": "explore_high",
+          "5000": "explore_high",
+          "10000": "explore_high"
+        },
+        "best_fixed_setting_is_stable": false,
+        "slope_per_log_budget": 0.0015180014349090495,
+        "slope_lo": 0.00024601459557986187,
+        "slope_hi": 0.003171116698155471,
+        "non_increasing": false
       }
     },
     "passed": false
@@ -2119,6 +2482,216 @@
         "mdd_floor_at_23_oracles": 0.01828556139422062,
         "n_oracles_required": 8,
         "detectable_at_design": false
+      },
+      "mol_ga@250:explore_low_vs_explore_mid": {
+        "degenerate": true,
+        "degenerate_reason": "all per-seed differences are exactly 0",
+        "sigma_oracle": 0.0,
+        "sigma_seed": 0.0,
+        "variance_share_oracle": null,
+        "observed_difference": 0.0,
+        "mdd_at_design": null,
+        "mdd_floor": null,
+        "mdd_floor_at_23_oracles": null,
+        "n_oracles_required": null,
+        "detectable_at_design": null
+      },
+      "mol_ga@250:explore_low_vs_explore_high": {
+        "degenerate": true,
+        "degenerate_reason": "all per-seed differences are exactly 0",
+        "sigma_oracle": 0.0,
+        "sigma_seed": 0.0,
+        "variance_share_oracle": null,
+        "observed_difference": 0.0,
+        "mdd_at_design": null,
+        "mdd_floor": null,
+        "mdd_floor_at_23_oracles": null,
+        "n_oracles_required": null,
+        "detectable_at_design": null
+      },
+      "mol_ga@250:explore_mid_vs_explore_high": {
+        "degenerate": true,
+        "degenerate_reason": "all per-seed differences are exactly 0",
+        "sigma_oracle": 0.0,
+        "sigma_seed": 0.0,
+        "variance_share_oracle": null,
+        "observed_difference": 0.0,
+        "mdd_at_design": null,
+        "mdd_floor": null,
+        "mdd_floor_at_23_oracles": null,
+        "n_oracles_required": null,
+        "detectable_at_design": null
+      },
+      "mol_ga@500:explore_low_vs_explore_mid": {
+        "degenerate": true,
+        "degenerate_reason": "all per-seed differences are exactly 0",
+        "sigma_oracle": 0.0,
+        "sigma_seed": 0.0,
+        "variance_share_oracle": null,
+        "observed_difference": 0.0,
+        "mdd_at_design": null,
+        "mdd_floor": null,
+        "mdd_floor_at_23_oracles": null,
+        "n_oracles_required": null,
+        "detectable_at_design": null
+      },
+      "mol_ga@500:explore_low_vs_explore_high": {
+        "degenerate": true,
+        "degenerate_reason": "all per-seed differences are exactly 0",
+        "sigma_oracle": 0.0,
+        "sigma_seed": 0.0,
+        "variance_share_oracle": null,
+        "observed_difference": 0.0,
+        "mdd_at_design": null,
+        "mdd_floor": null,
+        "mdd_floor_at_23_oracles": null,
+        "n_oracles_required": null,
+        "detectable_at_design": null
+      },
+      "mol_ga@500:explore_mid_vs_explore_high": {
+        "degenerate": true,
+        "degenerate_reason": "all per-seed differences are exactly 0",
+        "sigma_oracle": 0.0,
+        "sigma_seed": 0.0,
+        "variance_share_oracle": null,
+        "observed_difference": 0.0,
+        "mdd_at_design": null,
+        "mdd_floor": null,
+        "mdd_floor_at_23_oracles": null,
+        "n_oracles_required": null,
+        "detectable_at_design": null
+      },
+      "mol_ga@1000:explore_low_vs_explore_mid": {
+        "sigma_oracle": 0.0,
+        "sigma_seed": 0.011163680695799066,
+        "variance_share_oracle": 0.0,
+        "observed_difference": 0.0009339520472619774,
+        "mdd_at_design": 0.0046623512242316145,
+        "mdd_floor": 0.0,
+        "mdd_floor_at_23_oracles": 0.0,
+        "n_oracles_required": null,
+        "detectable_at_design": false
+      },
+      "mol_ga@1000:explore_low_vs_explore_high": {
+        "sigma_oracle": 0.0,
+        "sigma_seed": 0.012068985310733533,
+        "variance_share_oracle": 0.0,
+        "observed_difference": -0.0008434224883037903,
+        "mdd_at_design": 0.005040438720171064,
+        "mdd_floor": 0.0,
+        "mdd_floor_at_23_oracles": 0.0,
+        "n_oracles_required": null,
+        "detectable_at_design": false
+      },
+      "mol_ga@1000:explore_mid_vs_explore_high": {
+        "sigma_oracle": 0.0,
+        "sigma_seed": 0.01488934934454658,
+        "variance_share_oracle": 0.0,
+        "observed_difference": -0.0017773745355657675,
+        "mdd_at_design": 0.006218323332257406,
+        "mdd_floor": 0.0,
+        "mdd_floor_at_23_oracles": 0.0,
+        "n_oracles_required": null,
+        "detectable_at_design": false
+      },
+      "mol_ga@2000:explore_low_vs_explore_mid": {
+        "sigma_oracle": 0.0,
+        "sigma_seed": 0.02914914098066113,
+        "variance_share_oracle": 0.0,
+        "observed_difference": 4.377401497971827e-06,
+        "mdd_at_design": 0.012173720911565156,
+        "mdd_floor": 0.0,
+        "mdd_floor_at_23_oracles": 0.0,
+        "n_oracles_required": null,
+        "detectable_at_design": false
+      },
+      "mol_ga@2000:explore_low_vs_explore_high": {
+        "sigma_oracle": 0.014948659304555455,
+        "sigma_seed": 0.028253905927298657,
+        "variance_share_oracle": 0.21870650746111614,
+        "observed_difference": -0.002540356147550873,
+        "mdd_at_design": 0.01827887483436863,
+        "mdd_floor": 0.013959980979416482,
+        "mdd_floor_at_23_oracles": 0.00873257176251281,
+        "n_oracles_required": 272,
+        "detectable_at_design": false
+      },
+      "mol_ga@2000:explore_mid_vs_explore_high": {
+        "sigma_oracle": 0.0,
+        "sigma_seed": 0.03293569373635297,
+        "variance_share_oracle": 0.0,
+        "observed_difference": -0.002544733549048844,
+        "mdd_at_design": 0.013755120394153435,
+        "mdd_floor": 0.0,
+        "mdd_floor_at_23_oracles": 0.0,
+        "n_oracles_required": null,
+        "detectable_at_design": false
+      },
+      "mol_ga@5000:explore_low_vs_explore_mid": {
+        "sigma_oracle": 0.0,
+        "sigma_seed": 0.03889093513443979,
+        "variance_share_oracle": 0.0,
+        "observed_difference": -0.002131590583389036,
+        "mdd_at_design": 0.01624224160261053,
+        "mdd_floor": 0.0,
+        "mdd_floor_at_23_oracles": 0.0,
+        "n_oracles_required": null,
+        "detectable_at_design": false
+      },
+      "mol_ga@5000:explore_low_vs_explore_high": {
+        "sigma_oracle": 0.021258480390410506,
+        "sigma_seed": 0.043643293573509864,
+        "variance_share_oracle": 0.1917641817373795,
+        "observed_difference": -0.008873295118128384,
+        "mdd_at_design": 0.02695077741568104,
+        "mdd_floor": 0.019852481473772825,
+        "mdd_floor_at_23_oracles": 0.012418585626248018,
+        "n_oracles_required": 46,
+        "detectable_at_design": false
+      },
+      "mol_ga@5000:explore_mid_vs_explore_high": {
+        "sigma_oracle": 0.005734616705104687,
+        "sigma_seed": 0.04431903566173329,
+        "variance_share_oracle": 0.01646709836347036,
+        "observed_difference": -0.006741704534739347,
+        "mdd_at_design": 0.01926838113014456,
+        "mdd_floor": 0.005355339130854995,
+        "mdd_floor_at_23_oracles": 0.0033499962028414603,
+        "n_oracles_required": 6,
+        "detectable_at_design": false
+      },
+      "mol_ga@10000:explore_low_vs_explore_mid": {
+        "sigma_oracle": 0.0,
+        "sigma_seed": 0.0401264917168576,
+        "variance_share_oracle": 0.0,
+        "observed_difference": -0.013144098963309437,
+        "mdd_at_design": 0.01675825409899184,
+        "mdd_floor": 0.0,
+        "mdd_floor_at_23_oracles": 0.0,
+        "n_oracles_required": null,
+        "detectable_at_design": false
+      },
+      "mol_ga@10000:explore_low_vs_explore_high": {
+        "sigma_oracle": 0.019556060243952605,
+        "sigma_seed": 0.04899728657903219,
+        "variance_share_oracle": 0.13741129709352015,
+        "observed_difference": -0.02433103535400114,
+        "mdd_at_design": 0.027427350933522773,
+        "mdd_floor": 0.018262656434661437,
+        "mdd_floor_at_23_oracles": 0.011424081316797287,
+        "n_oracles_required": 6,
+        "detectable_at_design": false
+      },
+      "mol_ga@10000:explore_mid_vs_explore_high": {
+        "sigma_oracle": 0.012510881441700152,
+        "sigma_seed": 0.040729737393229916,
+        "variance_share_oracle": 0.08621750145732121,
+        "observed_difference": -0.011186936390691704,
+        "mdd_at_design": 0.02063611437763192,
+        "mdd_floor": 0.011683433504210335,
+        "mdd_floor_at_23_oracles": 0.007308492873915642,
+        "n_oracles_required": 10,
+        "detectable_at_design": false
       }
     }
   },
@@ -2126,8 +2699,8 @@
     "verdict": "THEORY-FAILS",
     "why": "C_PAY: sign agreement 0.833 (threshold 0.80), bound violation rate 1.000 (threshold 0.05).",
     "notes": [
-      "540 missing and 0 errored cells, reported in `sweep_status`",
-      "backbones with no records at all: augmented_memory, genetic_gfn, mol_ga, reinvent"
+      "405 missing and 0 errored cells, reported in `sweep_status`",
+      "backbones with no records at all: augmented_memory, genetic_gfn, reinvent"
     ]
   },
   "matched_declared": false
