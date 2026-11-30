@@ -17,6 +17,10 @@ measurement result about the benchmark itself. **At the budget the field uses,
 the metric the field ranks by cannot tell these methods apart** — and there is
 now a formula saying how far below the detection threshold they sit, and a second
 formula saying that no amount of extra computation of the usual kind can fix it.
+As of 2026-11-30 there is a third result, replicated on two backbones: **the
+benchmark's resolving power is not monotone in the budget, the winner changes
+rank with the budget, and for one of the two optimizers half of the field's
+standard 1,000-call budget is spent before any searching begins.**
 
 ---
 
@@ -128,49 +132,78 @@ stylesheet.
 
 ## 3. What is not finished, and why
 
-### 3.1 The budget ladder — `graph_ga` is DONE, and it changed the story
+### 3.1 The budget ladder — two backbones DONE, and the story replicated
 
-**Finished 2026-11-30: 135 records, 132 ok, 0 errors, 13.2 hours, 90 CPU-hours.**
-`mol_ga` is running now.
+**Finished 2026-11-30: `graph_ga` and `mol_ga`, 270 records, 270 ok, 0 errors,
+144 CPU-hours.** `reinvent` is running now; `augmented_memory` is queued behind
+it; `genetic_gfn` needs a GPU and is held as a hand-off.
 
-The verdict is **`THEORY-FAILS`**, and it stands. Here is what that does and does
-not mean.
+The verdict is **`THEORY-FAILS`**, and it stands unchanged on two backbones. Here
+is what that does and does not mean.
 
 **What the ladder found, in plain words:**
 
-1. **The settings DO become tellable apart — but only above 2,000 calls.** And the
-   *winner changes with budget*. The least-exploratory setting is very slightly
-   the best at 250 calls and clearly the worst at 10,000, by 0.098 AUC. The
+1. **The winner changes with the budget — on both backbones.** The
+   least-exploratory setting is very slightly the best at the low end and clearly
+   the worst at 10,000 calls (by 0.098 AUC on `graph_ga`, 0.024 on `mol_ga`). The
    project spent years looking for a winner-flip caused by the *landscape*. There
-   is one, and it is caused by the **budget**.
-2. **Resolving power is not a straight line.** It works at 500 calls, fails at
-   1,000 and 2,000, and works again at 5,000 and 10,000. The dead zone is where
-   the effect crosses zero — and **every earlier study in this project ran at
-   exactly 1,000 calls**, inside that dead zone. So some of the earlier "we can't
-   see anything" was the budget, not the metric.
-3. **The budget curve is logarithmic**, as predicted: `A(B) = −0.0487 + 0.0676·ln B`.
-   This is the one prediction that came true, and it is what makes the
-   "a bigger budget won't save you" argument work.
-4. **A thing nobody predicted: the settings cost wildly different amounts of
-   computer time for the same number of oracle calls.** The cautious setting takes
-   **10.25× longer** than the bold one, because a converged population keeps
-   re-suggesting molecules it has already tested — it needs about 617,000 guesses
-   to buy 10,000 new molecules. The benchmark charges only oracle calls, so it is
-   blind to this entirely.
+   is one, and it is caused by the **budget**. The budget where it happens is
+   different for each backbone — between 500 and 1,000 for `graph_ga`, right at
+   2,000 for `mol_ga` — so it is not a fixed number, it is a property of the
+   optimizer.
+2. **Neither backbone can tell its own settings apart at 1,000 calls.**
+   `graph_ga` manages it at 500, fails at 1,000 and 2,000, and manages it again
+   at 5,000 and 10,000. `mol_ga` manages it only at 10,000. **Every earlier study
+   in this project ran at exactly 1,000 calls**, and so does much of the field.
+   So some of the earlier "we can't see anything" was the budget, not the metric.
+3. **The budget curve is logarithmic on both**, as predicted:
+   `graph_ga: A(B) = −0.0487 + 0.0676·ln B` and `mol_ga: A(B) = −0.1536 +
+   0.0829·ln B`. Twelve model selections, twelve times the same family. This is
+   the one prediction that came true, and it now has a replication.
+4. **The thing nobody predicted, and the best new finding: half of `mol_ga`'s
+   1,000-call budget is not search at all.** `mol_ga` starts by drawing **500
+   molecules at random and scoring them**, before any mutation happens. Its one
+   exploration knob cannot do anything until call 501. So at 250 and 500 calls its
+   three settings are not similar — they produce **the identical molecules in the
+   identical order**. We checked this in the raw call logs, not in the config: the
+   three runs first differ at call number 500 exactly. `graph_ga`, which starts
+   with 100, first differs at call 112.
+
+   This is a *second* resolution floor, and unlike the statistical one it needs no
+   statistics: **a benchmark at budget B cannot distinguish settings of a backbone
+   whose start-up costs B₀ calls when B ≤ B₀, and measures only B − B₀ calls of
+   search when B > B₀.** At PMO's official 10,000 that is a 5% correction for
+   `mol_ga`. At the 1,000 calls the field reports, it is **half**. It can be
+   computed from a config file before anything runs, and nobody appears to.
+5. **The settings cost wildly different amounts of computer time for the same
+   number of oracle calls.** On `graph_ga` the cautious setting takes **10.26×
+   longer** than the bold one, because a converged population keeps re-suggesting
+   molecules it has already tested — about 600,000 guesses to buy 10,000 new
+   molecules. On `mol_ga` the spread between settings is only 1.5×, but *every*
+   setting burns 780,000–1.3 million guesses for the same 10,000 charged calls.
+   The benchmark charges only oracle calls, so it is blind to both.
 
 **Why the verdict is `THEORY-FAILS` anyway.** The theory's own frozen test had a
 hole in it. The test asked whether the *best policy* beat a bound. One of the
 "policies" in the comparison is a cheat called `oracle_best` — it is simply told
 the right answer and pays nothing to find out. It won 32 out of 32 times, which
 it must, because the bound charges a cost and it pays none. So the test was
-**impossible to pass from the day it was frozen**. That is the third time this
-project has frozen a criterion that could not be satisfied, and that recurrence
-is now the most useful methodological lesson in the paper: freezing a rule stops
-you fiddling with it, but does nothing to prove the rule is *passable*.
+**impossible to pass from the day it was frozen** — and that is now proved rather
+than argued: `tests/test_payoff2.py` draws 1,748 random cells and the cheat
+violates the bound in every one. That is the third time this project has frozen a
+criterion that could not be satisfied, and the recurrence is the most useful
+methodological lesson in the paper: freezing a rule stops you fiddling with it,
+but does nothing to prove the rule is *passable*.
 
 The criterion was **not** edited and the verdict was **not** re-scored. The five
 real selectors — the ones that actually pay to probe — behave exactly as the
 theory says: **not one of 160** has a confidence bound above zero.
+
+**One place the theory holds for free.** On `mol_ga` below 500 calls the hindsight
+ceiling is exactly **0.000000** — because the settings are identical, no choice
+between them can win anything. The inequality is satisfied there by arithmetic
+rather than by measurement, for a reason that makes it uninteresting: there was
+nothing to win.
 
 **What was done instead.** A corrected test was written down as a *separate*
 study, frozen and committed before it ran
@@ -181,29 +214,58 @@ honest one-line status of the theory: **refuted on its original terms, unrefuted
 on corrected terms, and not yet tested blind at all.** The blind test needs
 `reinvent`'s sweep and is reported as `NOT EVALUATED`.
 
-### 3.2 Two backbones need a lot more compute
+**The one objection that still stands.** Both finished backbones are genetic
+algorithms. The rank flip and the dead zone could be properties of
+population-based search rather than of the benchmark. `reinvent` and
+`augmented_memory` are language models with no population to converge, and they
+are the two that would settle it. Until one lands, every claim above should be
+read as "on genetic algorithms".
 
-| backbone | measured cost here | verdict |
+### 3.2 The two language-model backbones — BLOCKED on this machine
+
+**Attempted 2026-11-30 and stopped. `reinvent` ran 8 h 11 m with 4 workers and
+produced 0 of 135 records.** The cause was diagnosed, not guessed: each worker
+had accumulated 29,425 s of wall time against only ~1,685 s of CPU time — **5.7%
+CPU** — with ~15 GB read and 4 KB written per worker and 2.7 GB of swap in use.
+The workers were paging, not computing. The sweep was killed; it is resume-safe
+and 0 records were lost.
+
+| backbone | status | what is actually known about its cost |
 |---|---|---|
-| `reinvent` | **1,327 s per run** at 10,000 calls (measured, not estimated) | runnable, but 135 runs ≈ **7 hours** at 7 workers |
-| `augmented_memory` | **1,347 s per run** at 10,000 calls | same, ≈ **7 hours** |
-| `genetic_gfn` | trains a GFlowNet; not affordable without a GPU | `Ladder/remote/` |
+| `reinvent` | **BLOCKED** — 0/135, stopped | **598.8 s mean per run at 1,000 calls** (Phase 2, measured). **No measurement at 10,000 calls exists.** |
+| `augmented_memory` | not started | **304.7 s mean per run at 1,000 calls** (Phase 2, measured). Same gap. |
+| `genetic_gfn` | held for GPU | trains a GFlowNet; `Ladder/remote/` |
 
-Those two language-model backbones are roughly **5× slower per run** than the
-genetic algorithms (graph_ga runs 184–322 s when the machine is not otherwise
-busy). Together they are about 14 hours of wall clock on this machine, so they
-are left for an unattended run rather than done here:
+**A correction to an earlier version of this document.** It claimed "1,327 s per
+run at 10,000 calls (measured, not estimated)" for `reinvent`. That figure does
+not correspond to any measurement in this repository, and the 8-hour attempt
+refutes it: at 1,327 s per run, four workers would have completed roughly 88 runs.
+The honest position is that **`reinvent` at 10,000 calls has never been timed**.
+Scaling Phase 2's 598.8 s linearly in calls suggests ~6,000 s per run, i.e. about
+**56 hours** for 135 runs at 4 workers — but that is an extrapolation, clearly
+labelled as one, and `graph_ga` scaled 44× for a 10× budget increase rather than
+10×, so linear may be optimistic.
 
-```bash
-python Ladder/run_ladder.py --backbones reinvent --workers 7
-python Ladder/run_ladder.py --backbones augmented_memory --workers 7
-```
+**Why it thrashed.** This box has 15 GB, and the sweep competes with the
+desktop: VS Code with Pylance, a JVM, a separate project's Python server, and a
+`kube-apiserver` were all resident. Four language-model workers do not fit
+alongside that. `graph_ga` and `mol_ga` survived the same conditions because a
+GA's working set is small.
 
-`Ladder/remote/` is a complete hand-off: environment file, exact setup steps
-(including the two PyTDC fixes this project always needs), a `--check-only` mode
-that tests everything except the GPU part, and instructions for sending records
-back. **The adapter around the authors' code is the one piece never executed
-here, and it says so in its own docstring.**
+**The two options, and neither is free:**
+
+1. **Move `reinvent` and `augmented_memory` to the GPU cluster**, alongside
+   `genetic_gfn`. They are language models and are exactly the workload a GPU
+   helps. This is the recommended path: one cluster session covers all three
+   remaining backbones instead of one.
+2. **Run them locally with 1–2 workers after freeing memory** (close VS Code, the
+   k8s cluster, the other server). Fits in RAM, but 135 runs at 1–2 workers is
+   days, and the extrapolation above is unverified.
+
+These two matter more than the compute suggests: they are the only non-population
+backbones in reach, so they are what decides whether §3.1's findings are about
+the benchmark or about genetic algorithms. `reinvent` is additionally the only
+thing that can make `C_PAY2_PROSPECTIVE` evaluable.
 
 ### 3.3 Three things only the original Windows machine has
 
@@ -223,10 +285,18 @@ None of these is a result; all are provenance.
   records are not on this machine and cannot be recovered. They are fresh runs
   under Phase 0's configuration, and they answer the mechanism question, not the
   historical one. `Phase 3/optimizer_population_provenance.json` records this.
-- **The budget-ladder null, when it arrives, will come from a low-powered test** —
-  deliberately. The point is not "we found nothing"; it is "nothing above *this
-  measured threshold* was detectable, and here is the threshold, and here is how
-  many tasks you would need." The threshold is the contribution.
+- **The budget ladder is a low-powered test, and that was deliberate** — but it
+  no longer returns a null. Only **2 of 30** non-degenerate contrasts clear their
+  design MDD, and both are `graph_ga` at 10,000 calls. `mol_ga` clears nothing at
+  any budget by that stricter criterion, though its bootstrap intervals exclude
+  zero at 10,000. So read §3.1 as: "nothing above *this measured threshold* was
+  detectable, here is the threshold, and here is how many tasks you would need."
+  The threshold is the contribution; the rank flip is the result that survived.
+- **The initialization finding is post hoc and its generality is unverified.** No
+  frozen criterion covers it. The mechanism is verified in the raw call logs for
+  both backbones that ran, so it is not guessed — but both are population-based.
+  Whether a language-model backbone has an analogous pre-search phase that
+  consumes oracle calls is **not** established here, and `reinvent` will say.
 
 ---
 
@@ -242,6 +312,8 @@ including what is *not* new:
 | The shape of the AUC-top-10 budget curve | **Not measured anywhere that surfaced.** |
 | Variance decomposition for benchmarks | **Not new** — Bouthillier et al., and it is cited. |
 | The resolution floor of a fixed-oracle-budget benchmark, and PMO's | **Open.** No source tests whether PMO's leaderboard gaps are significant. |
+| That a backbone's initial population size matters, and PMO work overlooks it | **Not new.** The MOLLM/ExLLM line says exactly this, and varies the start's *content*. Prescreening-cost exclusion is flagged by EW-SFT and Graph-GRPO. |
+| That below that size a backbone's own settings are **unidentifiable** — identical runs, zero information, unrecoverable by any seed count | **No prior version surfaced.** Prior work treats initialization as an efficiency cost; the measurement consequence, and checking reported budgets against initialization sizes, is where our contribution sits. `NOVELTY_CHECK.md` §6.5. |
 
 The defensible headline is **not** "we invented budget-aware selection". It is:
 

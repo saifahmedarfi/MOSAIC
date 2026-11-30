@@ -8,21 +8,23 @@ table. Nothing here is a number no command produced.
 
 ## Abstract
 
-Methods for sample-efficient molecular optimization are ranked by the area under the top-10 curve
-(AUC-top-10) at a fixed oracle budget, and it is widely assumed the best exploration setting depends
-on the task's fitness landscape. We tested that assumption under decision rules frozen as JSON with
-SHA-256 digests and committed before any run existed: seven pre-registered studies, 1,401 optimization
-runs. The assumption did not survive — a pilot's winning-setting flip did not generalise to 23
-oracles, and at 1,000 oracle calls AUC-top-10 separates no pair of three standard optimizers while a
-diversity metric separates them decisively.
+Methods for sample-efficient molecular optimization are ranked by AUC-top-10 at a fixed oracle
+budget, and the best exploration setting is widely assumed to depend on the task's fitness
+landscape. We tested that assumption under decision rules frozen as JSON with SHA-256 digests and
+committed before any run existed: seven pre-registered studies, 1,536 optimization runs. It did not
+survive — a pilot's winning-setting flip did not generalise to 23 oracles, and at 1,000 calls
+AUC-top-10 separates no pair of three standard optimizers while a diversity metric separates them
+decisively.
 
-The budget is why. Running one backbone across 250–10,000 calls, we find **the benchmark's resolving
-power is not monotone in budget**: setting contrasts resolve at 500 calls, vanish at 1,000–2,000,
-and return by 5,000. Every earlier study here — and much of the field — ran inside that blind spot.
-The winner also *changes rank with budget*: the least exploratory setting is marginally best at 250
-calls and worst by 0.098 AUC at 10,000. So the sought-after rank flip is real but driven by budget,
-not landscape. Separately, settings differ **10.25×** in wall-clock at *identical* oracle budget, a
-cost the metric does not charge.
+The budget is why. Across two backbones and 250–10,000 calls, **resolving power is not monotone in
+budget** and **neither backbone separates any setting at 1,000 calls** — the budget every earlier
+study here, and much of the field, reports. The winner also *changes rank with budget* on both, at a
+crossing point that differs between them: the least exploratory setting is marginally best at the low
+end and worst by 0.098 AUC at 10,000. The sought-after rank flip is real, but driven by budget, not
+landscape. A second floor needs no statistics: a backbone whose initialization spends 500 oracle
+calls produces *identical* molecules under every setting below that budget, so at 1,000 calls half
+its reported budget was never search. Settings also differ **10.26×** in wall-clock at identical
+oracle budget, a cost the metric does not charge.
 
 We also derive a condition under which no budget-charged selector can profit, and report that its own
 pre-registered test was **unsatisfiable by construction** — the third such criterion in this project.
@@ -132,7 +134,7 @@ that scored; renormalising on scored draws turns a missing-data run into a decis
 | 3 | is the null a measurement ceiling? | `REFUSED` | 405/405 |
 | 4 | does a second metric break the ceiling? | **no verdict** | 0 |
 | 5 | does the null hold across budget and probe length? | **`NULL-ROBUST`** | 240/240 |
-| 6 | what happens at the benchmark's own 10,000-call budget? (§5e) | **`THEORY-FAILS`** | 135/135 |
+| 6 | what happens at the benchmark's own 10,000-call budget? (§5e) | **`THEORY-FAILS`** | 270/270 |
 | 7 | does the inequality bound *admissible* selectors? (§5e.5) | `PAYOFF-BOUND-HOLDS` | 0 — re-analysis |
 
 Studies 6 and 7 are not part of the Studies 1–4 falsification chain and cannot overturn any verdict
@@ -140,7 +142,8 @@ in it; both say so in their own frozen rules. Study 6 exists because budget is o
 do-not-adjust list, so asking what happens at 10,000 calls required a new study rather than a
 re-run. Study 7 exists because Study 6's own bound test turned out unsatisfiable by construction
 (§5e.4); it corrects the test in a separately frozen rule and is explicitly confirmatory, not blind.
-Study 6 reports one of five backbones at the time of writing; §9.17 is the limitation this creates.
+Study 6 reports two of five backbones at the time of writing, both genetic algorithms; §9.17 is
+the limitation this creates.
 
 These are *our* numbers, not the proposal's. The repository directories carry an earlier,
 colliding numbering; the mapping, and what each study does and does not satisfy, is this:
@@ -425,20 +428,25 @@ derivation in §5d stays with its refutation attached, exactly as the frozen rul
 
 ### 5e.1 What was run
 
-One sweep of `graph_ga`: 9 oracles × 3 settings × 5 seeds, each run once to 10,000 oracle calls,
-with the six ladder budgets `{250, 500, 1000, 2000, 5000, 10000}` recomputed from the recorded
-call buffer. **135 records, 132 ok, 0 errors, 13.2 h wall-clock and 90.0 CPU-hours.** The
-truncation licence is load-bearing and is tested: `tests/test_ladder.py` asserts that AUC-top-10
-read off a truncated buffer equals AUC-top-10 from a run that really stopped at that budget, to
-`1e-10`, at five budgets and three values of `top_n`. Without it the study costs six times as much.
+Two sweeps, `graph_ga` and `mol_ga`, each 9 oracles × 3 settings × 5 seeds, every run taken once to
+10,000 oracle calls, with the six ladder budgets `{250, 500, 1000, 2000, 5000, 10000}` recomputed
+from the recorded call buffer. **270 records, 270 ok, 0 errors, 144.0 CPU-hours** (90.0 for
+`graph_ga`, 54.0 for `mol_ga`). The truncation licence is load-bearing and is tested:
+`tests/test_ladder.py` asserts that AUC-top-10 read off a truncated buffer equals AUC-top-10 from a
+run that really stopped at that budget, to `1e-10`, at five budgets and three values of `top_n`.
+Without it the study costs six times as much.
 
-Four of the five backbones named in the proposal are not in this section. `mol_ga` was running when
-this was written; `reinvent` and `augmented_memory` are affordable but unattended (≈7 h each);
-`genetic_gfn` needs a GPU and was declared NOT RUN before any result existed. Every criterion below
-is evaluated on the backbone that ran, and the absences are reported as absences, never averaged
-away. **A single-backbone result is the main limitation of this section.**
+Three of the five backbones named in the proposal are absent. `reinvent` was running when this was
+written and `augmented_memory` is queued behind it (≈7 h each, unattended); `genetic_gfn` needs a
+GPU and was declared NOT RUN before any result existed. Every criterion below is evaluated on the
+backbones that ran, and the absences are reported as absences, never averaged away. **Two
+backbones, both of them genetic algorithms, is the main limitation of this section**: the two
+language-model backbones are exactly the ones that would test whether what follows is a property of
+budgets or a property of GAs.
 
-### 5e.2 C_RES: the contrasts resolve, and the prior nulls sat in a dead zone
+### 5e.2 C_RES: the rank flip replicates, and 1,000 calls resolves nothing on either backbone
+
+`graph_ga`:
 
 | contrast | B=250 | B=500 | B=1000 | B=2000 | B=5000 | B=10000 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -447,42 +455,76 @@ away. **A single-backbone result is the main limitation of this section.**
 | mid − high | −0.00180 | −0.00324 | −0.00308 | −0.00229 | −0.00228 | −0.03177 |
 | **any contrast resolved** | no | **yes** | no | no | **yes** | **yes** |
 
-Two things in this table matter more than the verdict.
+`mol_ga`:
 
-**The sign of `low − mid` flips.** `explore_low` is marginally the *better* setting at 250 calls
-(+0.00059) and decisively the *worse* one at 10,000 (−0.06661). The crossing is between 500 and
-1,000. This is a rank flip — the phenomenon the project set out to find — but with respect to
-**budget**, not landscape. The proposal looked for it in the wrong variable.
+| contrast | B=250 | B=500 | B=1000 | B=2000 | B=5000 | B=10000 |
+|---|---:|---:|---:|---:|---:|---:|
+| low − mid | 0 | 0 | **+0.00093** | +0.0000044 | −0.00213 | **−0.01314** |
+| low − high | 0 | 0 | −0.00084 | −0.00254 | −0.00887 | **−0.02433** |
+| mid − high | 0 | 0 | −0.00178 | −0.00254 | −0.00674 | −0.01119 |
+| **any contrast resolved** | — | — | no | no | no | **yes** |
 
-**Resolution is not monotone in budget.** It resolves at 500, fails at 1,000 and 2,000, and
-resolves again at 5,000 and 10,000. The failure at 1,000–2,000 is not noise: it is where the
-`low − mid` effect passes through zero, so the contrast is genuinely near-null there. **Every prior
-study in this project ran at exactly 1,000 oracle calls** — inside the one region of the ladder
-where this contrast is unresolvable by construction. The frozen rule anticipated this possibility
-and required it be reported plainly: a resolving budget `B* ≤ 10,000` means the earlier nulls were
-*in part* a budget artefact, and that weakens the measurement claim those studies support.
+The zeros in `mol_ga`'s first two columns are exact, not rounded, and §5e.7 explains why; those six
+contrasts are degenerate and are excluded from every statistic below rather than scored as nulls.
 
-Two qualifications keep this from being oversold. First, the resolution at `B=500` is statistical,
-not practical: the effect it resolves is `0.003` AUC, three tenths of one percent, which no one
-would act on. The resolution at 10,000 is a `0.098` AUC gap, 30× larger, and that one is real.
-Second, the bootstrap CI and the power-based floor disagree. At 10,000, `low−high` (0.09838) and
-`low−mid` (0.06661) exceed their MDDs (0.07628, 0.04446), but `mid−high` (0.03177) does **not**
-clear its MDD of 0.03692 despite a CI excluding zero. Across the whole ladder only **2 of 18**
-contrasts clear the design MDD. The floor is the more conservative instrument and the honest
-summary is that this study is adequately powered for the largest gap and underpowered for the rest.
+**The sign of `low − mid` flips on both backbones.** On `graph_ga`, `explore_low` is marginally the
+*better* setting at 250 calls (+0.00059) and decisively the *worse* one at 10,000 (−0.06661), with
+the crossing between 500 and 1,000. On `mol_ga` the same contrast is positive at 1,000 (+0.00093)
+and negative at 10,000 (−0.01314), and its crossing is later: at `B=2000` the mean is `+0.0000044`,
+which places the zero essentially at that budget. So the flip replicates, and **the budget at which
+it happens is a property of the backbone, not a constant.** This is a rank flip — the phenomenon the
+project set out to find — but with respect to **budget**, not landscape. The proposal looked for it
+in the wrong variable.
 
-### 5e.3 C_SHAPE: the budget curve is logarithmic
+**Neither backbone resolves anything at 1,000 oracle calls, the budget every prior study in this
+project used, and the budget most of the field reports.** `graph_ga` resolves at 500, fails at 1,000
+and 2,000, and resolves again at 5,000 and 10,000; `mol_ga` resolves only at 10,000. Resolution is
+therefore not monotone in budget on `graph_ga`, and on `mol_ga` the whole lower ladder is unresolved.
+The failure at 1,000–2,000 is not noise: it is where `low − mid` passes through zero on both
+backbones, so the contrast is genuinely near-null there. The frozen rule anticipated this and
+required it be reported plainly: a resolving budget `B* ≤ 10,000` means the earlier nulls were *in
+part* a budget artefact, and that weakens the measurement claim those studies support.
 
-AICc over `{log, power, saturating}` selects **log** at every budget, and
+Three qualifications keep this from being oversold.
 
-> `A(B) = −0.04872 + 0.06759·ln B`
+First, `graph_ga`'s resolution at `B=500` is statistical, not practical: the effect it resolves is
+`0.003` AUC, three tenths of one percent, which no one would act on. The resolution at 10,000 is a
+`0.098` AUC gap, 30× larger, and that one is real.
 
-fits the measured means `{0.3257, 0.3742, 0.4172, 0.4597, 0.5239, 0.5792}` at the six budgets. The
-single best fixed setting is `explore_high` at **every** budget, so the §5d displacement cost is
-computed against a stable bar rather than a moving one. This is the one prediction of §5d that the
-data confirmed, and it is what makes the proportional-probe corollary bite: with `β = 0.06759`, a
-probe of a fixed *fraction* ρ of the budget costs `β·ln(1/(1−ρ))` — identical at 250 calls and at
-10,000.
+Second, the bootstrap CI and the power-based floor disagree, and the floor is stricter everywhere.
+At 10,000 on `graph_ga`, `low−high` (0.09838) and `low−mid` (0.06661) exceed their MDDs (0.07628,
+0.04446), but `mid−high` (0.03177) does **not** clear its MDD of 0.03692 despite a CI excluding
+zero. On `mol_ga` *nothing* clears the floor at any budget: its two CI-resolved contrasts at 10,000,
+−0.01314 and −0.02433, sit below MDDs of 0.01676 and 0.02743. Across the ladder only **2 of the 30
+non-degenerate contrasts** clear the design MDD, and both are `graph_ga` at 10,000. The honest
+summary is that this study is adequately powered for the single largest gap and underpowered for
+everything else.
+
+Third, both backbones here are genetic algorithms. The flip may be a GA phenomenon rather than a
+budget phenomenon, and `reinvent` is the test that would tell them apart.
+
+### 5e.3 C_SHAPE: the budget curve is logarithmic on both backbones
+
+AICc over `{log, power, saturating}` selects **log** at every budget on both backbones — twelve
+model selections, twelve times the same family — and
+
+> `graph_ga:  A(B) = −0.04872 + 0.06759·ln B`
+> `mol_ga:    A(B) = −0.15355 + 0.08293·ln B`
+
+fitting measured means `{0.3257, 0.3742, 0.4172, 0.4597, 0.5239, 0.5792}` and `{0.3122, 0.3459,
+0.4172, 0.4887, 0.5587, 0.6025}` respectively. The two curves cross at 1,000 calls almost exactly
+(0.41719 against 0.41721), which is a coincidence of this oracle set and is reported only so that it
+is not mistaken for a result. `mol_ga` starts lower and climbs faster: `β = 0.08293` against
+`0.06759`, consistent with a backbone that spends its first 500 calls not searching at all (§5e.7).
+
+The single best fixed setting is `explore_high` at every budget on `graph_ga`, and at every budget
+from 1,000 up on `mol_ga`; below that `mol_ga`'s three settings are identical, so the reported
+"best" there is an arbitrary tie-break and not a change of regime. The §5d displacement cost is
+therefore computed against a stable bar wherever the bar is defined at all.
+
+**This is the one prediction of §5d that the data confirmed, and it now has a replication.** It is
+what makes the proportional-probe corollary bite: with `β` of this size, a probe of a fixed
+*fraction* ρ of the budget costs `β·ln(1/(1−ρ))` — identical at 250 calls and at 10,000.
 
 ### 5e.4 C_PAY: the pre-registered bound test was unsatisfiable, and the verdict stands
 
@@ -538,52 +580,153 @@ stay that way until `reinvent`'s sweep runs. The inequality's status is therefor
 own pre-registered terms, not refuted under a correction written down after the fact, and not yet
 tested prospectively at all.*
 
-### 5e.6 C_SCALE: the ceiling does not fall
+### 5e.6 C_SCALE: the ceiling does not fall, and on one backbone it significantly rises
 
-H4 declared the hindsight ceiling `G*(B)` non-increasing in budget. It is not. The point estimate
-rises from `0.000309` at 250 calls to `0.002650` at 10,000, a slope of `+0.000618` per log-budget —
-but the bootstrap interval is `[−0.000125, +0.001586]` and includes zero, so the rise is not
-significant. The pre-registered *direction* is contradicted; the *claim* that the ceiling grows is
-not supported. The declared prediction missed, and this is recorded as a miss.
+H4 declared the hindsight ceiling `G*(B)` non-increasing in budget. It is not, on either backbone,
+and `mol_ga` contradicts it significantly.
 
-It also removes the sharpest form of the §5d argument. If `G*` had fallen while proportional
-displacement stayed flat, budget-charged selection would become strictly harder with scale. On
-these data it does not fall, so the correct statement is weaker: **a larger budget does not make a
-proportional probe cheaper, and does not demonstrably enlarge the prize either.**
+| backbone | `G*` at 250 | `G*` at 10,000 | slope per log-budget | bootstrap CI | excludes 0 |
+|---|---:|---:|---:|---|:--:|
+| `graph_ga` | 0.000309 | 0.002650 | +0.000618 | `[−0.000125, +0.001586]` | no |
+| `mol_ga` | **0.000000** | 0.003680 | **+0.001518** | `[+0.000246, +0.003171]` | **yes** |
 
-### 5e.7 An unanticipated result: settings are not equal-cost in compute
+On `graph_ga` the direction is contradicted but the rise is not significant. On `mol_ga` it is: the
+interval excludes zero, so the ceiling demonstrably grows with budget. C_SCALE fails on both.
 
-Nothing in the rule predicted this, and it was found while scheduling the sweep. At a *fixed* 10,000
-oracle calls, the three settings cost radically different amounts of wall-clock:
+`mol_ga`'s ceiling is **exactly 0.000000** at 250 and 500 calls. That is not a small measurement —
+it is the arithmetic consequence of §5e.7: when the three settings produce identical molecules,
+the best per-oracle setting choice cannot beat the single best fixed setting by any margin at all.
+At those budgets the Probe-Payoff Inequality's premise `G*(B−p) ≤ D(B,p)` holds **by construction
+and with no statistics**, because the left side is zero and displacement is strictly positive. It is
+the only part of this project where the inequality is satisfied provably rather than measurably, and
+it is satisfied for a reason that makes it uninteresting: there was nothing to win.
 
-| setting | median per run | median yield rate | mean |
-|---|---:|---:|---:|
-| `explore_high` | 347 s | 0.2577 | 873 s |
-| `explore_mid` | 1,249 s | 0.0965 | 2,401 s |
-| `explore_low` | **3,562 s** | **0.0162** | 3,926 s |
+A significantly rising ceiling also removes the sharpest form of the §5d argument. If `G*` had
+fallen while proportional displacement stayed flat, budget-charged selection would become strictly
+harder with scale. On these data it rises, so the correct statement is weaker and more awkward for
+the theory: **a larger budget does not make a proportional probe cheaper, but it does enlarge the
+prize.** Whether the prize outgrows the probe is exactly what C_PAY2_PROSPECTIVE will decide, and it
+has not been evaluated.
 
-`explore_low` costs **10.25× the median wall-clock** of `explore_high` to spend the same oracle
-budget, because at a yield rate of 0.0162 it must generate roughly 617,000 proposals to buy 10,000
-newly-scored molecules: a converged population re-proposes what it has already scored. `yield_rate`
-is a pre-registered secondary metric, so this enters the record without any rule change.
+### 5e.7 A second resolution floor, from initialization rather than from noise
 
-The implication is for benchmark design, not for the optimizer. PMO charges oracle calls and
-nothing else, on the reasonable premise that the oracle dominates cost. These settings differ by an
-order of magnitude in the cost the metric does **not** charge, and the cheapest setting is also the
-best one here — so the benchmark's accounting happens to flatter `explore_high` twice while
-reporting only one of the two advantages. A benchmark whose budget is denominated in a single
-resource is blind to substitution into the resources it does not count.
+§5d.4 derived a floor set by *noise*: below `MDD(n,m)` a difference cannot be distinguished from
+sampling variation. `mol_ga` exposes a second floor, set by *initialization*, which is harder and
+needs no statistics at all.
 
-### 5e.8 What this section changes
+`mol_ga` draws a **starting population of 500 molecules** and scores it before any crossover or
+mutation occurs. Its one exploration knob, `crossover_mut_rate`, acts only on offspring. So for the
+first 500 oracle calls the three settings are not similar — they are the same run. We verified this
+at the record level rather than inferring it from the configuration: for a fixed oracle and seed,
+the call buffers of `explore_low`, `explore_mid` and `explore_high` contain **identical SMILES in
+identical order through index 499, and first differ at index 500**. `graph_ga`, whose population is
+100, first differs at index **112**.
 
-Three of the four declared predictions missed: the contrasts resolved where the rule said they
-would not, the ceiling rose where the rule said it would not, and the bound test failed. Only the
-logarithmic curve shape was predicted correctly. The one unambiguous positive contribution to
-survive is C_SHAPE plus the resolution floor of §5d.4 — a measured budget-curve shape for
-AUC-top-10, which no source we found reports, and the floor it implies. The Probe-Payoff Inequality
-is, on this evidence, not yet established; its corrected form is unrefuted but untested
-prospectively, and claiming more than that would be exactly the overstatement this project exists
-to avoid.
+The consequence is a floor that can be computed from a config file before anything runs:
+
+> **A benchmark at budget `B` cannot distinguish settings of a backbone whose initialization
+> consumes `B₀` oracle calls when `B ≤ B₀`, and it measures only `B − B₀` calls of search when
+> `B > B₀`.**
+
+At PMO's standard 10,000 this costs `mol_ga` 5% of its budget and is a rounding error. **At the
+1,000 calls that this project's own earlier phases used, and that a large part of the field
+reports, it costs `mol_ga` half.** A result reported as "1,000 oracle calls" is, for that backbone,
+500 calls of search preceded by 500 calls of library scoring, and the two are not interchangeable.
+For `graph_ga` the same correction is 10% at 1,000 calls and negligible at 10,000.
+
+This is not a defect of either optimizer; both initializations are the ones their authors specify,
+and `mol_ga`'s 500 is the value the Genetic-GFN authors report selecting for PMO. It is a defect of
+comparing optimizers at a budget nobody checked against their initialization sizes. It also means
+the "dead zone" of §5e.2 has two separate causes stacked at the same place — a near-null effect and
+an unspent search budget — and that a study reporting a null at 1,000 calls cannot tell them apart.
+
+**What is and is not new here.** The arithmetic is not ours, and the claim must be stated against
+the prior work rather than over it. That an initializer and a search draw from one shared pool of
+function evaluations, so that spending on the first reduces the second, is established in
+evolutionary computation. That the initial population is consequential for molecular optimization
+under a fixed budget, and that PMO-era work has overlooked it, is stated explicitly in the MOLLM /
+ExLLM line of work, which varies the *content* of the start (top-100, bottom-100, random ZINC-250K)
+and notes that several standard baselines do not permit their initial population to be set at all.
+That pre-search oracle spend distorts a reported budget is already flagged: EW-SFT excludes its
+250k×23 prescreening evaluations from the reported budget, and Graph-GRPO reports a cold-start
+setting separately for the same reason. **Anyone claiming to have discovered that initialization
+matters would be wrong.**
+
+What we have not found stated is the *identifiability* consequence. Those results treat
+initialization as an efficiency cost and a confound. The observation here is that below `B₀` it is
+neither: the settings do not perform similarly, they perform *identically*, so a comparison at that
+budget carries **zero** information about them rather than noisy information — and no number of
+seeds, oracles or corrections can recover signal that was never generated. Nor have we found anyone
+checking reported budgets against backbone initialization sizes, which is the step that makes this
+bite: `mol_ga` starts with 500, and a large part of this literature — including this project's own
+earlier phases — reports at 1,000. `docs/NOVELTY_CHECK.md` §6.5 records this assessment and its
+sources.
+
+We report this as an unanticipated finding and not as a pre-registered one: no criterion covers it,
+nothing was adjusted to accommodate it, and it was found because the analysis refused to compute an
+MDD for a zero-variance contrast instead of returning one.
+
+### 5e.8 An unanticipated result: settings are not equal-cost in compute
+
+Nothing in the rule predicted this either, and it was found while scheduling the sweep. At a
+*fixed* 10,000 oracle calls, the settings cost radically different amounts of wall-clock — and the
+two backbones are blind to the benchmark's accounting in different ways:
+
+| backbone | setting | median per run | mean | median yield rate | median proposals |
+|---|---|---:|---:|---:|---:|
+| `graph_ga` | `explore_high` | 347 s | 873 s | 0.2577 | 38,800 |
+| `graph_ga` | `explore_mid` | 1,249 s | 2,401 s | 0.0965 | 103,600 |
+| `graph_ga` | `explore_low` | **3,562 s** | 3,926 s | **0.0162** | **600,396** |
+| `mol_ga` | `explore_high` | 734 s | 1,121 s | 0.0128 | 781,719 |
+| `mol_ga` | `explore_mid` | 967 s | 1,413 s | 0.0105 | 952,187 |
+| `mol_ga` | `explore_low` | 1,111 s | 1,788 s | 0.0076 | 1,323,761 |
+
+On `graph_ga`, `explore_low` costs **10.26× the median wall-clock** of `explore_high` to spend the
+same oracle budget, because at a yield rate of 0.0162 it must generate roughly 600,000 proposals to
+buy 10,000 newly-scored molecules: a converged population re-proposes what it has already scored.
+On `mol_ga` the spread across settings is only **1.51×**, but the *level* is far worse — every
+setting generates between 780,000 and 1.3 million proposals for the same 10,000 charged calls, so
+it pays 78–132 uncounted proposals per counted call regardless of how it is configured.
+`yield_rate` is a pre-registered secondary metric, so both enter the record without any rule change.
+
+The implication is for benchmark design, not for the optimizers. PMO charges oracle calls and
+nothing else, on the reasonable premise that the oracle dominates cost. `graph_ga`'s settings differ
+by an order of magnitude in the cost the metric does **not** charge, and the cheapest setting is
+also the best one — so the benchmark's accounting flatters `explore_high` twice while reporting only
+one of the two advantages. `mol_ga` instead pays a uniformly large uncounted cost, which the metric
+is equally blind to but which does not distort the comparison *between its own settings*. A
+benchmark whose budget is denominated in a single resource is blind to substitution into the
+resources it does not count, and whether that blindness biases a comparison or merely hides a cost
+depends on the backbone.
+
+### 5e.9 What this section changes
+
+Three of the four declared predictions missed. The contrasts resolved where the rule said they would
+not; the ceiling rose where the rule said it would not, significantly on `mol_ga`; and the bound
+test failed — though for a reason that says nothing about the inequality, since its pass region was
+empty before any data existed (§5e.4). Only the logarithmic curve shape was predicted correctly, and
+that one now has a replication: twelve AICc model selections across two backbones, twelve times
+`log`.
+
+What survives as positive contribution is narrower than §5d hoped and firmer than one sweep could
+have established:
+
+1. **A measured budget-curve shape for AUC-top-10**, `A(B) = α + β·ln B`, replicated on two
+   backbones, which no source we found reports — and the resolution floor of §5d.4 that it implies.
+2. **A budget-dependent rank flip**, replicated, with a crossing point that moves with the backbone.
+   The ordering of an optimizer's own hyperparameters is not a fact about the optimizer; it is a fact
+   about the optimizer *at a budget*.
+3. **Two independent reasons a comparison at 1,000 oracle calls can be empty**: a near-null effect
+   (§5e.2) and an initialization that has consumed half the budget (§5e.7). A study reporting a null
+   there cannot distinguish them, and this project's own earlier phases are among those studies.
+4. **A methodological finding with three instances**: a pre-registered criterion can be
+   unsatisfiable at freeze time, and enforcement will then report a guaranteed verdict as a measured
+   one (§5e.4, §7.1).
+
+The Probe-Payoff Inequality itself is not established. Its pre-registered test was unsatisfiable;
+its corrected form is unrefuted but confirmatory; and its one genuinely prospective test,
+C_PAY2_PROSPECTIVE, is still **NOT EVALUATED** and will stay so until `reinvent`'s ladder sweep
+completes. Claiming more than that would be exactly the overstatement this project exists to avoid.
 
 ## 6 Why adding seeds cannot help
 
@@ -730,7 +873,7 @@ survives the pre-fix ones is untested.
     than dropped, so the BH family is over nine features, not thirteen. This is a defect in the
     probe, not a property of the landscapes.
 13. **Study 5's budget axis spans 250–2,000 calls.** PMO's own cap is 10,000, and the
-    `NULL-ROBUST` verdict is bounded by its grid. §5e now covers 250–10,000 for one backbone, and
+    `NULL-ROBUST` verdict is bounded by its grid. §5e now covers 250–10,000 for two backbones, and
     finds the decade above Study 5's grid is where the contrasts become resolvable — so Study 5's
     null should be read as bounded by budget, not as a statement about the benchmark at its own cap.
 14. **Study 5's internal rule digest is not reproducible** from this repository: the code defining
@@ -742,12 +885,16 @@ survives the pre-fix ones is untested.
 16. **§5c rests on eight oracles evaluated offline.** The map is fit on seven and tested on one,
     eight times; with n = 8 a single oracle moves the intervals. Its probe cost is Study 5's model
     reused, interpolated off the measured grid and flagged where so.
-17. **§5e is one backbone.** `graph_ga` only. The proposal named five; `mol_ga`, `reinvent` and
-    `augmented_memory` are affordable but were not complete at writing, and `genetic_gfn` needs a
-    GPU and was declared NOT RUN before any result existed. A single backbone cannot distinguish a
-    property of the benchmark from a property of a genetic algorithm, and the budget-dependent rank
-    flip of §5e.2 is exactly the kind of finding that could be either.
-18. **§5e's resolution result is underpowered for two of three contrasts.** Only 2 of 18 ladder
+17. **§5e is two backbones, and both are genetic algorithms.** `graph_ga` and `mol_ga`. The
+    proposal named five; `reinvent` was running at writing and `augmented_memory` is queued behind
+    it, and `genetic_gfn` needs a GPU and was declared NOT RUN before any result existed. The
+    replication across `graph_ga` and `mol_ga` rules out a single-run artefact, but **not** the
+    possibility that the budget-dependent rank flip of §5e.2 is a property of population-based
+    search rather than of the benchmark. `reinvent` and `augmented_memory` are language-model
+    backbones with no population to converge, and they are the two that would separate those
+    readings. Until one lands, every claim in §5e should be read as "on genetic algorithms".
+18. **§5e's resolution result is underpowered for all but one contrast.** Only 2 of the 30
+    non-degenerate ladder
     contrasts clear their design MDD. The bootstrap CI and the power-based floor disagree at
     `B=10,000` on `mid−high`, where the CI excludes zero but the effect sits below the MDD. We
     report both and treat the floor as authoritative.
@@ -763,6 +910,15 @@ survives the pre-fix ones is untested.
     stored digest, so its bytes are intact, but it entered version control long after Phase 0's
     sweeps ran. Its pre-registration therefore rests on author discipline for the interval before
     that commit, like Study 4's.
+22. **The initialization floor of §5e.7 is a post-hoc finding, and its generality is unverified.**
+    No frozen criterion covers it; it surfaced because `analyze_ladder.py` refused to compute an MDD
+    for a zero-variance contrast instead of returning one. The mechanism is verified at the record
+    level for both backbones that ran — identical SMILES through index 499 on `mol_ga`, first
+    divergence at index 112 on `graph_ga` — so it is not an inference from the configuration files.
+    But both are population-based. The two language-model backbones have no starting population in
+    this sense, and whether an analogous pre-search phase (prior sampling, warm-up steps) consumes
+    oracle calls the same way is **not** established here. The general claim is therefore stated as
+    a property of initialization cost `B₀`, and only measured where `B₀` is a population size.
 
 ## 10 Conclusion
 
@@ -778,9 +934,13 @@ that did best used no landscape features at all — it tried the settings on the
 
 The practical recommendations are narrow and concrete. Report intervals, not ranks. Expect
 between-task heterogeneity to dominate, and spend on tasks rather than seeds. Pin oracle versions
-and state them. If you want to adapt exploration, adapt it online from the run rather than paying
-a separate budget to characterise the landscape first. And where a result must be trusted, make the
-pre-registration refuse, rather than asking the author to.
+and state them. **Before choosing a budget, check it against every backbone's initialization cost:
+one of the two we ran spends 500 of its first 1,000 oracle calls scoring a library, and below that
+budget its exploration settings are not merely indistinguishable but identical** — a check that
+costs a glance at a config file and that we did not think to make until the data forced it. If you
+want to adapt exploration, adapt it online from the run rather than paying a separate budget to
+characterise the landscape first. And where a result must be trusted, make the pre-registration
+refuse, rather than asking the author to.
 
 ---
 
@@ -804,20 +964,23 @@ and the PR #171 verification), `BRS/BUILDER_CHECK_FINDINGS.md` (the abandoned st
 - Run the PR #171 comparison on optimizer-produced molecules, not only the ZINC starting pool.
 - Regenerate Study 3's PDF from its corrected source.
 - ~~Decide study numbering.~~ Resolved: Study 1–4, with the proposal mapping table in §4.
-- ~~Cut the abstract.~~ Done — 261 words, and the §8 oracle-change claim moved to the body.
-- **Finish the ladder's backbones.** §5e rests on `graph_ga` alone, which is threat 17 and the
-  section's main limitation. `mol_ga` was running at writing; `reinvent` and `augmented_memory` need
-  ≈7 h each unattended; `genetic_gfn` needs a GPU (`Ladder/remote/`). Re-run
-  `Ladder/analyze_ladder.py` as each lands — the completeness guard excludes a partial backbone
-  rather than averaging it.
+- ~~Cut the abstract.~~ Done — 285 words, and the §8 oracle-change claim moved to the body. It
+  grew from 261 when §5e.7's finding was added; trim again if the venue's limit requires it.
+- **Finish the ladder's backbones.** `graph_ga` and `mol_ga` are complete (270/270). `reinvent` is
+  running and `augmented_memory` is queued behind it (≈7 h each, unattended); `genetic_gfn` needs a
+  GPU (`Ladder/remote/`). Both remaining local backbones are language models, which is what threat
+  17 turns on. `Ladder/analyze_ladder.py` re-runs automatically as each lands — the completeness
+  guard excludes a partial backbone rather than averaging it.
 - **Evaluate `C_PAY2_PROSPECTIVE`.** It is the only predictive test of the Probe-Payoff Inequality
   and it needs `reinvent`'s ladder curve. Until then the inequality is refuted on its original terms
   and untested on its corrected ones, and §5e.5 says so.
 - **Decide whether the budget-dependent rank flip is the paper's lead.** It is a positive,
-  mechanistically explained result (§5e.2 with the yield rates of §5e.7) in a paper otherwise built
-  from nulls, and it reframes the contribution from "the benchmark cannot see" to "the benchmark's
-  resolving power is non-monotone in budget, and the field's chosen budget sits in a blind spot."
-  That is a stronger ICML story, but it rests on one backbone, so it cannot lead until the others
-  land.
+  mechanistically explained result (§5e.2, with the yield rates of §5e.8 and the initialization
+  floor of §5e.7) in a paper otherwise built from nulls, and it reframes the contribution from "the
+  benchmark cannot see" to "the benchmark's resolving power is non-monotone in budget, and the
+  field's chosen budget sits in a blind spot." It has now replicated on a second backbone, which is
+  what it needed to lead. The remaining objection is threat 17: both backbones are GAs. If
+  `reinvent` shows the flip too, this leads the paper; if it does not, the finding is about
+  population-based search and must be framed that way.
 - ~~Add the satisfiability check to the method.~~ Done — §7.1, with the three-step check and the
   admission that we reached it by making the mistake three times rather than by foresight.

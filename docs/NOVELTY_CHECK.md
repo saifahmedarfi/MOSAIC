@@ -428,6 +428,55 @@ what that floor is for PMO — is open. The sharp, citable form is the limit: as
 **cannot** work below that floor. That turns this project's existing empirical observation into a
 design rule.
 
+### 6.5 Claim: a benchmark budget below a backbone's initialization cost cannot identify that backbone's own hyperparameters
+
+Checked 2026-11-30, after the finding surfaced in `mol_ga`'s sweep (§5e.7 of the draft).
+
+**Status: PARTIALLY ANTICIPATED. The accounting is known; the identifiability consequence is not,
+and the collision with the field's standard budget is not.** Three strands of prior work come close
+and the claim must be stated against them, not over them.
+
+1. **The `B − B₀` accounting is established in evolutionary computation.** A 2025 paper on
+   population initialization treats the initializer and the search as drawing from one shared pool
+   of function evaluations, so the initializer's spend directly reduces what search can use, and
+   notes that under limited evaluations the goal is "a high-quality initial population with a small
+   number of FEs." That is the same arithmetic. It is framed as an *efficiency* problem — how to
+   initialize well cheaply — not as a *measurement* problem.
+2. **"The initial population matters, and PMO work overlooks it" is already published.** The
+   MOLLM / ExLLM line of work states plainly that the initial population plays a critical role in
+   the final outcome of genetic-based algorithms under a fixed budget and that most prior studies
+   have overlooked its significance; it varies the *content* of the start (top-100, bottom-100,
+   random ZINC-250K). It also notes that REINVENT, DyMol and Genetic-GFN cannot have their initial
+   population set at all, which makes cross-method comparison uneven. **Any claim that this project
+   discovered that initialization matters would be false.**
+3. **Prescreening cost is already flagged as an accounting hole.** EW-SFT initializes from the 40
+   highest-scoring ZINC-250K molecules and explicitly *excludes* the 250k×23 prescreening
+   evaluations from the reported budget; Graph-GRPO notes prescreening consumes 250k oracle calls
+   and reports a cold-start setting separately for that reason. So the community already knows
+   pre-search oracle spend can distort a budget.
+
+**What no source we found states.** Those three say initialization is costly, consequential, and
+awkwardly accounted. None draws the identifiability conclusion: that when `B ≤ B₀` the backbone's
+own hyperparameter settings produce **bit-identical runs**, so a comparison at that budget carries
+*zero* information about them rather than merely noisy information — and that no amount of seeds,
+oracles or statistical care can recover any, because there is no signal to recover. We also found
+no source that checks the field's reported budgets against the backbones' initialization sizes, and
+that check is what makes this bite: `mol_ga`'s start is 500 and a large part of the molecular
+optimization literature, including this project's own earlier phases, reports results at 1,000.
+
+**The defensible form of the claim**, and the one the draft uses:
+
+> Initialization cost `B₀` is a *resolution floor* and not only an efficiency cost. Below `B₀` a
+> backbone's exploration settings are unidentifiable by construction; above it the benchmark
+> measures `B − B₀` calls of search while reporting `B`. The floor is computable from a
+> configuration file before any run, and we verified it at the record level rather than inferring
+> it: `mol_ga`'s three settings emit identical SMILES in identical order through index 499 and
+> first differ at index 500; `graph_ga`'s, with a population of 100, first differ at index 112.
+
+The verification at record level is the part that is cheap to do and that we have not seen done.
+The arithmetic is not ours; the consequence for *measurement*, and the demonstration, are.
+
+
 ---
 
 ## Sources
@@ -462,3 +511,8 @@ design rule.
 - [hyeonahkimm/genetic_gfn reference implementation](https://github.com/hyeonahkimm/genetic_gfn)
 - [Test-Time Training Scaling Laws for Chemical Exploration in Drug Design](https://arxiv.org/html/2501.19153)
 - [A Large Scale Investigation of Scaling Limits in Chemical Language Models (NovoMolGen)](https://arxiv.org/html/2508.13408)
+- [A Novel Population Initialization Method via Adaptive Experience Transfer for General-Purpose Binary Evolutionary Optimization](https://arxiv.org/pdf/2512.00341) — the shared-budget `B − B₀` accounting, framed as efficiency
+- [MOLLM / ExLLM: Multi-Objective LLM for Molecular Design](https://arxiv.org/html/2502.12845v1) — states the initial population is critical and overlooked in PMO work; nearest prior art for §6.5
+- [Elite-Weighted Supervised Fine-tuning for Goal-Directed Molecular Optimization](https://arxiv.org/html/2609.00189) — excludes 250k×23 prescreening calls from the reported budget
+- [Graph-GRPO: Training Graph Flow Models with Reinforcement Learning](https://arxiv.org/pdf/2603.10395) — reports a cold-start setting because prescreening consumes 250k oracle calls
+- [Initial Population for Genetic Algorithms: A Metric Approach](https://www.researchgate.net/publication/220862320_Initial_Population_for_Genetic_Algorithms_A_Metric_Approach) — the classical initial-population size/diversity trade-off
