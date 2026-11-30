@@ -252,15 +252,20 @@ desktop: VS Code with Pylance, a JVM, a separate project's Python server, and a
 alongside that. `graph_ga` and `mol_ga` survived the same conditions because a
 GA's working set is small.
 
-**The two options, and neither is free:**
+**Resolved: both moved to the GPU hand-off.** `Ladder/remote/run_lm_backbones.py`
+runs them on the cluster alongside `genetic_gfn`, so one session covers all three
+remaining backbones. No code change was needed for the GPU — `phase0_lib` already
+selects CUDA and moves the RNN with `.to(DEVICE)`.
 
-1. **Move `reinvent` and `augmented_memory` to the GPU cluster**, alongside
-   `genetic_gfn`. They are language models and are exactly the workload a GPU
-   helps. This is the recommended path: one cluster session covers all three
-   remaining backbones instead of one.
-2. **Run them locally with 1–2 workers after freeing memory** (close VS Code, the
-   k8s cluster, the other server). Fits in RAM, but 135 runs at 1–2 workers is
-   days, and the extrapolation above is unverified.
+That runner **refuses to start** in the two conditions that caused the no-op: no
+CUDA device (unless `--allow-cpu`) and `workers × 650 MiB > 85%` of available RAM
+(unless `--allow-tight-memory`, and it names the worker count that would fit).
+Both refusals are tested, and `--check-only` passes on CPU in ~0.5 min into a
+throwaway directory. Details and the exact commands: `Ladder/remote/README.md` §6.
+
+Running them locally instead would need 1–2 workers and the desktop closed, and
+135 runs at that width is days against an unverified extrapolation — which is why
+the cluster is the path.
 
 These two matter more than the compute suggests: they are the only non-population
 backbones in reach, so they are what decides whether §3.1's findings are about

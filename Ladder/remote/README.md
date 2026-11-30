@@ -1,5 +1,11 @@
 # Study 6 on a GPU box — what to run, and what to send back
 
+**Three backbones are in this hand-off, not one.** `genetic_gfn` needs a GPU by
+nature (it trains a GFlowNet) and is covered by §§1–5 below. `reinvent` and
+`augmented_memory` were *attempted* on the writing machine and failed; they are
+covered by §6, which is a shorter job because their code is already in this
+repository and needs no vendoring.
+
 Everything in Study 6 that runs without a GPU has already been run on the Linux
 box. This directory is the remainder: **one backbone, `genetic_gfn`**, which
 trains a GFlowNet and is not affordable on CPU.
@@ -169,3 +175,101 @@ Say so and stop. A backbone that fails to run is reported as a backbone that
 failed to run. Do **not** substitute a different optimizer, a different budget or
 a different oracle to get a number out — the frozen rule prohibits all three, and
 a missing backbone costs this study far less than a quietly swapped one.
+
+---
+
+## 6. `reinvent` and `augmented_memory` — the two language-model backbones
+
+These are **not** vendored and **not** reimplemented. They are this project's own
+backbones, in `src/phase0_lib.py`, used by every earlier phase. `Ladder/run_ladder.py`
+runs them unchanged. They are here only because they do not fit on the machine
+Study 6 was written on.
+
+### 6.1 What failed, and why it was invisible
+
+On 2026-11-30 `reinvent` was launched locally with 4 workers. It ran **8 h 11 m and
+produced 0 of 135 records.** The workers had not crashed and were not deadlocked —
+they were paging:
+
+| symptom | value |
+|---|---|
+| wall time per worker | 29,425 s |
+| CPU time per worker | ~1,685 s |
+| **CPU utilisation** | **5.7%** |
+| read / written per worker | ~15 GB / 4 KB |
+| swap in use | 2.7 GB |
+
+A 15 GB box running a desktop (VS Code + Pylance, a JVM, another project's Python
+server, a local `kube-apiserver`) cannot hold four language-model workers. **Nothing
+in the sweep's output said so** — it looked exactly like slow progress. The genetic
+algorithms survived the same conditions because a GA's working set is small.
+
+### 6.2 The GPU needs no code change
+
+`src/phase0_lib.py` already does:
+
+```python
+DEVICE = torch.device("cuda" if DEVICE_INFO["cuda"] else "cpu")
+...
+self.rnn = MultiGRU(voc.vocab_size).to(DEVICE)
+```
+
+So on a GPU node the prior network runs on the GPU automatically. There is no flag
+to set and nothing to edit. That is why these two became a hand-off rather than a
+local retry.
+
+### 6.3 Run
+
+```bash
+python Ladder/remote/run_lm_backbones.py --check-only          # preflight + 2 tiny cells
+python Ladder/remote/run_lm_backbones.py --backbones reinvent --limit 1   # ONE real cell
+python Ladder/remote/run_lm_backbones.py --backbones reinvent augmented_memory
+```
+
+**Do the `--limit 1` step and read `elapsed_s` before launching the sweep.** There is
+no measurement of either backbone at 10,000 calls anywhere in this repository, so
+the runner's own estimate is an extrapolation and says so.
+
+`run_lm_backbones.py` **refuses to start** in the two conditions that produced the
+no-op above:
+
+- **no CUDA device** → refuses unless `--allow-cpu`
+- **workers × 650 MiB > 85% of available RAM** → refuses unless `--allow-tight-memory`,
+  and names the worker count that would fit
+
+650 MiB is the resident set actually observed for a `reinvent` worker *while it was
+already swapping*, so treat it as a floor, not a bound. Both refusals were tested;
+`--check-only` passes on CPU (2 ok, 0 error, ~0.5 min) and writes to a throwaway
+directory, never to `Ladder/runs/`.
+
+### 6.4 Only the oracle budget is pre-registered — worker count is not
+
+`--workers` and the device are **not** part of the frozen rule and may be chosen
+freely; they change wall-clock, not results. The oracle budget, oracle set, seed set
+and settings come from `Ladder/preregistration_ladder.json` and the runner verifies
+its digest before doing anything. Do not pass `--force` unless you intend to discard
+completed cells.
+
+### 6.5 Why these two matter more than the compute suggests
+
+`graph_ga` and `mol_ga` are both genetic algorithms, so every finding in §5e of the
+paper currently reads "on genetic algorithms" (threat 17). `reinvent` and
+`augmented_memory` have no population to converge, and they are the only two in
+reach that can separate "a property of the benchmark" from "a property of
+population-based search". `reinvent` is additionally the **only** thing that can make
+`C_PAY2_PROSPECTIVE` evaluable — the single genuinely predictive test of the
+Probe-Payoff Inequality, currently reported as `NOT EVALUATED`.
+
+### 6.6 Send back
+
+Same as §4: the `Ladder/runs/*.json` files. Then locally:
+
+```bash
+python Ladder/analyze_ladder.py
+python Ladder/ladder_report.py
+python Ladder/make_figure.py
+python Ladder/analyze_payoff2.py
+```
+
+The analysis excludes a partially-complete backbone rather than averaging it, so
+sending back a partial sweep is safe — it will be reported as absent, not folded in.
