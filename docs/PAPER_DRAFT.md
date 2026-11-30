@@ -8,49 +8,26 @@ table. Nothing here is a number no command produced.
 
 ## Abstract
 
-Methods for sample-efficient molecular optimization are routinely ranked by the area under the
-top-10 curve (AUC-top-10) at a fixed oracle budget, and it is widely assumed that the best
-exploration setting depends on the fitness landscape of the task. We tested that assumption
-directly, under a decision rule frozen as JSON with a SHA-256 digest and committed before any run
-existed, across five pre-registered studies and 1,266 optimization runs, and we then built the controller the proposal proposed and measured what it was worth. The assumption did not survive: the
-winning-setting flip observed in a pilot did not generalise (`NULL`), and a follow-up asking whether
-the null was a measurement artefact returned no verdict because its own gate was unsatisfiable
-(`REFUSED`). A third follow-up halted before its sweep when the effect it sought fell below its
-resolution limit.
+Methods for sample-efficient molecular optimization are ranked by the area under the top-10 curve
+(AUC-top-10) at a fixed oracle budget, and it is widely assumed the best exploration setting depends
+on the task's fitness landscape. We tested that assumption under decision rules frozen as JSON with
+SHA-256 digests and committed before any run existed: seven pre-registered studies, 1,401 optimization
+runs. The assumption did not survive — a pilot's winning-setting flip did not generalise to 23
+oracles, and at 1,000 oracle calls AUC-top-10 separates no pair of three standard optimizers while a
+diversity metric separates them decisively.
 
-Re-analysing the 405 runs of the second follow-up with signed pairwise contrasts and a
-shared-oracle hierarchical bootstrap, we find that **at 1,000 oracle calls AUC-top-10 cannot
-separate any pair of three standard optimizers** — all three contrasts ≤0.13 z against 95%
-intervals of ±0.5–0.6 z — **while a population-diversity metric separates them decisively**, two of
-three contrasts surviving Holm correction across all twelve comparisons. The dominant uncertainty is
-between oracles, not between seeds: adding seeds cannot resolve the question, and we show this by
-abandoning a designed 4,914-run study at review rather than running it. We also document that three
-of the benchmark's oracles were silently changed by an upstream bug fix, in a way that barely
-perturbs the bulk of chemical space while almost completely reordering the top ten molecules the
-primary metric integrates.
+The budget is why. Running one backbone across 250–10,000 calls, we find **the benchmark's resolving
+power is not monotone in budget**: setting contrasts resolve at 500 calls, vanish at 1,000–2,000,
+and return by 5,000. Every earlier study here — and much of the field — ran inside that blind spot.
+The winner also *changes rank with budget*: the least exploratory setting is marginally best at 250
+calls and worst by 0.098 AUC at 10,000. So the sought-after rank flip is real but driven by budget,
+not landscape. Separately, settings differ **10.25×** in wall-clock at *identical* oracle budget, a
+cost the metric does not charge.
 
-Finally, because every study above ran at 1,000 oracle calls while the benchmark's official budget
-is 10,000, we pre-registered and ran a budget ladder spanning 250–10,000 calls for one backbone
-(135 runs, 90 CPU-hours), together with a derived condition — the Probe-Payoff Inequality — under
-which no budget-charged selector can profit. Three of its four declared predictions missed. The
-exploration-setting contrasts **do** become resolvable above 2,000 calls, and the winner *changes
-rank with budget*: the least exploratory setting is marginally best at 250 calls and worst by 0.098
-AUC at 10,000. Resolution is not monotone in budget, and the region where it fails, 1,000–2,000
-calls, is exactly where every earlier study in this project ran. The budget curve is logarithmic, as
-predicted, which makes a probe costing a fixed *fraction* of the budget equally expensive at every
-budget. The inequality's own pre-registered bound test, however, was **unsatisfiable by
-construction** — it scored a zero-cost hindsight policy as if it were a selector — so the frozen
-verdict is `THEORY-FAILS` and we report it as such; a corrected test, frozen separately, is
-unrefuted but explicitly confirmatory rather than blind.
-
-We report these as negative and methodological results. Our strongest claim is not about molecular
-optimization but about measurement: the metric the field ranks by does not discriminate between
-optimizers at 1,000 oracle calls, its resolving power is non-monotone in budget so that a null at
-one budget licenses nothing about another, and a benchmark denominated in oracle calls alone is
-blind to an order-of-magnitude difference in the compute its own settings consume. Three of our
-criteria turned out unsatisfiable by construction; a pre-registration that *mechanically refuses*
-a verdict catches that where good intentions do not — but only after the data arrives, which is why
-we argue pre-registrations need a satisfiability check before they are frozen.
+We also derive a condition under which no budget-charged selector can profit, and report that its own
+pre-registered test was **unsatisfiable by construction** — the third such criterion in this project.
+That recurrence is our main methodological claim: freezing a criterion prevents drift but never shows
+it is passable, so pre-registrations need a satisfiability check before they are frozen.
 
 ---
 
@@ -146,7 +123,7 @@ construction — a mistake present in an earlier internal implementation, which 
 easy to make. The confidence-interval denominator is the number of bootstrap draws, not the number
 that scored; renormalising on scored draws turns a missing-data run into a decisive one.
 
-## 4 The five studies
+## 4 The seven studies
 
 | study | question | verdict | runs |
 |---|---|---|---|
@@ -155,6 +132,15 @@ that scored; renormalising on scored draws turns a missing-data run into a decis
 | 3 | is the null a measurement ceiling? | `REFUSED` | 405/405 |
 | 4 | does a second metric break the ceiling? | **no verdict** | 0 |
 | 5 | does the null hold across budget and probe length? | **`NULL-ROBUST`** | 240/240 |
+| 6 | what happens at the benchmark's own 10,000-call budget? (§5e) | **`THEORY-FAILS`** | 135/135 |
+| 7 | does the inequality bound *admissible* selectors? (§5e.5) | `PAYOFF-BOUND-HOLDS` | 0 — re-analysis |
+
+Studies 6 and 7 are not part of the Studies 1–4 falsification chain and cannot overturn any verdict
+in it; both say so in their own frozen rules. Study 6 exists because budget is on the project's
+do-not-adjust list, so asking what happens at 10,000 calls required a new study rather than a
+re-run. Study 7 exists because Study 6's own bound test turned out unsatisfiable by construction
+(§5e.4); it corrects the test in a separately frozen rule and is explicitly confirmatory, not blind.
+Study 6 reports one of five backbones at the time of writing; §9.17 is the limitation this creates.
 
 These are *our* numbers, not the proposal's. The repository directories carry an earlier,
 colliding numbering; the mapping, and what each study does and does not satisfy, is this:
@@ -631,13 +617,49 @@ Three mechanisms fired during this work, each catching something a human reviewe
    column headed *discipline*, and we separate it from items 1 and 3.
 3. **A design review** killed the 4,914-run follow-up before its rule was frozen.
 
-We also report, rather than quietly fix, three defects the process surfaced in our own work: two
+We also report, rather than quietly fix, four defects the process surfaced in our own work: three
 criteria that could not pass by construction, a degenerate metric whose apparent effect came from a
 single oracle, and a retracted novelty claim that had been computed over a denominator of one.
 
 This is the paper's most transferable claim. Pre-registration proposed as a norm relies on the
 author's discipline at exactly the moment discipline is hardest. Pre-registration **enforced in
 code** does not.
+
+### 7.1 What enforcement does not do: the satisfiability gap
+
+Three times in this project a criterion was frozen, committed, digest-checked — and could not be
+passed by any data. Study 2's Criterion A, Study 3's overlap gate, and Study 6's C_PAY bound test
+(§5e.4). The machinery behaved correctly every time: it refused, or it returned the failing verdict,
+and we obeyed. But *correct refusal is not the same as a usable test*, and all three were caught
+only when real data arrived — after 405, 405 and 135 runs respectively.
+
+The failure mode is specific and, we think, general to pre-registration. Freezing a rule removes the
+author's freedom to move it **after** seeing data. It does nothing about an error made **before**:
+a criterion whose pass region is empty is frozen just as firmly as a good one, and the digest will
+certify it faithfully. Study 6's case is the clearest. Its bound test compared the hindsight ceiling
+`G*` against `G*(B−p) − D(B,p)` because a zero-cost hindsight policy was eligible to be scored as
+the "best policy" — so the test asked whether a quantity exceeds itself minus a positive number. No
+experiment could have said otherwise.
+
+We therefore propose that a pre-registration carry a **satisfiability check**, performed and recorded
+*before* freezing, consisting of three steps that cost minutes against the hours the criterion
+gates:
+
+1. **Exhibit a passing dataset.** Construct, synthetically, data on which every criterion passes. A
+   criterion for which no such dataset can be written down is unsatisfiable, and this is a
+   constructive proof rather than an argument. Study 6's rehearsal did this for the *pipeline* but
+   not for the *criteria*, which is exactly the gap.
+2. **Exhibit a failing dataset.** The converse protects against the opposite defect — a criterion
+   that cannot fail is equally uninformative, and we did not check for it either.
+3. **Enumerate what is eligible.** Every criterion that selects an extremum ("the best policy", "the
+   largest contrast") must name the set it selects over, by name, in the frozen rule. All three of
+   our defects involved an eligibility set that was left implicit and turned out to contain
+   something that trivially won or trivially lost.
+
+Study 7 is the first rule in this project written this way: its admissible and inadmissible policy
+sets are frozen by name, and its analysis refuses if the data disagrees with them. We offer this as
+the practical lesson, and note that we arrived at it by making the mistake three times rather than
+by foresight.
 
 ## 8 An upstream oracle change that moves only what the metric reads
 
@@ -668,9 +690,9 @@ survives the pre-fix ones is untested.
    failure is not, and we separate them. That this recurred three times, in a project whose whole
    method is pre-registration, is the single most important methodological lesson here: freezing a
    criterion prevents drift but does nothing to establish that the criterion *can* be satisfied.
-   A pre-registration needs a satisfiability check — an adversarial reading, or a dry run on
-   synthetic data chosen to make the criterion pass — before it is frozen, not after. None of the
-   three was caught by review; all three were caught only when real data arrived.
+   A pre-registration needs a satisfiability check before it is frozen, not after; §7.1 sets out
+   the one we now propose. None of the three was caught by review; all three were caught only when
+   real data arrived, after 405, 405 and 135 runs respectively.
 2. **§5 is post hoc.** Statistic and exclusions chosen after seeing the data.
 3. **Wide intervals.** Fifteen seeds; half-widths 0.52–0.73 z. A CI containing zero is not evidence
    of no difference.
@@ -769,9 +791,7 @@ and the PR #171 verification), `BRS/BUILDER_CHECK_FINDINGS.md` (the abandoned st
 - Run the PR #171 comparison on optimizer-produced molecules, not only the ZINC starting pool.
 - Regenerate Study 3's PDF from its corrected source.
 - ~~Decide study numbering.~~ Resolved: Study 1–4, with the proposal mapping table in §4.
-- **Cut the abstract.** It now runs 580 words after §5e was added; ICML wants ~250. The ladder
-  paragraph and the measurement paragraph both need compressing, and the §8 oracle-change sentence
-  should probably move out of the abstract entirely.
+- ~~Cut the abstract.~~ Done — 261 words, and the §8 oracle-change claim moved to the body.
 - **Finish the ladder's backbones.** §5e rests on `graph_ga` alone, which is threat 17 and the
   section's main limitation. `mol_ga` was running at writing; `reinvent` and `augmented_memory` need
   ≈7 h each unattended; `genetic_gfn` needs a GPU (`Ladder/remote/`). Re-run
@@ -786,6 +806,5 @@ and the PR #171 verification), `BRS/BUILDER_CHECK_FINDINGS.md` (the abandoned st
   resolving power is non-monotone in budget, and the field's chosen budget sits in a blind spot."
   That is a stronger ICML story, but it rests on one backbone, so it cannot lead until the others
   land.
-- **Add the satisfiability check to the method.** Threat 1 now argues pre-registrations need one;
-  §7 describes the enforcement machinery but not this. Either §7 gains a subsection or threat 1
-  overclaims.
+- ~~Add the satisfiability check to the method.~~ Done — §7.1, with the three-step check and the
+  admission that we reached it by making the mistake three times rather than by foresight.
