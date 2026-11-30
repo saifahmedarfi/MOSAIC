@@ -499,10 +499,17 @@ hindsight ceiling `G*(B)`. The test reduces to asking whether `G*(B) > G*(B−p)
 ceiling against itself minus a strictly positive cost. For any positive ceiling and any positive
 displacement it is true. The criterion was unsatisfiable the day it was frozen.
 
+We do not leave this as an argument. `tests/test_payoff2.py` §3 proves it constructively: over
+**1,748** randomly drawn `(B, p, G*)` cells with a non-decreasing ceiling, the hindsight policy
+violates the bound in **every single one**, and the displacement cost is strictly positive in all
+21 in-domain cells of the controller grid (minimum `0.000509`). The pass region was empty at freeze
+time, so `THEORY-FAILS` was **guaranteed rather than measured** — which is precisely why it cannot
+be read as evidence against the inequality.
+
 This is the same class of defect as the Phase 2 gate (§4), which was also unsatisfiable by
-construction and also returned a refusal that was obeyed. That it happened twice, in a project
-built around pre-registration, is the most useful methodological finding here and §9 treats it as
-a threat to validity rather than a footnote.
+construction and also returned a refusal that was obeyed. That it happened three times, in a project
+built around pre-registration, is the most useful methodological finding here; §7.1 proposes the
+check that would have caught it and §9.1 treats it as a threat to validity rather than a footnote.
 
 Three further cells were scored with an infinite displacement cost, at `p ≥ B`, where `A(B−p)` is
 undefined. Those are a domain violation of the inequality, not evidence about it.
@@ -656,10 +663,16 @@ gates:
    our defects involved an eligibility set that was left implicit and turned out to contain
    something that trivially won or trivially lost.
 
-Study 7 is the first rule in this project written this way: its admissible and inadmissible policy
-sets are frozen by name, and its analysis refuses if the data disagrees with them. We offer this as
-the practical lesson, and note that we arrived at it by making the mistake three times rather than
-by foresight.
+Study 7 is the first rule in this project written this way, and `tests/test_payoff2.py` is the check
+itself rather than a description of one. Its five sections exhibit a dataset on which C_PAY2 passes
+(§1), a dataset on which C_PAY2 fails (§2, so the criterion is falsifiable — a property Study 6
+never verified for C_PAY), the constructive proof that Study 6's bound test could not be passed
+(§3), the agreement of the frozen eligibility lists with the operational test on the real grid (§4),
+and the exclusion rather than mis-scoring of out-of-domain cells (§5). Twenty-two assertions, all
+passing, and three of the five sections exist only because §7.1 says they should.
+
+We offer this as the practical lesson, and note that we arrived at it by making the mistake three
+times rather than by foresight.
 
 ## 8 An upstream oracle change that moves only what the metric reads
 
