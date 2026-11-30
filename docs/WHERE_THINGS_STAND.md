@@ -1,6 +1,6 @@
 # Where things stand
 
-*Written 2026-11-29. Plain language. Numbers here appear in command output; nothing
+*Written 2026-11-29, updated 2026-11-30. Plain language. Numbers here appear in command output; nothing
 is estimated or remembered.*
 
 This file answers three questions: **what the project now contains**, **what was
@@ -128,31 +128,58 @@ stylesheet.
 
 ## 3. What is not finished, and why
 
-### 3.1 The budget ladder is still running
+### 3.1 The budget ladder — `graph_ga` is DONE, and it changed the story
 
-**Status: running on this machine as this was written.**
+**Finished 2026-11-30: 135 records, 132 ok, 0 errors, 13.2 hours, 90 CPU-hours.**
+`mol_ga` is running now.
 
-The question "what happens at the benchmark's official 10,000 calls instead of
-the 1,000 everything else used?" is a *new pre-registered study*, because budget
-is on the project's do-not-adjust list. Its rule was frozen and committed
-**before any run existed** (`5d915ce6f39bd20b…`).
+The verdict is **`THEORY-FAILS`**, and it stands. Here is what that does and does
+not mean.
 
-Measured cost on this machine: **190–263 seconds per run**, 135 runs per
-backbone. `graph_ga` takes roughly 1.5 hours at 7 workers; `mol_ga` about the
-same. Memory, not CPU, caps the worker count — each worker holds ~490 MB.
+**What the ladder found, in plain words:**
 
-It is **resume-safe**. To continue:
+1. **The settings DO become tellable apart — but only above 2,000 calls.** And the
+   *winner changes with budget*. The least-exploratory setting is very slightly
+   the best at 250 calls and clearly the worst at 10,000, by 0.098 AUC. The
+   project spent years looking for a winner-flip caused by the *landscape*. There
+   is one, and it is caused by the **budget**.
+2. **Resolving power is not a straight line.** It works at 500 calls, fails at
+   1,000 and 2,000, and works again at 5,000 and 10,000. The dead zone is where
+   the effect crosses zero — and **every earlier study in this project ran at
+   exactly 1,000 calls**, inside that dead zone. So some of the earlier "we can't
+   see anything" was the budget, not the metric.
+3. **The budget curve is logarithmic**, as predicted: `A(B) = −0.0487 + 0.0676·ln B`.
+   This is the one prediction that came true, and it is what makes the
+   "a bigger budget won't save you" argument work.
+4. **A thing nobody predicted: the settings cost wildly different amounts of
+   computer time for the same number of oracle calls.** The cautious setting takes
+   **10.25× longer** than the bold one, because a converged population keeps
+   re-suggesting molecules it has already tested — it needs about 617,000 guesses
+   to buy 10,000 new molecules. The benchmark charges only oracle calls, so it is
+   blind to this entirely.
 
-```bash
-python Ladder/run_ladder.py --backbones graph_ga --workers 7   # then mol_ga
-python Ladder/analyze_ladder.py
-python Ladder/ladder_report.py
-python Ladder/make_figure.py
-```
+**Why the verdict is `THEORY-FAILS` anyway.** The theory's own frozen test had a
+hole in it. The test asked whether the *best policy* beat a bound. One of the
+"policies" in the comparison is a cheat called `oracle_best` — it is simply told
+the right answer and pays nothing to find out. It won 32 out of 32 times, which
+it must, because the bound charges a cost and it pays none. So the test was
+**impossible to pass from the day it was frozen**. That is the third time this
+project has frozen a criterion that could not be satisfied, and that recurrence
+is now the most useful methodological lesson in the paper: freezing a rule stops
+you fiddling with it, but does nothing to prove the rule is *passable*.
 
-If a backbone does not finish, it is **excluded from every criterion and reported
-as excluded** — never averaged over whichever runs happened to complete. The
-frozen rule says so in writing.
+The criterion was **not** edited and the verdict was **not** re-scored. The five
+real selectors — the ones that actually pay to probe — behave exactly as the
+theory says: **not one of 160** has a confidence bound above zero.
+
+**What was done instead.** A corrected test was written down as a *separate*
+study, frozen and committed before it ran
+(`Ladder/preregistration_payoff2.json`). It passes: **0 of 13** cells violate the
+bound. But that rule **declares its own weakness in writing** — the answer was
+already known when it was frozen, so it is *confirmatory*, not a prediction. The
+honest one-line status of the theory: **refuted on its original terms, unrefuted
+on corrected terms, and not yet tested blind at all.** The blind test needs
+`reinvent`'s sweep and is reported as `NOT EVALUATED`.
 
 ### 3.2 Two backbones need a lot more compute
 
