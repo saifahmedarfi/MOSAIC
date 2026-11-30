@@ -49,6 +49,19 @@ _t = [GFN_LADDER[s]["sample_temperature"] for s in L.SETTINGS]
 assert _t[0] < _t[1] < _t[2], f"genetic_gfn: temperature must increase, got {_t}"
 
 
+# VERIFIED against the authors' repository on 2026-11-30 via the GitHub contents
+# API, not guessed. The facts that matter for the import:
+#   * there is NO top-level `main/`; the PMO code lives under `pmo/main/`
+#   * the optimizer is `pmo/main/genetic_gfn/run.py`
+#   * the class is `Genetic_GFN_Optimizer` (underscore after Genetic), subclassing
+#     `BaseOptimizer` from `main.optimizer`, with `_optimize(self, oracle, config)`
+#   * that module also does FLAT imports - `from utils import Variable`,
+#     `from model import RNN`, `from data_structs import Vocabulary` - so
+#     `pmo/main/genetic_gfn/` must ALSO be on sys.path, not just `pmo/`
+PMO = VENDOR / "pmo"
+GFN_PKG = PMO / "main" / "genetic_gfn"
+
+
 def _check_vendor() -> None:
     if not VENDOR.exists():
         raise SystemExit(
@@ -56,6 +69,14 @@ def _check_vendor() -> None:
             "  git clone https://github.com/hyeonahkimm/genetic_gfn.git vendor/genetic_gfn\n"
             "This backbone is deliberately not reimplemented here; see "
             "Ladder/remote/README.md section 2.")
+    for d in (PMO, GFN_PKG):
+        if not d.exists():
+            raise SystemExit(
+                f"REFUSED: {d} is missing.\n"
+                "  The clone is present but does not have the layout this adapter\n"
+                "  was written against (pmo/main/genetic_gfn/). The authors may have\n"
+                "  restructured the repository. Read the new layout and fix the paths\n"
+                "  here; do not substitute another backbone.")
 
 
 def _run_genetic_gfn(oracle, setting: str, seed: int, verbose: bool = False) -> dict:
@@ -72,8 +93,11 @@ def _run_genetic_gfn(oracle, setting: str, seed: int, verbose: bool = False) -> 
     import work.
     """
     _check_vendor()
-    if str(VENDOR) not in sys.path:
-        sys.path.insert(0, str(VENDOR))
+    # Both are needed: `pmo/` for `main.optimizer`, and `pmo/main/genetic_gfn/`
+    # for the module's own flat `from utils import ...` / `from model import ...`.
+    for d in (str(PMO), str(GFN_PKG)):
+        if d not in sys.path:
+            sys.path.insert(0, d)
 
     P0 = L.p0()
     import torch
@@ -84,21 +108,29 @@ def _run_genetic_gfn(oracle, setting: str, seed: int, verbose: bool = False) -> 
               "not affordable on CPU. Continuing only because you asked.", flush=True)
 
     try:
-        from main.genetic_gfn.run import GeneticGFN_Optimizer  # type: ignore
+        from main.genetic_gfn.run import Genetic_GFN_Optimizer  # type: ignore
     except Exception as e:
         raise SystemExit(
             f"REFUSED: could not import the authors' optimizer ({type(e).__name__}: {e}).\n"
-            "  Check vendor/genetic_gfn's layout and fix the import in "
-            "Ladder/remote/run_genetic_gfn.py::_run_genetic_gfn.\n"
+            f"  Expected {GFN_PKG / 'run.py'} to define Genetic_GFN_Optimizer.\n"
+            "  Their module needs these packages, which the project's own\n"
+            "  environment does not install: polyleven, wandb, joblib, pandas.\n"
+            "    pip install polyleven wandb joblib pandas\n"
+            "  If the import still fails, read the new layout and fix it in\n"
+            "  Ladder/remote/run_genetic_gfn.py::_run_genetic_gfn.\n"
             "  Do not work around this by substituting another backbone.")
 
     P0.set_all_seeds(seed)
     t0 = time.time()
     cfg = dict(GFN_LADDER[setting])
-    opt = GeneticGFN_Optimizer(args=None)
-    # The authors' optimizer takes a callable scoring function and a budget. Ours
-    # is the BudgetedOracle, which already enforces the budget and the dedupe.
-    opt.optimize(oracle=oracle, config=cfg, seed=seed)
+    opt = Genetic_GFN_Optimizer(args=None)
+    # `_optimize(self, oracle, config)` is the authors' own hook - the method the
+    # PMO BaseOptimizer calls after it has set up logging and its own budget
+    # bookkeeping. We call it DIRECTLY and pass our BudgetedOracle, so that the
+    # budget, the canonical dedupe and the call trace stay ours rather than
+    # theirs. Calling their `optimize()` instead would hand budget accounting to
+    # their oracle wrapper and break comparability with the other four backbones.
+    opt._optimize(oracle, cfg)
 
     top10 = oracle.top_k_smiles(10)
     res = oracle.summary()
