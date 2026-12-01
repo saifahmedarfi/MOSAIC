@@ -1,0 +1,14 @@
+rule verified  sha256 5d915ce6f39bd20b
+cells: 3240 rows  |  analysed ['augmented_memory', 'graph_ga', 'mol_ga', 'reinvent']  |  excluded []  |  absent ['genetic_gfn']
+  missing 135, errored 0
+
+==========================================================================
+VERDICT: THEORY-FAILS
+  C_PAY: sign agreement 0.786 (threshold 0.80), bound violation rate 0.969 (threshold 0.05).
+  declared modal outcome: LADDER-NULL-PERSISTS  -> matched: False
+  note: 135 missing and 0 errored cells, reported in `sweep_status`
+  note: backbones with no records at all: genetic_gfn
+==========================================================================
+wrote Ladder/ladder_analysis.json
+wrote Ladder/ladder_cells.csv
+wrote Ladder/ladder_curves.csv

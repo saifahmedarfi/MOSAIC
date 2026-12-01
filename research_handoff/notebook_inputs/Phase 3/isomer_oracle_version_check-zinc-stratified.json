@@ -1,0 +1,226 @@
+{
+ "generated_utc": "2026-11-28T19:43:02.426948+00:00",
+ "what": "TDC PR #171 post-fix vs pre-fix (*_prev), stratified by post-fix score",
+ "pr": "https://github.com/mims-harvard/TDC/pull/171",
+ "molecule_source": "/tmp/zinc/zinc_sample2000.txt",
+ "molecule_label": "ZINC-250k random sample, seed 0, n=2000 (the project's starting pool)",
+ "n_molecules": 2000,
+ "python": "3.12.16",
+ "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+ "results": {
+  "isomers_c7h8n2o2": {
+   "reachable": true,
+   "overall": {
+    "n": 2000,
+    "frac_differ": 0.3275,
+    "mean_abs_diff": 0.004748,
+    "max_abs_diff": 0.589368,
+    "mean_post_fix": 0.005192,
+    "mean_pre_fix": 0.001084,
+    "spearman": 0.993
+   },
+   "strata": {
+    "0.0-0.2": {
+     "n": 1980,
+     "frac_differ": 0.3207,
+     "mean_abs_diff": 0.001299,
+     "max_abs_diff": 0.169078,
+     "mean_post_fix": 0.001371,
+     "mean_pre_fix": 0.000719,
+     "spearman": 0.9929
+    },
+    "0.2-0.4": {
+     "n": 10,
+     "frac_differ": 1.0,
+     "mean_abs_diff": 0.234619,
+     "max_abs_diff": 0.34123,
+     "mean_post_fix": 0.277432,
+     "mean_pre_fix": 0.042813,
+     "spearman": -0.1529
+    },
+    "0.4-0.6": {
+     "n": 10,
+     "frac_differ": 1.0,
+     "mean_abs_diff": 0.457782,
+     "max_abs_diff": 0.589368,
+     "mean_post_fix": 0.489451,
+     "mean_pre_fix": 0.031669,
+     "spearman": 0.1852
+    },
+    "0.6-0.8": {
+     "n": 0
+    },
+    "0.8-1.0": {
+     "n": 0
+    }
+   },
+   "top_k": {
+    "top_100": {
+     "n": 100,
+     "frac_differ": 0.9,
+     "mean_abs_diff": 0.094131,
+     "max_abs_diff": 0.589368,
+     "mean_post_fix": 0.103723,
+     "mean_pre_fix": 0.020767,
+     "spearman": 0.427
+    },
+    "top_10": {
+     "n": 10,
+     "frac_differ": 1.0,
+     "mean_abs_diff": 0.457782,
+     "max_abs_diff": 0.589368,
+     "mean_post_fix": 0.489451,
+     "mean_pre_fix": 0.031669,
+     "spearman": 0.1852
+    }
+   }
+  },
+  "isomers_c9h10n2o2pf2cl": {
+   "reachable": true,
+   "overall": {
+    "n": 2000,
+    "frac_differ": 0.6675,
+    "mean_abs_diff": 0.021506,
+    "max_abs_diff": 0.679288,
+    "mean_post_fix": 0.022253,
+    "mean_pre_fix": 0.000837,
+    "spearman": 0.9719
+   },
+   "strata": {
+    "0.0-0.2": {
+     "n": 1919,
+     "frac_differ": 0.6535,
+     "mean_abs_diff": 0.006936,
+     "max_abs_diff": 0.194146,
+     "mean_post_fix": 0.007304,
+     "mean_pre_fix": 0.000461,
+     "spearman": 0.972
+    },
+    "0.2-0.4": {
+     "n": 48,
+     "frac_differ": 1.0,
+     "mean_abs_diff": 0.273297,
+     "max_abs_diff": 0.390125,
+     "mean_post_fix": 0.281631,
+     "mean_pre_fix": 0.008333,
+     "spearman": -0.1762
+    },
+    "0.4-0.6": {
+     "n": 28,
+     "frac_differ": 1.0,
+     "mean_abs_diff": 0.482711,
+     "max_abs_diff": 0.590494,
+     "mean_post_fix": 0.49183,
+     "mean_pre_fix": 0.009119,
+     "spearman": 0.222
+    },
+    "0.6-0.8": {
+     "n": 5,
+     "frac_differ": 1.0,
+     "mean_abs_diff": 0.613485,
+     "max_abs_diff": 0.679288,
+     "mean_post_fix": 0.640147,
+     "mean_pre_fix": 0.026662,
+     "spearman": 0.5735
+    },
+    "0.8-1.0": {
+     "n": 0
+    }
+   },
+   "top_k": {
+    "top_100": {
+     "n": 100,
+     "frac_differ": 1.0,
+     "mean_abs_diff": 0.329501,
+     "max_abs_diff": 0.679288,
+     "mean_post_fix": 0.338277,
+     "mean_pre_fix": 0.008776,
+     "spearman": 0.1804
+    },
+    "top_10": {
+     "n": 10,
+     "frac_differ": 1.0,
+     "mean_abs_diff": 0.585485,
+     "max_abs_diff": 0.679288,
+     "mean_post_fix": 0.605933,
+     "mean_pre_fix": 0.020447,
+     "spearman": 0.2106
+    }
+   }
+  },
+  "isomers_c11h24": {
+   "reachable": true,
+   "overall": {
+    "n": 2000,
+    "frac_differ": 0.5725,
+    "mean_abs_diff": 0.00521,
+    "max_abs_diff": 0.716531,
+    "mean_post_fix": 0.005176,
+    "mean_pre_fix": 6.1e-05,
+    "spearman": 0.6053
+   },
+   "strata": {
+    "0.0-0.2": {
+     "n": 1985,
+     "frac_differ": 0.5693,
+     "mean_abs_diff": 0.00217,
+     "max_abs_diff": 0.188874,
+     "mean_post_fix": 0.002135,
+     "mean_pre_fix": 6.1e-05,
+     "spearman": 0.5979
+    },
+    "0.2-0.4": {
+     "n": 7,
+     "frac_differ": 1.0,
+     "mean_abs_diff": 0.262828,
+     "max_abs_diff": 0.367879,
+     "mean_post_fix": 0.263092,
+     "mean_pre_fix": 0.000264,
+     "spearman": 0.0561
+    },
+    "0.4-0.6": {
+     "n": 6,
+     "frac_differ": 1.0,
+     "mean_abs_diff": 0.491551,
+     "max_abs_diff": 0.581773,
+     "mean_post_fix": 0.491553,
+     "mean_pre_fix": 2e-06,
+     "spearman": 0.0152
+    },
+    "0.6-0.8": {
+     "n": 2,
+     "frac_differ": 1.0,
+     "mean_abs_diff": 0.661531,
+     "max_abs_diff": 0.716531,
+     "mean_post_fix": 0.661531,
+     "mean_pre_fix": 0.0,
+     "spearman": null
+    },
+    "0.8-1.0": {
+     "n": 0
+    }
+   },
+   "top_k": {
+    "top_100": {
+     "n": 100,
+     "frac_differ": 1.0,
+     "mean_abs_diff": 0.099759,
+     "max_abs_diff": 0.716531,
+     "mean_post_fix": 0.099817,
+     "mean_pre_fix": 5.8e-05,
+     "spearman": 0.3495
+    },
+    "top_10": {
+     "n": 10,
+     "frac_differ": 1.0,
+     "mean_abs_diff": 0.493893,
+     "max_abs_diff": 0.716531,
+     "mean_post_fix": 0.493896,
+     "mean_pre_fix": 2e-06,
+     "spearman": -0.3282
+    }
+   }
+  }
+ },
+ "reading": "The OVERALL row is not the relevant one. Most molecules score near zero on these oracles and are rank-stable among themselves, which inflates the aggregate Spearman. AUC-top-10 integrates the top ten, so top_10 is the comparison the primary metric makes."
+}

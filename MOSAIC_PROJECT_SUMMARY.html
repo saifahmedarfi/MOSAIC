@@ -1,0 +1,100 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>MOSAIC — Project Summary</title>
+<style>
+@page { size: A4; margin: 15mm; }
+body { font-family: "DejaVu Sans", Arial, sans-serif; color:#172033; font-size:10.2pt; line-height:1.38; margin:0; }
+header { background:#172033; color:white; padding:18px 22px; border-radius:10px; margin-bottom:13px; }
+h1 { margin:0; font-size:25pt; } h2 { font-size:14pt; color:#2949a5; margin:14px 0 5px; border-bottom:1px solid #dbe2f3; padding-bottom:3px; }
+h3 { font-size:11pt; margin:8px 0 3px; } p { margin:4px 0 7px; } ul { margin:4px 0 7px 18px; padding:0; } li { margin:2px 0; }
+.subtitle { color:#bdd0ff; margin-top:4px; font-size:10.5pt; } .tag { display:inline-block; background:#eef2ff; color:#2949a5; border-radius:12px; padding:3px 8px; margin:2px 4px 2px 0; font-weight:bold; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:9px; } .card { border:1px solid #dfe5f1; border-radius:8px; padding:9px; background:#fbfcff; break-inside:avoid; }
+.verdict { font-weight:bold; color:#8a3a12; } table { width:100%; border-collapse:collapse; margin:5px 0 8px; font-size:8.8pt; } th { background:#2949a5; color:white; text-align:left; } th, td { border:1px solid #dfe5f1; padding:5px; vertical-align:top; } tr:nth-child(even) td { background:#f7f9fd; }
+.callout { background:#fff8e8; border-left:5px solid #e3a53a; padding:8px 10px; margin:8px 0; } .footer { color:#657089; font-size:8.3pt; border-top:1px solid #dfe5f1; padding-top:7px; margin-top:10px; }
+.page-break { page-break-before:always; }
+</style></head><body>
+<header><h1>MOSAIC</h1><div class="subtitle">Landscape-Conditional Exploration in Molecular Optimization — Project Summary</div></header>
+
+<h2>Executive summary</h2>
+<p>MOSAIC tested whether a cheap early reading of a molecular fitness landscape could predict the best exploration setting before the oracle budget is spent. It also asked whether the resulting controller could beat fixed optimizer settings.</p>
+<div class="grid">
+<div class="card"><h3>Question</h3><p>Does the winning exploration setting change across landscape types, and can a method-agnostic diagnostic predict that change?</p></div>
+<div class="card"><h3>Bottom line</h3><p>The premise did not survive validation: <b>PARTIAL → NULL → REFUSED</b>. Later measurement found AUC-top-10 weak at distinguishing optimizers, while diversity does distinguish them.</p></div>
+</div>
+<div><span class="tag">216 Phase-0 runs</span><span class="tag">405 Phase-1 runs</span><span class="tag">405 Phase-2 runs</span><span class="tag">240 stress runs</span><span class="tag">Pre-registered</span></div>
+
+<h2>The study chain</h2>
+<table>
+<tr><th>Study</th><th>Folder / question</th><th>Outcome</th><th>Runs</th></tr>
+<tr><td>1</td><td><b>Phase 0:</b> frozen rank-flip falsification across clusters</td><td class="verdict">PARTIAL</td><td>216 / 216</td></tr>
+<tr><td>2</td><td><b>Phase 1:</b> held-out confirmation across 23 oracles</td><td class="verdict">NULL</td><td>405 / 405</td></tr>
+<tr><td>3</td><td><b>Phase 2:</b> metric sensitivity and Phase-1 reproduction</td><td class="verdict">REFUSED</td><td>405 / 405</td></tr>
+<tr><td>4</td><td><b>Phase 3:</b> Pareto-front versus scalarized selection</td><td class="verdict">No verdict / stopped</td><td>0 sweep runs</td></tr>
+<tr><td>5</td><td><b>Phase 3 stress:</b> budgets, probe lengths and generality</td><td class="verdict">NULL-ROBUST</td><td>240 / 240</td></tr>
+</table>
+
+<h2>What the phases found</h2>
+<h3>Phase 0 — thin but pre-registered signal</h3>
+<p>A winning-setting flip passed Criterion A in <b>augmented memory</b>, but both confirmed pairs shared the isomer cluster. Criterion B found no cheap diagnostic surviving multiplicity correction. Verdict: <b>PARTIAL</b>; the mandatory consequence was characterization only, not controller work.</p>
+<h3>Phase 1 — the signal did not generalize</h3>
+<p>The held-out test found no stable pair. The one testable MPO–similarity pair was nearly flat (D ≈ +0.003), and the positive gini hypothesis reversed sign. Pre-registered consequence: <b>the premise is dead at this budget; write up the null</b>.</p>
+<h3>Phase 2 — a refusal mechanism worked</h3>
+<p>The 405-run sweep completed, but it failed an exact overlap gate against the Phase-1 manifest: none of 63 cells was within 1e-6. The cause was process-global RNG state being reseeded by concurrent threads. The gate mechanically returned <b>REFUSED</b> rather than an adjusted verdict.</p>
+
+<div class="page-break"></div>
+<h2>Measurement, controller and theory</h2>
+<h3>Can the benchmark distinguish the methods?</h3>
+<p>In the 405-run sensitivity dataset, the three AUC-top-10 optimizer contrasts were each at most 0.13 z, with intervals around ±0.5–0.6 z. In contrast, population diversity separated augmented memory from graph GA and graph GA from REINVENT; two contrasts survived Holm correction.</p>
+<div class="callout"><b>Headline:</b> at 1,000 oracle calls, AUC-top-10 did not distinguish the methods, while diversity did. The dominant uncertainty is across oracles, not seeds.</div>
+
+<h3>Controller (exploratory; not part of the chain)</h3>
+<p>The controller improved the fixed setting before probe cost, but the landscape probe cost 0.055–0.068 AUC, while the maximum gross benefit was roughly 0.001–0.006. No policy retained a positive net effect: net gains cleared 0 in 0 of 160 grid cells, although 40 gross-effect cells were interval-separated.</p>
+<table>
+<tr><th>Backbone</th><th>Probe cost</th><th>Fixed ceiling margin</th><th>Best gross policy</th></tr>
+<tr><td>Graph GA</td><td>0.05549</td><td>+0.01024</td><td>bandit etc.: +0.00884</td></tr>
+<tr><td>REINVENT</td><td>0.06783</td><td>+0.00828</td><td>KNN1: +0.00632</td></tr>
+</table>
+
+<h3>Budget ladder and resolution</h3>
+<p>Study 6 is an additional pre-registered study, with 540 missing, 0 errored cells and only graph GA analyzed. It did not overturn the earlier chain. The Probe-Payoff Inequality was falsified by 16 net-positive cases in the combined evidence, and the <b>resolution floor</b> shows that more seeds cannot remove between-oracle uncertainty; more tasks are required.</p>
+
+<h2>Repository structure</h2>
+<div class="grid">
+<div class="card"><h3>Core sources</h3><ul><li><code>src/phase0_source.py</code> — only editable Phase-0 source</li><li><code>src/build_notebook.py</code> — generated notebook/library builder</li><li><code>tests/</code> — core, ladder and phase tests</li><li><code>preregistration.json</code> — frozen top-level rule</li></ul></div>
+<div class="card"><h3>Run folders</h3><ul><li><code>Phase 0</code> — pre-registered falsification</li><li><code>Phase 1</code> — confirmation / NULL</li><li><code>Phase 2</code> — metric sensitivity / REFUSED</li><li><code>Phase 3</code> — stress and Pareto studies</li></ul></div>
+<div class="card"><h3>Exploratory extensions</h3><ul><li><code>Controller/</code> — measured landscape controller</li><li><code>Ladder/</code> — budgets to 10,000 calls and theory</li><li><code>BRS/</code> — rejected builder study</li></ul></div>
+<div class="card"><h3>Main outputs</h3><ul><li><code>MOSAIC_final_analysis.ipynb</code></li><li><code>docs/PAPER_DRAFT.md</code></li><li><code>docs/WHERE_THINGS_STAND.md</code></li><li><code>README.md</code> and <code>GUIDE.md</code></li></ul></div>
+</div>
+
+<div class="page-break"></div>
+<h2>Validity, reproducibility and environment</h2>
+<ul>
+<li><b>Pre-registration:</b> studies serialize a canonical decision rule and verify a SHA-256 before reporting a verdict.</li>
+<li><b>Frozen files:</b> the root and phase preregistrations, source, and result documents must not be edited or adjusted to change an outcome.</li>
+<li><b>RNG hazard:</b> parallel sweeps reseed process-global NumPy, Python and Torch state, so a manifest is a distributional result rather than an individually seed-reproducible record.</li>
+<li><b>PyTDC hazard:</b> scikit-learn must be exactly 1.2.2. Later versions can silently score drd2/jnk3 as zero because of pickle incompatibility.</li>
+<li><b>Oracle-version hazard:</b> TDC PR #171 changed Isomer, Sitagliptin-MPO and Zaleplon-MPO scores. The project used modern PyTDC and its published-PMO comparisons are therefore version-dependent.</li>
+<li><b>AUC caveat:</b> PMO's AUC-top-10 integral starts from zero, so absolute values are not mean rewards.</li>
+</ul>
+
+<h2>Novelty and most defensible contributions</h2>
+<ul>
+<li>Hash-enforced, executable pre-registration is the strongest methodological contribution; the literature found norms and templates, but not the same mechanical refusal mechanism.</li>
+<li>The evidence that AUC-top-10 cannot discriminate standard optimizers at 1,000 calls is a benchmark-adequacy finding.</li>
+<li>The resolution-floor formula and variance decomposition explain why extra seeds cannot solve between-task uncertainty.</li>
+<li>The oracle-version issue is specific and material: measured correlations on optimizer populations differed from ZINC-wide correlations and can reorder the top-ten molecules used by AUC.</li>
+<li>Pareto-versus-scalarized selection was stopped rather than run because a 0.019 z pilot margin fell below the frozen 0.14 z resolution floor.</li>
+</ul>
+
+<h2>Current status and open work</h2>
+<table>
+<tr><th>Item</th><th>Status</th></tr>
+<tr><td>Phase 0–3 chain</td><td>Complete; no GO, and the binding Phase-1 consequence remains NULL.</td></tr>
+<tr><td>Final analysis and paper draft</td><td><code>MOSAIC_final_analysis.ipynb</code> and <code>docs/PAPER_DRAFT.md</code> exist.</td></tr>
+<tr><td>Budget ladder</td><td>Incomplete; graph GA only, 540 missing cells.</td></tr>
+<tr><td>Mol GA / Genetic-GFN</td><td>Mol GA reimplemented but incomplete in ladder; Genetic-GFN requires GPU and is handed off in <code>Ladder/remote/</code>.</td></tr>
+<tr><td>Docking oracle</td><td>NOT RUN.</td></tr>
+<tr><td>Additional provenance items</td><td>Original Windows logs and some environment manifests remain to be collected.</td></tr>
+</table>
+
+<div class="footer"><b>Source basis:</b> README.md, GUIDE.md, Phase 0/1/2 results, Phase 3 report, Controller/CONTROLLER_RESULTS.md, Ladder/LADDER_RESULTS.md, final analysis, novelty and project-status documents. This summary reports committed results only; unrun stages are labelled unrun.</div>
+</body></html>

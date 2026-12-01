@@ -1,0 +1,7 @@
+[NbConvertApp] Converting notebook MOSAIC_final_analysis.ipynb to notebook
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[NbConvertApp] Writing 496445 bytes to MOSAIC_final_analysis.ipynb
+[NbConvertApp] Converting notebook deliverables/MOSAIC_final_analysis_executed.ipynb to html
+[NbConvertApp] WARNING | Alternative text is missing on 5 image(s).
+[NbConvertApp] Writing 896431 bytes to deliverables/MOSAIC_final_analysis_executed.html
+pdf written

@@ -1,0 +1,336 @@
+rule verified  sha256 5d915ce6f39bd20b
+==========================================================================
+PREFLIGHT
+==========================================================================
+  GPU          NVIDIA GeForce RTX 2080 Ti  10812 MiB
+  GPU          NVIDIA GeForce RTX 2080 Ti  10822 MiB
+  CUDA         13.2
+  RAM          31,877 MiB total, 13,265 MiB available
+  workers      4
+  need (floor) 2,600 MiB  (4 x 650 MiB observed RSS, a FLOOR not a bound)
+  verdict      OK
+==========================================================================
+
+ESTIMATE - read the caveat, this is NOT a measurement
+--------------------------------------------------------------------------
+  reinvent            598.8 s/run at 1,000 calls (MEASURED, Phase 2)
+                       5988 s/run at 10,000 if LINEAR ->  56.1 h for 135 runs at 4 workers
+
+  Why linear may be optimistic: graph_ga needed 44x the wall-clock for a
+  10x budget increase, because a converged population re-proposes molecules
+  it has already scored. A language model samples fresh each step, so it
+  should scale closer to linear - but this has never been measured, and
+  `yield_rate` in the records is what will settle it.
+
+  On a GPU the prior network dominates and these numbers should
+  improve substantially. Run --limit 1 and read `elapsed_s` before
+  committing to the full sweep.
+--------------------------------------------------------------------------
+
+134 cells to run, 1 already complete, budget 10000, 4 workers
+[1/134] amlodipine_mpo       reinvent          explore_low  s4    205.5s  auc 0.6164   ETA   7.6 h
+[2/134] amlodipine_mpo       reinvent          explore_mid  s0    233.7s  auc 0.6614   ETA   8.1 h
+[3/134] amlodipine_mpo       reinvent          explore_low  s2    527.8s  auc 0.6485   ETA   6.4 h
+[4/134] amlodipine_mpo       reinvent          explore_mid  s1    213.2s  auc 0.6700   ETA   5.9 h
+[5/134] amlodipine_mpo       reinvent          explore_mid  s2    175.0s  auc 0.6226   ETA   5.0 h
+[6/134] amlodipine_mpo       reinvent          explore_low  s3    719.1s  auc 0.6414   ETA   4.3 h
+[7/134] amlodipine_mpo       reinvent          explore_high s0    107.4s  auc 0.6875   ETA   4.2 h
+[8/134] amlodipine_mpo       reinvent          explore_mid  s3    214.7s  auc 0.6616   ETA   3.8 h
+[9/134] amlodipine_mpo       reinvent          explore_high s1     99.3s  auc 0.6639   ETA   3.6 h
+[10/134] amlodipine_mpo       reinvent          explore_high s2     94.0s  auc 0.6051   ETA   3.3 h
+[11/134] amlodipine_mpo       reinvent          explore_mid  s4    307.3s  auc 0.6361   ETA   3.1 h
+[12/134] amlodipine_mpo       reinvent          explore_high s3     98.9s  auc 0.6711   ETA   2.9 h
+[13/134] amlodipine_mpo       reinvent          explore_low  s1   1031.5s  auc 0.6756   ETA   2.7 h
+[14/134] amlodipine_mpo       reinvent          explore_high s4     93.0s  auc 0.6060   ETA   2.5 h
+[15/134] fexofenadine_mpo     reinvent          explore_low  s0    143.5s  auc 0.7777   ETA   2.5 h
+[16/134] fexofenadine_mpo     reinvent          explore_low  s1    175.8s  auc 0.7889   ETA   2.5 h
+[17/134] fexofenadine_mpo     reinvent          explore_low  s3    163.3s  auc 0.7941   ETA   2.3 h
+[18/134] fexofenadine_mpo     reinvent          explore_low  s2    193.8s  auc 0.7992   ETA   2.2 h
+[19/134] fexofenadine_mpo     reinvent          explore_low  s4    168.0s  auc 0.7822   ETA   2.2 h
+[20/134] fexofenadine_mpo     reinvent          explore_mid  s2    153.0s  auc 0.7695   ETA   2.2 h
+[21/134] fexofenadine_mpo     reinvent          explore_mid  s0    203.2s  auc 0.7990   ETA   2.1 h
+[22/134] fexofenadine_mpo     reinvent          explore_mid  s1    190.7s  auc 0.7961   ETA   2.0 h
+[23/134] fexofenadine_mpo     reinvent          explore_mid  s3    173.2s  auc 0.7665   ETA   2.0 h
+[24/134] fexofenadine_mpo     reinvent          explore_high s0    121.4s  auc 0.8008   ETA   1.9 h
+[25/134] fexofenadine_mpo     reinvent          explore_high s1    119.8s  auc 0.7747   ETA   1.9 h
+[26/134] fexofenadine_mpo     reinvent          explore_mid  s4    159.6s  auc 0.7844   ETA   1.8 h
+[27/134] fexofenadine_mpo     reinvent          explore_high s2    117.3s  auc 0.7924   ETA   1.8 h
+[28/134] fexofenadine_mpo     reinvent          explore_high s3    118.4s  auc 0.7961   ETA   1.7 h
+[29/134] fexofenadine_mpo     reinvent          explore_high s4    118.1s  auc 0.7814   ETA   1.7 h
+[30/134] median1              reinvent          explore_low  s0   1788.2s  auc 0.1397   ETA   3.2 h
+[31/134] median1              reinvent          explore_low  s1   1872.5s  auc 0.2186   ETA   3.2 h
+[32/134] median1              reinvent          explore_mid  s0    517.2s  auc 0.3665   ETA   3.5 h
+[33/134] median1              reinvent          explore_low  s2   3290.1s  auc 0.3112   ETA   4.2 h
+[34/134] median1              reinvent          explore_low  s3   3352.9s  auc 0.2765   ETA   4.1 h
+[35/134] median1              reinvent          explore_low  s4   1800.0s  auc 0.1954   ETA   4.0 h
+[36/134] median1              reinvent          explore_mid  s3    354.7s  auc 0.3750   ETA   4.0 h
+[37/134] median1              reinvent          explore_high s0     67.6s  auc 0.3326   ETA   3.9 h
+[38/134] median1              reinvent          explore_high s1     69.2s  auc 0.3280   ETA   3.9 h
+[39/134] median1              reinvent          explore_mid  s4    423.2s  auc 0.3959   ETA   3.8 h
+[40/134] median1              reinvent          explore_high s2     65.1s  auc 0.3371   ETA   3.6 h
+[41/134] median1              reinvent          explore_high s3     65.7s  auc 0.3279   ETA   3.5 h
+[42/134] median1              reinvent          explore_high s4     64.3s  auc 0.3284   ETA   3.4 h
+[43/134] median1              reinvent          explore_mid  s1   1883.1s  auc 0.3501   ETA   3.5 h
+[44/134] median1              reinvent          explore_mid  s2   1318.8s  auc 0.3840   ETA   3.6 h
+[45/134] median2              reinvent          explore_low  s2    385.4s  auc 0.2806   ETA   3.4 h
+[46/134] median2              reinvent          explore_low  s0    704.3s  auc 0.2770   ETA   3.4 h
+[47/134] median2              reinvent          explore_mid  s0    159.8s  auc 0.2764   ETA   3.3 h
+[48/134] median2              reinvent          explore_low  s4    326.3s  auc 0.2883   ETA   3.3 h
+[49/134] median2              reinvent          explore_mid  s1    167.8s  auc 0.2823   ETA   3.2 h
+[50/134] median2              reinvent          explore_low  s1   1079.0s  auc 0.2863   ETA   3.1 h
+[51/134] median2              reinvent          explore_mid  s2    169.2s  auc 0.2789   ETA   3.1 h
+[52/134] median2              reinvent          explore_mid  s3    173.8s  auc 0.2761   ETA   3.0 h
+[53/134] median2              reinvent          explore_high s0    102.6s  auc 0.2458   ETA   2.9 h
+[54/134] median2              reinvent          explore_mid  s4    170.4s  auc 0.2800   ETA   2.8 h
+[55/134] median2              reinvent          explore_high s1     98.7s  auc 0.2504   ETA   2.8 h
+[56/134] median2              reinvent          explore_high s2     99.3s  auc 0.2527   ETA   2.7 h
+[57/134] median2              reinvent          explore_high s3     99.8s  auc 0.2519   ETA   2.6 h
+[58/134] median2              reinvent          explore_high s4     97.8s  auc 0.2605   ETA   2.6 h
+[59/134] osimertinib_mpo      reinvent          explore_low  s0    169.9s  auc 0.8342   ETA   2.5 h
+[60/134] osimertinib_mpo      reinvent          explore_low  s1    176.3s  auc 0.8341   ETA   2.4 h
+[61/134] osimertinib_mpo      reinvent          explore_low  s2    226.9s  auc 0.8625   ETA   2.4 h
+[62/134] osimertinib_mpo      reinvent          explore_low  s4    134.6s  auc 0.8279   ETA   2.3 h
+[63/134] osimertinib_mpo      reinvent          explore_low  s3    177.5s  auc 0.8430   ETA   2.3 h
+[64/134] osimertinib_mpo      reinvent          explore_mid  s0    159.3s  auc 0.8281   ETA   2.2 h
+[65/134] osimertinib_mpo      reinvent          explore_mid  s1    152.6s  auc 0.8297   ETA   2.2 h
+[66/134] osimertinib_mpo      reinvent          explore_mid  s2    146.8s  auc 0.8419   ETA   2.1 h
+[67/134] osimertinib_mpo      reinvent          explore_mid  s3    148.9s  auc 0.8361   ETA   2.1 h
+[68/134] osimertinib_mpo      reinvent          explore_high s0    120.3s  auc 0.8353   ETA   2.0 h
+[69/134] osimertinib_mpo      reinvent          explore_mid  s4    157.1s  auc 0.8347   ETA   2.0 h
+[70/134] osimertinib_mpo      reinvent          explore_high s1    115.8s  auc 0.8355   ETA   1.9 h
+[71/134] osimertinib_mpo      reinvent          explore_high s2    122.6s  auc 0.8385   ETA   1.9 h
+[72/134] osimertinib_mpo      reinvent          explore_high s3    121.4s  auc 0.8290   ETA   1.8 h
+[73/134] osimertinib_mpo      reinvent          explore_high s4    121.6s  auc 0.8294   ETA   1.8 h
+[74/134] perindopril_mpo      reinvent          explore_low  s1    134.6s  auc 0.5241   ETA   1.8 h
+[75/134] median2              reinvent          explore_low  s3   1653.7s  auc 0.2824   ETA   1.7 h
+[76/134] perindopril_mpo      reinvent          explore_low  s0    250.3s  auc 0.5332   ETA   1.7 h
+[77/134] perindopril_mpo      reinvent          explore_low  s2    168.4s  auc 0.5187   ETA   1.6 h
+[78/134] perindopril_mpo      reinvent          explore_low  s4    169.7s  auc 0.5273   ETA   1.6 h
+[79/134] perindopril_mpo      reinvent          explore_mid  s0    143.4s  auc 0.5243   ETA   1.6 h
+[80/134] perindopril_mpo      reinvent          explore_low  s3    267.2s  auc 0.5456   ETA   1.5 h
+[81/134] perindopril_mpo      reinvent          explore_mid  s1    158.4s  auc 0.5371   ETA   1.5 h
+[82/134] perindopril_mpo      reinvent          explore_high s0     96.8s  auc 0.5216   ETA   1.4 h
+[83/134] perindopril_mpo      reinvent          explore_mid  s2    151.5s  auc 0.5409   ETA   1.4 h
+[84/134] perindopril_mpo      reinvent          explore_mid  s4    141.1s  auc 0.5219   ETA   1.4 h
+[85/134] perindopril_mpo      reinvent          explore_high s1     92.3s  auc 0.5148   ETA   1.3 h
+[86/134] perindopril_mpo      reinvent          explore_high s2     92.3s  auc 0.5152   ETA   1.3 h
+[87/134] perindopril_mpo      reinvent          explore_mid  s3    229.1s  auc 0.5443   ETA   1.2 h
+[88/134] perindopril_mpo      reinvent          explore_high s3     94.1s  auc 0.5793   ETA   1.2 h
+[89/134] perindopril_mpo      reinvent          explore_high s4     95.7s  auc 0.5087   ETA   1.2 h
+[90/134] ranolazine_mpo       reinvent          explore_low  s0    176.4s  auc 0.7731   ETA   1.2 h
+[91/134] ranolazine_mpo       reinvent          explore_low  s2    150.1s  auc 0.7767   ETA   1.1 h
+[92/134] ranolazine_mpo       reinvent          explore_low  s1    171.8s  auc 0.7833   ETA   1.1 h
+[93/134] ranolazine_mpo       reinvent          explore_low  s3    156.3s  auc 0.7662   ETA   1.0 h
+[94/134] ranolazine_mpo       reinvent          explore_mid  s0    157.0s  auc 0.7780   ETA   1.0 h
+[95/134] ranolazine_mpo       reinvent          explore_mid  s1    169.9s  auc 0.7675   ETA   1.0 h
+[96/134] ranolazine_mpo       reinvent          explore_low  s4    183.2s  auc 0.7638   ETA   1.0 h
+[97/134] ranolazine_mpo       reinvent          explore_mid  s2    148.3s  auc 0.7646   ETA   0.9 h
+[98/134] ranolazine_mpo       reinvent          explore_mid  s3    147.8s  auc 0.7667   ETA   0.9 h
+[99/134] ranolazine_mpo       reinvent          explore_high s0    128.2s  auc 0.7774   ETA   0.9 h
+[100/134] ranolazine_mpo       reinvent          explore_high s1    128.1s  auc 0.7758   ETA   0.8 h
+[101/134] ranolazine_mpo       reinvent          explore_mid  s4    165.0s  auc 0.7707   ETA   0.8 h
+[102/134] ranolazine_mpo       reinvent          explore_high s2    124.6s  auc 0.7762   ETA   0.8 h
+[103/134] ranolazine_mpo       reinvent          explore_high s3    122.0s  auc 0.7696   ETA   0.7 h
+[104/134] ranolazine_mpo       reinvent          explore_high s4    120.8s  auc 0.7744   ETA   0.7 h
+[105/134] sitagliptin_mpo      reinvent          explore_low  s3   3924.5s  auc 0.1831   ETA   1.0 h
+[106/134] sitagliptin_mpo      reinvent          explore_low  s1   4084.6s  auc 0.2219   ETA   1.0 h
+[107/134] sitagliptin_mpo      reinvent          explore_low  s0   4647.3s  auc 0.2448   ETA   0.9 h
+[108/134] sitagliptin_mpo      reinvent          explore_low  s2   4657.0s  auc 0.1700   ETA   0.9 h
+[109/134] sitagliptin_mpo      reinvent          explore_low  s4   4061.4s  auc 0.2770   ETA   1.1 h
+[110/134] sitagliptin_mpo      reinvent          explore_mid  s0   4213.5s  auc 0.4063   ETA   1.0 h
+[111/134] sitagliptin_mpo      reinvent          explore_mid  s1   3751.8s  auc 0.2050   ETA   1.0 h
+[112/134] sitagliptin_mpo      reinvent          explore_high s0     92.9s  auc 0.4250   ETA   0.9 h
+[113/134] sitagliptin_mpo      reinvent          explore_high s1     97.1s  auc 0.3591   ETA   0.9 h
+[114/134] sitagliptin_mpo      reinvent          explore_mid  s2   3895.8s  auc 0.2522   ETA   0.9 h
+[115/134] sitagliptin_mpo      reinvent          explore_high s2     95.4s  auc 0.4134   ETA   0.8 h
+[116/134] sitagliptin_mpo      reinvent          explore_high s3     92.1s  auc 0.3775   ETA   0.8 h
+[117/134] sitagliptin_mpo      reinvent          explore_high s4     92.2s  auc 0.4115   ETA   0.7 h
+[118/134] sitagliptin_mpo      reinvent          explore_mid  s3   1601.9s  auc 0.4318   ETA   0.7 h
+[119/134] zaleplon_mpo         reinvent          explore_low  s0   3598.4s  auc 0.3767   ETA   0.7 h
+[120/134] zaleplon_mpo         reinvent          explore_low  s1   4033.1s  auc 0.3771   ETA   0.7 h
+[121/134] sitagliptin_mpo      reinvent          explore_mid  s4   4594.5s  auc 0.2518   ETA   0.7 h
+[122/134] zaleplon_mpo         reinvent          explore_low  s2   3464.9s  auc 0.4029   ETA   0.6 h
+[123/134] zaleplon_mpo         reinvent          explore_mid  s0    335.1s  auc 0.5188   ETA   0.6 h
+[124/134] zaleplon_mpo         reinvent          explore_mid  s1    471.4s  auc 0.5164   ETA   0.5 h
+[125/134] zaleplon_mpo         reinvent          explore_mid  s2    356.0s  auc 0.5286   ETA   0.5 h
+[126/134] zaleplon_mpo         reinvent          explore_mid  s4    288.6s  auc 0.5391   ETA   0.4 h
+[127/134] zaleplon_mpo         reinvent          explore_high s0     90.6s  auc 0.5290   ETA   0.4 h
+[128/134] zaleplon_mpo         reinvent          explore_high s1     91.2s  auc 0.5349   ETA   0.3 h
+[129/134] zaleplon_mpo         reinvent          explore_high s2     94.1s  auc 0.5579   ETA   0.2 h
+[130/134] zaleplon_mpo         reinvent          explore_high s3     89.7s  auc 0.5296   ETA   0.2 h
+[131/134] zaleplon_mpo         reinvent          explore_high s4     94.2s  auc 0.5406   ETA   0.1 h
+[132/134] zaleplon_mpo         reinvent          explore_mid  s3   1402.4s  auc 0.5311   ETA   0.1 h
+[133/134] zaleplon_mpo         reinvent          explore_low  s3   2874.6s  auc 0.3864   ETA   0.1 h
+[134/134] zaleplon_mpo         reinvent          explore_low  s4   2654.0s  auc 0.4746   ETA   0.0 h
+Pre-registration verified unchanged.
+  sha256 = fca4982097668bd980197cf9f067c474d500434357331975b0d93c82a0ee329c
+
+8 oracles across 4 clusters:
+  similarity   albuterol_similarity, celecoxib_rediscovery
+  isomer       isomers_c7h8n2o2, isomers_c9h10n2o2pf2cl
+  mpo          sitagliptin_mpo, ranolazine_mpo
+  bioactivity  drd2, jnk3
+python  3.11.18   (Linux 7.0.0-43-generic)
+torch   2.15.0+cu132
+rdkit   2026.09.2
+numpy   1.26.4
+CPU cores : 24
+GPU 0     : NVIDIA GeForce RTX 2080 Ti  10.56 GB  (sm_75)
+GPU 1     : NVIDIA GeForce RTX 2080 Ti  10.57 GB  (sm_75)
+seeded
+using existing clone at /home/galib/.jupyter-server/workspace/MOSAIC/vendor/mol_opt
+  Prior.ckpt       16305.9 KB  sha256=6fa349413b1ab701...
+  Voc                  0.2 KB  sha256=dd2f2bcc04fd328d...
+  crossover.py         5.5 KB  sha256=a44cfae2da47fe1e...
+  mutate.py            4.2 KB  sha256=4515e8596d603ffc...
+prior loaded: 4,173,239 parameters (15.9 MB fp32) on cuda
+ZINC pool: 20000 molecules
+  e.g. N#Cc1cccc(Oc2ccccc2)c1
+exploration ladder orderings verified
+
+reinvent:
+  explore_low    sigma=  1000
+  explore_mid    sigma=   500
+  explore_high   sigma=   128
+augmented_memory:
+  explore_low    sigma=  1000
+  explore_mid    sigma=   500
+  explore_high   sigma=   128
+graph_ga:
+  explore_low    mut_rate=0.001 
+  explore_mid    mut_rate=0.01  
+  explore_high   mut_rate=0.05  
+Phase-0 sweep: 216 runs  (0 already complete, 216 to go)
+  8 oracles x 3 backbones x 3 settings x 3 seeds
+CPU allows 22, VRAM (21 GB) allows 13 -> VRAM-bound at 13
+Pre-registration verified unchanged.
+  sha256 = fca4982097668bd980197cf9f067c474d500434357331975b0d93c82a0ee329c
+
+8 oracles across 4 clusters:
+  similarity   albuterol_similarity, celecoxib_rediscovery
+  isomer       isomers_c7h8n2o2, isomers_c9h10n2o2pf2cl
+  mpo          sitagliptin_mpo, ranolazine_mpo
+  bioactivity  drd2, jnk3
+python  3.11.18   (Linux 7.0.0-43-generic)
+torch   2.15.0+cu132
+rdkit   2026.09.2
+numpy   1.26.4
+CPU cores : 24
+GPU 0     : NVIDIA GeForce RTX 2080 Ti  10.56 GB  (sm_75)
+GPU 1     : NVIDIA GeForce RTX 2080 Ti  10.57 GB  (sm_75)
+seeded
+using existing clone at /home/galib/.jupyter-server/workspace/MOSAIC/vendor/mol_opt
+  Prior.ckpt       16305.9 KB  sha256=6fa349413b1ab701...
+  Voc                  0.2 KB  sha256=dd2f2bcc04fd328d...
+  crossover.py         5.5 KB  sha256=a44cfae2da47fe1e...
+  mutate.py            4.2 KB  sha256=4515e8596d603ffc...
+prior loaded: 4,173,239 parameters (15.9 MB fp32) on cuda
+ZINC pool: 20000 molecules
+  e.g. N#Cc1cccc(Oc2ccccc2)c1
+exploration ladder orderings verified
+
+reinvent:
+  explore_low    sigma=  1000
+  explore_mid    sigma=   500
+  explore_high   sigma=   128
+augmented_memory:
+  explore_low    sigma=  1000
+  explore_mid    sigma=   500
+  explore_high   sigma=   128
+graph_ga:
+  explore_low    mut_rate=0.001 
+  explore_mid    mut_rate=0.01  
+  explore_high   mut_rate=0.05  
+Phase-0 sweep: 216 runs  (0 already complete, 216 to go)
+  8 oracles x 3 backbones x 3 settings x 3 seeds
+CPU allows 22, VRAM (21 GB) allows 13 -> VRAM-bound at 13
+Pre-registration verified unchanged.
+  sha256 = fca4982097668bd980197cf9f067c474d500434357331975b0d93c82a0ee329c
+
+8 oracles across 4 clusters:
+  similarity   albuterol_similarity, celecoxib_rediscovery
+  isomer       isomers_c7h8n2o2, isomers_c9h10n2o2pf2cl
+  mpo          sitagliptin_mpo, ranolazine_mpo
+  bioactivity  drd2, jnk3
+python  3.11.18   (Linux 7.0.0-43-generic)
+torch   2.15.0+cu132
+rdkit   2026.09.2
+numpy   1.26.4
+CPU cores : 24
+GPU 0     : NVIDIA GeForce RTX 2080 Ti  10.56 GB  (sm_75)
+GPU 1     : NVIDIA GeForce RTX 2080 Ti  10.57 GB  (sm_75)
+seeded
+using existing clone at /home/galib/.jupyter-server/workspace/MOSAIC/vendor/mol_opt
+  Prior.ckpt       16305.9 KB  sha256=6fa349413b1ab701...
+  Voc                  0.2 KB  sha256=dd2f2bcc04fd328d...
+  crossover.py         5.5 KB  sha256=a44cfae2da47fe1e...
+  mutate.py            4.2 KB  sha256=4515e8596d603ffc...
+prior loaded: 4,173,239 parameters (15.9 MB fp32) on cuda
+ZINC pool: 20000 molecules
+  e.g. N#Cc1cccc(Oc2ccccc2)c1
+exploration ladder orderings verified
+
+reinvent:
+  explore_low    sigma=  1000
+  explore_mid    sigma=   500
+  explore_high   sigma=   128
+augmented_memory:
+  explore_low    sigma=  1000
+  explore_mid    sigma=   500
+  explore_high   sigma=   128
+graph_ga:
+  explore_low    mut_rate=0.001 
+  explore_mid    mut_rate=0.01  
+  explore_high   mut_rate=0.05  
+Phase-0 sweep: 216 runs  (0 already complete, 216 to go)
+  8 oracles x 3 backbones x 3 settings x 3 seeds
+CPU allows 22, VRAM (21 GB) allows 13 -> VRAM-bound at 13
+Pre-registration verified unchanged.
+  sha256 = fca4982097668bd980197cf9f067c474d500434357331975b0d93c82a0ee329c
+
+8 oracles across 4 clusters:
+  similarity   albuterol_similarity, celecoxib_rediscovery
+  isomer       isomers_c7h8n2o2, isomers_c9h10n2o2pf2cl
+  mpo          sitagliptin_mpo, ranolazine_mpo
+  bioactivity  drd2, jnk3
+python  3.11.18   (Linux 7.0.0-43-generic)
+torch   2.15.0+cu132
+rdkit   2026.09.2
+numpy   1.26.4
+CPU cores : 24
+GPU 0     : NVIDIA GeForce RTX 2080 Ti  10.56 GB  (sm_75)
+GPU 1     : NVIDIA GeForce RTX 2080 Ti  10.57 GB  (sm_75)
+seeded
+using existing clone at /home/galib/.jupyter-server/workspace/MOSAIC/vendor/mol_opt
+  Prior.ckpt       16305.9 KB  sha256=6fa349413b1ab701...
+  Voc                  0.2 KB  sha256=dd2f2bcc04fd328d...
+  crossover.py         5.5 KB  sha256=a44cfae2da47fe1e...
+  mutate.py            4.2 KB  sha256=4515e8596d603ffc...
+prior loaded: 4,173,239 parameters (15.9 MB fp32) on cuda
+ZINC pool: 20000 molecules
+  e.g. N#Cc1cccc(Oc2ccccc2)c1
+exploration ladder orderings verified
+
+reinvent:
+  explore_low    sigma=  1000
+  explore_mid    sigma=   500
+  explore_high   sigma=   128
+augmented_memory:
+  explore_low    sigma=  1000
+  explore_mid    sigma=   500
+  explore_high   sigma=   128
+graph_ga:
+  explore_low    mut_rate=0.001 
+  explore_mid    mut_rate=0.01  
+  explore_high   mut_rate=0.05  
+Phase-0 sweep: 216 runs  (0 already complete, 216 to go)
+  8 oracles x 3 backbones x 3 settings x 3 seeds
+CPU allows 22, VRAM (21 GB) allows 13 -> VRAM-bound at 13
+
+134 ok, 0 error in 405.0 min
+
+Records are in /home/galib/.jupyter-server/workspace/MOSAIC/Ladder/runs. Copy them back into Ladder/runs/ and re-run:
+  python Ladder/analyze_ladder.py
+  python Ladder/ladder_report.py
+  python Ladder/make_figure.py
+  python Ladder/analyze_payoff2.py   # reinvent makes C_PAY2_PROSPECTIVE evaluable

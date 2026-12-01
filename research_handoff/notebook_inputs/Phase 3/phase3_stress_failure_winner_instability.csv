@@ -1,0 +1,17 @@
+backbone,oracle,cluster,B250,B500,B1000,B2000,n_distinct,n_ties,stable
+graph_ga,albuterol_similarity,similarity,explore_mid,explore_low,explore_low,explore_low,2,0,False
+graph_ga,celecoxib_rediscovery,similarity,explore_low,explore_low,explore_low,explore_low,1,0,True
+graph_ga,isomers_c7h8n2o2,isomer,explore_high,explore_high,explore_high,explore_high,1,0,True
+graph_ga,isomers_c9h10n2o2pf2cl,isomer,explore_mid,explore_mid,explore_mid,explore_mid,1,0,True
+graph_ga,sitagliptin_mpo,mpo,explore_mid,explore_mid,explore_mid,explore_mid,1,0,True
+graph_ga,ranolazine_mpo,mpo,explore_high,explore_high,explore_high,explore_high,1,0,True
+graph_ga,drd2,bioactivity,explore_high,explore_low,explore_low,explore_mid,3,0,False
+graph_ga,jnk3,bioactivity,explore_low,explore_low,explore_low,explore_low,1,0,True
+reinvent,albuterol_similarity,similarity,explore_low,explore_high,explore_high,explore_high,2,0,False
+reinvent,celecoxib_rediscovery,similarity,explore_mid,explore_mid,explore_mid,explore_mid,1,0,True
+reinvent,isomers_c7h8n2o2,isomer,explore_low,explore_low,explore_mid,explore_mid,2,0,False
+reinvent,isomers_c9h10n2o2pf2cl,isomer,explore_high,explore_high,explore_high,explore_low,2,0,False
+reinvent,sitagliptin_mpo,mpo,explore_mid,explore_mid,explore_mid,explore_mid,1,0,True
+reinvent,ranolazine_mpo,mpo,explore_high,explore_high,explore_high,explore_high,1,0,True
+reinvent,drd2,bioactivity,explore_mid,explore_mid,explore_mid,explore_mid,1,0,True
+reinvent,jnk3,bioactivity,explore_high,explore_mid,explore_mid,explore_mid,2,0,False

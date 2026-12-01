@@ -1,0 +1,718 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Pre-registered falsification of a probe-payoff bound for sample-efficient
+% molecular optimization.  Built on the official ICML 2026 style files.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass{article}
+
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+
+\usepackage{icml2026}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage[capitalize,noabbrev]{cleveref}
+\crefname{proposition}{Proposition}{Propositions}
+\Crefname{proposition}{Proposition}{Propositions}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}{Proposition}[section]
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+
+\newcommand{\Afix}{A_{\mathrm{fix}}}
+\newcommand{\Gstar}{G^{*}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+\icmltitlerunning{A Pre-Registered Falsification of a Probe--Payoff Bound}
+
+\begin{document}
+
+\twocolumn[
+\icmltitle{The Benchmark Cannot See It:\\
+A Pre-Registered Falsification of a Probe--Payoff Bound for\\
+Sample-Efficient Molecular Optimization}
+
+\icmlsetsymbol{equal}{*}
+
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Authors}{anon}
+\end{icmlauthorlist}
+
+\icmlaffiliation{anon}{Anonymous Institution}
+\icmlcorrespondingauthor{Anonymous Authors}{anon@example.com}
+
+\icmlkeywords{molecular optimization, benchmarks, pre-registration,
+statistical power, sample efficiency}
+
+\vskip 0.3in
+]
+
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+Sample-efficient molecular optimization is evaluated almost universally at a
+fixed oracle budget, and methods are compared on a single scalar. We ask a prior
+question: at what budget can that benchmark distinguish anything at all? We
+pre-registered a budget ladder over six budgets from 250 to 10{,}000 oracle
+calls, five backbones, three exploration settings, nine oracles and five seeds,
+froze five criteria and a predicted outcome before any run existed, and then
+executed 540 of 675 cells (the fifth backbone was declared unrunnable in
+advance and is reported as absent). Three findings survive. First, resolution is
+scarce and backbone-specific: \code{reinvent} separates no pair of exploration
+settings at \emph{any} budget up to 10{,}000, while \code{graph\_ga} and
+\code{augmented\_memory} separate most pairs only at 5{,}000 and above. Second,
+we identify an \emph{initialization floor}: a backbone that spends $B_0$ oracle
+calls on a setting-independent initialization emits bit-identical trajectories
+for $B \le B_0$, so the benchmark carries not a weak signal but exactly zero
+information; for \code{mol\_ga} ($B_0{=}500$) this voids both of the two
+smallest rungs by construction. Third, our pre-registered Probe--Payoff
+Inequality---a necessary condition forbidding any admissible selector from
+profiting on a probe---is rejected, and the verdict is \textsc{theory-fails}.
+We then show the rejection is largely an artifact of our own frozen
+specification: 31 of its 31 violations come from a hindsight policy charged
+nothing for its information. Restricting to policies the study elsewhere calls
+admissible and to probes smaller than the budget, the violation rate falls from
+$96.9\%$ to $7.7\%$ and sign agreement rises from $0.786$ to $0.915$---still
+failing the $5\%$ threshold, so the verdict stands, but for an entirely
+different reason. We report the verdict we pre-committed to and the diagnosis
+that undermines it, and we name the experiments that a credible positive claim
+would still require.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+The Practical Molecular Optimization benchmark \citep{gao2022pmo} fixed a
+community standard: 10{,}000 oracle calls, the area under the top-10 mean score
+curve, 23 tasks. It has been widely adopted, and a large fraction of subsequent
+work reports a single number on a subset of it at budgets at or below 1{,}000.
+
+A benchmark is an instrument, and instruments have resolution. Before asking
+which method is better, one should ask whether the instrument can tell two
+methods apart at all at the budget in use. That question is rarely posed, and
+when it is, it is posed as a matter of statistical power
+\citep{bouthillier2021variance,agarwal2021precipice}. We pose it as a question
+about the benchmark's design, and we commit in advance to what would count as an
+answer.
+
+This paper reports a pre-registered falsification study
+\citep{nosek2018prereg,simmons2011falsepositive}. We froze, before any run
+existed, a design (backbones, oracles, settings, seeds, budgets), five
+criteria with their thresholds, and our own prediction of the modal outcome. We
+then ran it. Our prediction was wrong, and the mechanism that the criteria
+exist to test was rejected. We report both.
+
+Our contributions are:
+
+\begin{enumerate}
+\itemsep0pt
+\item \textbf{A resolution map of PMO-style evaluation} across six budgets and
+four backbones, obtained at no extra oracle cost by exact truncation of a
+single 10{,}000-call run per cell (\cref{sec:method}). Resolution is sparse,
+non-monotone in budget, and absent entirely for one backbone
+(\cref{sec:res}).
+\item \textbf{The initialization floor} (\cref{prop:floor}), an identifiability
+rather than a power statement: when initialization consumes $B_0$
+setting-independent oracle calls, every benchmark score at $B \le B_0$ is
+\emph{identical} across settings. We verify this holds exactly, to the last
+digit, for \code{mol\_ga} (\cref{sec:floor}).
+\item \textbf{The Probe--Payoff Inequality}, a necessary condition on whether a
+budget-spending selector can profit, stated in ladder-only quantities
+(\cref{prop:ppi}); its pre-registered rejection; and a decomposition showing that
+the rejection is driven by a specification defect in our own frozen criterion
+rather than by the data (\cref{sec:pay}).
+\item \textbf{An explicit statement of what is missing} for a credible positive
+claim (\cref{sec:limits}). We do not present this work as submission-ready.
+\end{enumerate}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_pipeline.pdf}
+\caption{The study. One run per cell at $B_{\max}{=}10{,}000$ records every
+(molecule, score, call-index) triple; the six ladder budgets are then obtained
+by exact truncation of that buffer, asserted equal to a direct run to $10^{-10}$.
+The ladder therefore costs no oracle calls beyond the top budget. Criteria and
+thresholds were frozen before any run existed.}
+\label{fig:pipeline}
+\end{figure*}
+
+\section{Problem Formulation}
+\label{sec:problem}
+
+\paragraph{Runs and scores.} A \emph{cell} is a tuple
+$(b, s, o, k)$: backbone $b$, exploration setting $s \in \mathcal{S}$, oracle
+$o \in \mathcal{O}$, seed $k$. Running cell $(b,s,o,k)$ under a budget $B$
+produces an ordered buffer of $B$ triples $(m_i, y_i, i)_{i=1}^{B}$, where $m_i$
+is the $i$-th molecule submitted to the oracle and $y_i = o(m_i) \in [0,1]$.
+The score is PMO's AUC-top-10, written $a(b,s,o,k,B)$: the mean over
+$i=1,\dots,B$ of the mean of the ten largest scores seen in the first $i$ calls.
+
+\paragraph{Fixed-setting curve.} Let
+$\Afix(b,B) = \mathbb{E}_{o,k}\!\left[a(b, s^\star_b, o, k, B)\right]$,
+where $s^\star_b$ is the single setting with the highest mean score at the top
+budget, held fixed across the ladder so that the curve describes one setting
+rather than a moving target.
+
+\paragraph{Hindsight ceiling.} The most a per-oracle choice of setting can buy
+over the best single fixed setting is
+\begin{equation}
+\begin{split}
+\Gstar(b,B) \;=\;&
+\mathbb{E}_{o}\!\left[\max_{s}\, \bar{a}(b,s,o,B)\right]\\
+&-\;
+\max_{s}\, \mathbb{E}_{o}\!\left[\bar{a}(b,s,o,B)\right],
+\end{split}
+\label{eq:ceiling}
+\end{equation}
+with $\bar{a}$ the seed mean. $\Gstar$ is computed with perfect hindsight: no
+selector, however good, can exceed it.
+
+\paragraph{Displacement.} A selector that spends $p$ of its $B$ calls on a probe
+has only $B-p$ left for search. The score it gives up is
+\begin{equation}
+D(b,B,p) \;=\; \Afix(b,B) - \Afix(b,B-p),
+\label{eq:disp}
+\end{equation}
+defined only for $p < B$; for $p \ge B$ it is $+\infty$ and the cell is out of
+domain.
+
+\paragraph{Admissibility.} Not every policy is a selector.
+
+\begin{definition}[Admissible policy]
+\label{def:adm}
+A policy $\pi$ is \emph{admissible} if (i) its choice of setting depends only on
+information obtainable from the probe, and (ii) it is charged the probe's cost.
+Operationally, $\pi$ is admissible iff its recorded cost is strictly positive on
+every evaluation row.
+\end{definition}
+
+A policy that reads the oracle's identity, or that is charged nothing for the
+information it uses, is \emph{inadmissible}: it describes a ceiling, not a
+method. \Cref{sec:pay} shows that this distinction is the whole story.
+
+\paragraph{The Probe--Payoff Inequality.} Let $G(b,B-p)$ be the gross gain an
+admissible selector achieves at the reduced budget. Since $G \le \Gstar$ by
+definition of the ceiling, the net gain obeys
+\begin{equation}
+\begin{split}
+\mathrm{Net}(b,B,p) &= G(b,B{-}p) - D(b,B,p)\\
+&\le\; \underbrace{\Gstar(b,B{-}p) - D(b,B,p)}_{\textstyle M(b,B,p)}.
+\end{split}
+\label{eq:ppi}
+\end{equation}
+We call $M$ the \emph{margin}. \Cref{eq:ppi} yields a necessary condition:
+
+\begin{proposition}[Probe--Payoff Inequality]
+\label{prop:ppi}
+If $M(b,B,p) \le 0$, then no admissible selector attains
+$\mathrm{Net}(b,B,p) > 0$.
+\end{proposition}
+
+The content of \cref{prop:ppi} is entirely in the direction of the implication.
+$M \le 0$ forbids a win; $M > 0$ permits one but promises nothing. A test of the
+inequality is therefore a test of whether measured net gains stay below a
+ceiling computed from quantities the controller study never saw.
+
+\paragraph{A consequence of logarithmic returns.} If
+$\Afix(B) = \alpha + \beta \ln B$, then a probe costing a fixed \emph{fraction}
+$\rho$ of the budget displaces
+\begin{equation}
+D(B,\rho B) = \beta \ln\!\frac{1}{1-\rho},
+\label{eq:logdisp}
+\end{equation}
+which is independent of $B$. A larger budget never makes a proportional probe
+cheaper. Only an absolute-size probe gets cheaper, as $\approx \beta p / B$.
+Whether returns really are logarithmic is therefore a load-bearing question, and
+it is criterion \textsc{c\_shape} below.
+
+\paragraph{Resolution.} With $n$ oracles and $m$ seeds, and between-oracle and
+between-seed standard deviations $\sigma_O, \sigma_S$, the minimum detectable
+difference at level $\alpha$ and power $1-\gamma$ is
+\begin{equation}
+\mathrm{MDD}(n,m) = (z_{1-\alpha/2} + z_{1-\gamma})
+\sqrt{\frac{\sigma_O^2 + \sigma_S^2/m}{n}} .
+\label{eq:mdd}
+\end{equation}
+Letting $m \to \infty$ gives the \emph{noise floor}
+$(z_{1-\alpha/2} + z_{1-\gamma})\,\sigma_O/\sqrt{n}$: a quantity no number of
+seeds can buy down. Only more oracles can.
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Molecular optimization benchmarks.} GuacaMol \citep{brown2019guacamol}
+and MOSES established task suites; PMO \citep{gao2022pmo} added the oracle-call
+budget as a first-class axis and is the standard we study. Its oracles come from
+the Therapeutics Data Commons \citep{huang2021tdc}. \citet{thomas2022reevaluating}
+re-examine sample-efficiency claims under PMO-style metrics and are the closest
+prior work to our resolution question; they argue the metric conflates effects,
+whereas we ask whether the design has the power to see any effect.
+
+\paragraph{Backbones.} We use \code{graph\_ga} \citep{jensen2019graphga}, the
+graph genetic algorithm that PMO found competitive with learned methods;
+\code{mol\_ga} \citep{tripp2023molga}, a strengthened GA baseline;
+\code{reinvent} \citep{olivecrona2017reinvent}, the SMILES language model with
+policy-gradient fine-tuning; \code{augmented\_memory}
+\citep{guo2024augmentedmemory}, which adds experience replay and SMILES
+augmentation; and \code{genetic\_gfn} \citep{kim2024geneticgfn}, which was
+declared unrunnable on our hardware in advance (\cref{sec:setup}).
+
+\paragraph{Evaluation rigor.} That single-seed comparisons mislead is
+established in reinforcement learning \citep{henderson2018drlmatters}, in NLP
+\citep{dodge2019showyourwork} and in benchmarking generally
+\citep{bouthillier2021variance,agarwal2021precipice}. Our contribution is
+orthogonal to variance-aware reporting: the initialization floor
+(\cref{prop:floor}) is not a power problem that more seeds or sharper statistics
+can fix, because the measurements being compared are \emph{identical}.
+
+\paragraph{Pre-registration.} Pre-registration separates confirmatory from
+exploratory inference \citep{nosek2018prereg,simmons2011falsepositive}. It is
+rare in machine learning. We treat the frozen rule as binding even where it
+turned out to be badly specified, and report the defect rather than repairing it
+after the fact (\cref{sec:pay}).
+
+\section{Method}
+\label{sec:method}
+
+\subsection{The budget ladder by exact truncation}
+
+Running six budgets independently would cost
+$\sum_B B = 18{,}750$ oracle calls per cell. Instead we run once at
+$B_{\max} = 10{,}000$, record the full buffer, and recompute the metric from its
+prefix (\cref{alg:ladder}). Because AUC-top-10 at budget $B$ is a function of
+the first $B$ calls only, truncation is exact, not approximate. A test asserts
+equality with a directly executed run to $10^{-10}$, including the molecule set
+and the call count. The ladder is therefore free.
+
+\begin{algorithm}[t]
+\caption{Budget ladder by exact truncation}
+\label{alg:ladder}
+\begin{algorithmic}[1]
+\STATE {\bfseries Input:} cell $(b,s,o,k)$, ladder
+       $\mathcal{B} = \{250,\dots,10{,}000\}$, $B_{\max} = \max \mathcal{B}$
+\STATE Run $b$ with setting $s$ on oracle $o$, seed $k$, for $B_{\max}$ calls
+\STATE Record buffer $\mathcal{T} = (m_i, y_i, i)_{i=1}^{B_{\max}}$
+\FOR{$B \in \mathcal{B}$}
+  \STATE $a(b,s,o,k,B) \leftarrow \textsc{AucTop10}
+         \big(\mathcal{T}_{1:B}\big)$
+\ENDFOR
+\STATE {\bfseries assert} $|a(\cdot,B_{\max}) - \textsc{DirectRun}(B_{\max})|
+        < 10^{-10}$
+\STATE {\bfseries return} $\{a(b,s,o,k,B)\}_{B \in \mathcal{B}}$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Pre-registered criteria}
+
+Five criteria, their statistics and their thresholds were committed to a file
+whose SHA-256 is verified at analysis time; a mismatch refuses a verdict. We
+also recorded our predicted modal outcome, \textsc{ladder-null-persists}.
+
+\begin{description}
+\itemsep1pt
+\item[\textsc{c\_res}] Does any budget resolve the exploration settings? Paired
+per-oracle differences, $95\%$ bootstrap CI with the \emph{oracle} as resampling
+unit \citep{efron1993bootstrap}, Holm-corrected \citep{holm1979} over the three
+setting contrasts within each (backbone, budget) cell.
+\item[\textsc{c\_shape}] Is $\Afix(B)$ logarithmic? AICc
+\citep{hurvich1989aicc} over $\{\log, \text{power}, \text{saturating}\}$.
+Passes only if $\log$ wins for \emph{every} analysed backbone.
+\item[\textsc{c\_pay}] \Cref{prop:ppi} as a prediction. Two gates: sign
+agreement between $\mathrm{sign}(M)$ and the sign of measured net gain
+$\ge 0.80$; and bound-violation rate $\le 0.05$.
+\item[\textsc{c\_scale}] Does $\Gstar(B)$ fail to grow with budget? Slope per
+$\ln B$ with an oracle-resampled $95\%$ interval.
+\item[\textsc{c\_floor}] Resolution floor per contrast via \cref{eq:mdd}.
+\end{description}
+
+Measured net gains entering \textsc{c\_pay} come from a separate, earlier
+controller study on the same backbones, which fitted
+diagnostic-to-setting maps under leave-one-oracle-out evaluation at
+$B{=}1000$, $p{=}300$. No controller quantity enters the prediction side; the
+prediction is built from ladder runs at budgets that study never used.
+
+\subsection{The initialization floor}
+
+\begin{proposition}[Initialization floor]
+\label{prop:floor}
+Let backbone $b$ consume its first $B_0$ oracle calls on an initialization
+procedure whose sampling is independent of the exploration setting $s$, under a
+seed shared across settings. Then for every $B \le B_0$ and every
+$s, s' \in \mathcal{S}$,
+\[
+a(b,s,o,k,B) = a(b,s',o,k,B)
+\]
+exactly. Consequently any benchmark statistic computed from the first
+$B \le B_0$ calls carries zero information about $s$; and for $B > B_0$ the
+benchmark measures only $B - B_0$ calls of setting-dependent search.
+\end{proposition}
+
+\begin{proof}
+The exploration setting enters the backbone only through the proposal
+distribution used after initialization. Under a shared seed, the first $B_0$
+proposals are drawn by an identical procedure from identical state, so the
+sequences $(m_i, y_i)_{i \le B_0}$ coincide across settings. AUC-top-10 at
+budget $B \le B_0$ is a deterministic function of that common prefix.
+\end{proof}
+
+\Cref{prop:floor} is an \emph{identifiability} claim, not a power claim. No
+number of seeds, no sharper estimator and no larger oracle set can recover a
+signal from measurements that are bit-identical. It is distinct from the
+efficiency framing under which prescreening or initial-population cost is
+usually discussed, and it implies an operational check that we have not seen
+stated: \emph{a reported budget must be compared against the backbone's
+initialization size before the comparison is interpreted}.
+
+\section{Experimental Setup}
+\label{sec:setup}
+
+\paragraph{Design.} 9 oracles $\times$ 3 settings $\times$ 5 seeds $\times$ 5
+backbones $=$ 675 cells, each at $B_{\max} = 10{,}000$, each yielding 6 ladder
+budgets by \cref{alg:ladder}. Oracles: \code{amlodipine\_mpo},
+\code{fexofenadine\_mpo}, \code{median1}, \code{median2},
+\code{osimertinib\_mpo}, \code{perindopril\_mpo}, \code{ranolazine\_mpo},
+\code{sitagliptin\_mpo}, \code{zaleplon\_mpo}. Budgets: 250, 500, 1000, 2000,
+5000, 10000. Settings: \code{explore\_low}, \code{explore\_mid},
+\code{explore\_high}, realised per backbone as its own single published
+exploration knob ($\sigma \in \{1000,500,128\}$ for the language models;
+mutation or crossover-mutation rate $\in \{0.001,0.01,0.05\}$ for the GAs).
+The starting pool is 20{,}000 molecules drawn from ZINC
+\citep{irwin2012zinc}; chemistry is handled by RDKit \citep{rdkit}.
+
+\paragraph{What ran.} 540 of 675 cells completed with status \code{ok} and zero
+errors, consuming 184.5 CPU-hours. Median wall-clock per 10{,}000-call run:
+\code{reinvent} 165.0\,s, \code{augmented\_memory} 290.1\,s,
+\code{graph\_ga} 743.7\,s, \code{mol\_ga} 969.1\,s. The fifth backbone,
+\code{genetic\_gfn}, produced 0 of 135 cells: it failed at import of the
+authors' optimizer. Critically, the frozen rule declared this backbone
+\textsc{not run} \emph{before any result existed}, specifying that if it never
+ran, every criterion would be evaluated on the backbones that did and the
+absence reported as an absence. We report it as an absence.
+
+\paragraph{Environment.} Python 3.11.18, PyTorch 2.15.0+cu132, RDKit 2026.09.2,
+NumPy 1.26.4, scikit-learn 1.2.2, on $2\times$ NVIDIA RTX 2080 Ti.
+The scikit-learn pin is load-bearing: on $\ge 1.3$, three TDC oracle pickles
+load without error and return $0.0$ for every molecule, silently.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{\textsc{c\_res}: resolution is sparse and backbone-specific}
+\label{sec:res}
+
+\Cref{fig:resmap} is the central empirical object. Each cell reports how many of
+three setting contrasts are resolved at $\alpha=0.05$ after Holm correction.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_resolution_map.pdf}
+\caption{Setting contrasts resolved per (backbone, budget) cell, of three.
+\code{reinvent} resolves nothing at any budget. \code{mol\_ga}'s two smallest
+rungs are not merely unresolved but \emph{identical} across settings
+(\cref{prop:floor}). \code{graph\_ga} is non-monotone: it resolves one contrast
+at 500 and none at 1000 or 2000.}
+\label{fig:resmap}
+\end{figure*}
+
+\textsc{c\_res} passes---some budget resolves something, with 500 the smallest.
+But the pass is thin, and three observations matter more than the verdict.
+
+\textbf{One backbone resolves nothing, ever.} \code{reinvent} separates no pair
+of exploration settings at any budget up to 10{,}000. At the field's common
+1{,}000-call budget, no backbone except \code{augmented\_memory} resolves
+anything at all.
+
+\textbf{Resolution is non-monotone.} \code{graph\_ga} resolves one contrast at
+$B{=}500$, none at 1{,}000 or 2{,}000, two at 5{,}000 and all three at
+10{,}000. A ``smallest resolving budget'' of 500 is therefore literally true and
+practically misleading; the 500 result rests on a single contrast that does not
+replicate at the next two rungs. We report it as the criterion defines it and
+flag it here.
+
+\textbf{The signs disagree across backbone families.} For
+\code{augmented\_memory}, $\code{explore\_low}$ beats $\code{explore\_high}$
+($\Delta = +0.047$ at 10{,}000); for \code{graph\_ga} the ordering reverses
+($\Delta = -0.098$). A single conclusion about ``more exploration'' does not
+survive a change of backbone.
+
+\subsection{\textsc{c\_shape}: returns are logarithmic for three of four}
+
+\begin{table}[t]
+\centering
+\caption{AICc by family for $\Afix(B)$ (lower is better). The criterion requires
+$\log$ to win everywhere; it does not.}
+\label{tab:shape}
+\small
+\begin{tabular}{@{}l@{\ }r@{\ }r@{\ }r@{\ }l@{}}
+\toprule
+backbone & $\log$ & power & sat. & best \\
+\midrule
+\code{graph\_ga}         & $-59.54$ & $-54.51$ & $-27.78$ & $\log$ \\
+\code{mol\_ga}           & $-47.70$ & $-37.69$ & $-27.07$ & $\log$ \\
+\code{reinvent}          & $-60.00$ & $-54.03$ & $-28.28$ & $\log$ \\
+\code{augmented\_mem.}   & $-54.06$ & $\mathbf{-68.14}$ & $-26.45$ & power \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textsc{c\_shape} fails (\cref{tab:shape}, \cref{fig:curves}). Three backbones
+are logarithmic; \code{augmented\_memory} is better fit by a power law, and by a
+wide AICc margin. All four are concave over the measured range.
+
+The failure has teeth. \Cref{eq:logdisp} says a proportional probe costs the
+same at every budget \emph{under logarithmic returns}. Where returns are a power
+law with exponent $<1$, the displacement of a proportional probe still does not
+vanish with $B$, so the qualitative conclusion survives; but the single clean
+statement the criterion was written to license does not.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig2_budget_curves.pdf}
+\caption{$\Afix(B)$ for the best fixed setting of each backbone, with the
+AICc-selected family in parentheses. Curves are close in level and differ in
+shape; \code{mol\_ga} starts lowest and ends highest.}
+\label{fig:curves}
+\end{figure}
+
+\subsection{\textsc{c\_scale} and \textsc{c\_floor}}
+
+\textsc{c\_scale} fails: the hindsight ceiling $\Gstar(B)$ does not fail to grow.
+For \code{mol\_ga} it grows significantly ($+0.00152$ per $\ln B$, $95\%$ CI
+$[+0.00025, +0.00317]$); for \code{reinvent} and \code{graph\_ga} the point
+estimates are positive with intervals straddling zero; for
+\code{augmented\_memory} the slope is negative. The ceiling is also small in
+absolute terms---at most $0.0100$ of AUC---which matters in \cref{sec:pay}.
+For three of four backbones the best fixed setting \emph{changes} with budget,
+so a setting chosen at one rung is not optimal at another.
+
+\textsc{c\_floor} (\cref{fig:floor}) decomposes each contrast into
+between-oracle and between-seed variance. Between-oracle variance accounts for a
+median $13.7\%$ of contrast variance; that share is the part no number of seeds
+can reduce. Of 72 contrasts, 6 are degenerate with exactly zero variance---those
+are \cref{prop:floor} in action---and most of the remainder sit below the
+design's MDD.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig4_resolution_floor.pdf}
+\caption{Observed effect against the minimum detectable difference at the frozen
+design. Open markers are contrasts below the floor. Points hug the diagonal
+because MDD and the observed difference are estimated from the same runs; the
+informative content is how many fall below it.}
+\label{fig:floor}
+\end{figure}
+
+\subsection{\textsc{c\_pay}: the verdict, and what drives it}
+\label{sec:pay}
+
+\textsc{c\_pay} fails on both gates: sign agreement $0.786$ against a $0.80$
+threshold, and a bound-violation rate of $31/32 = 0.969$ against $0.05$. The
+study's overall verdict is \textsc{theory-fails}. Our pre-registered prediction
+was \textsc{ladder-null-persists}; it was wrong.
+
+Taken at face value this says \cref{prop:ppi} is false: in 31 of 32 cells a
+policy won where the inequality forbids a win. We do not believe that reading,
+and the reason is visible in our own criterion.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig3_probe_payoff.pdf}
+\caption{Hindsight ceiling against displacement for the 32 cells where a
+measured net gain exists. Shaded: the region where \cref{prop:ppi} forbids a
+win. Nearly every cell lies there, because the displacement a probe costs
+dominates the ceiling a perfect selector could claim---often by an order of
+magnitude.}
+\label{fig:payoff}
+\end{figure}
+
+The criterion selects, per cell, the policy with the highest measured net gain
+and tests \emph{that} policy against the margin. Among the six policies in the
+controller grid, one is \code{oracle\_best}: the per-oracle hindsight choice,
+recorded with a cost of exactly $0$ on all 32 rows. By
+\cref{def:adm} it is inadmissible---it is the ceiling itself, not a selector,
+and it pays nothing for the information it uses. \Cref{prop:ppi} makes no claim
+about it. Yet it has the highest net gain in every cell, so the frozen criterion
+tests the inequality against the one object the inequality excludes.
+\emph{All 31 violations are attributed to \code{oracle\_best}.}
+
+A second defect compounds it: 6 of the 32 cells have probe size $p \ge B$, so
+$D = +\infty$ and $M = -\infty$, and any finite net gain violates the bound
+automatically. Our companion criterion \textsc{c\_pay2} excludes such cells
+explicitly as out of domain; \textsc{c\_pay} does not.
+
+\Cref{tab:sens} reports the decomposition. We stress that this is a
+\emph{post-hoc, not pre-registered} sensitivity analysis, reported as diagnosis.
+It does not change the verdict and was not used to select one: the criterion
+fails under all three specifications.
+
+\begin{table}[t]
+\centering
+\caption{Post-hoc decomposition of \textsc{c\_pay}. Not pre-registered;
+reported as diagnosis. The verdict is \textsc{theory-fails} in every row.}
+\label{tab:sens}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+specification & sign & violations & gate \\
+\midrule
+as pre-registered     & $0.786$ & $31/32\!=\!96.9\%$ & fail \\
+admissible only       & $0.931$ & $8/32\!=\!25.0\%$  & fail \\
+admissible, in-domain & $0.915$ & $2/26\!=\!7.7\%$   & fail \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Restricted to admissible policies at in-domain probe sizes, sign agreement
+rises from $0.786$ to $0.915$---comfortably past its threshold---and the
+violation rate falls by a factor of twelve, to $7.7\%$. It remains above the
+$5\%$ gate, so the theory is still rejected, but the rejection now rests on 2
+cells rather than 31, and both are attributable to a single policy
+(\code{bandit\_etc}). The honest summary is that our criterion as frozen could
+not have passed, because it tested a claim about admissible selectors against a
+policy defined to be inadmissible.
+
+\subsection{\textsc{c\_pay2}: the prospective test}
+
+A companion pre-registration separates a confirmatory restatement of the bound
+from a genuinely \emph{predictive} criterion,
+\textsc{c\_pay2\_prospective}, which could not be evaluated until the
+language-model backbones completed. It is now evaluable and it fails:
+2 of 13 in-domain cells violate the bound, a rate of $0.154$ against a $0.05$
+threshold. Study 7's verdict is \textsc{payoff-bound-fails}.
+
+This is the one test in the study that could not have been tuned in hindsight,
+and it is the strongest evidence against \cref{prop:ppi}---stronger than
+\textsc{c\_pay}'s headline, because it applies the admissibility and
+domain restrictions from the outset. Its $0.154$ and the diagnosed $0.077$ of
+\cref{tab:sens} are the two numbers a reader should weigh, not the $0.969$.
+
+\subsection{The initialization floor, measured}
+\label{sec:floor}
+
+\code{mol\_ga}'s configuration sets \code{starting\_population\_size} $=500$.
+\Cref{prop:floor} therefore predicts bit-identical scores for $B \le 500$. That
+is exactly what we observe: all 45 (oracle, seed) pairs at $B \in \{250, 500\}$
+give differences of exactly $0$ across all three setting pairs---6 degenerate
+contrasts, flagged by the analysis as zero-variance and excluded from the MDD
+computation rather than silently averaged in. Correspondingly,
+\code{mol\_ga}'s hindsight ceiling is exactly $0.00000$ at both
+rungs: the inequality holds there by arithmetic, for an
+uninteresting reason.
+
+The practical consequence is a ratio. At PMO's official 10{,}000 calls,
+initialization costs \code{mol\_ga} $5\%$ of its budget. At the 1{,}000-call
+budget common in recent work, it costs \emph{half}. A paper comparing
+exploration settings for this backbone at $B \le 500$ would be reporting a
+difference of zero and calling it a null result.
+
+\section{Limitations and What Is Missing}
+\label{sec:limits}
+
+We state plainly that this work is \textbf{not ready for submission}, and why.
+
+\paragraph{Gaps that block a credible claim.}
+\begin{enumerate}
+\itemsep1pt
+\item \textbf{One backbone is absent.} \code{genetic\_gfn} contributed 0 of 135
+cells. Its absence was pre-declared, so no criterion was re-scoped around it,
+but a claim about ``backbones'' resting on four of five is weaker than one
+resting on five.
+\item \textbf{Nine oracles, not 23.} PMO defines 23 tasks. We ran 9. Since the
+noise floor scales as $\sigma_O/\sqrt{n}$, our $n{=}9$ design has a floor
+roughly $1.6\times$ higher than the full suite would. \textsc{c\_floor}
+estimates that between 2 and 24 oracles would be needed for most currently
+unresolved contrasts. Running the full 23 is the single highest-value missing
+experiment.
+\item \textbf{\textsc{c\_pay} is mis-specified, and we cannot fix it.} The
+criterion is frozen. A correctly specified confirmatory test---restricted to
+admissible policies and in-domain probes from the outset---requires a new
+pre-registration and a new controller study. \Cref{tab:sens} is diagnosis, not
+confirmation, and must not be read as one.
+\item \textbf{Cross-study coupling.} \textsc{c\_pay}'s measured net gains come
+from a separate controller study at a single reference point ($B{=}1000$,
+$p{=}300$) on two backbones. The prediction side is independent of it, but the
+test still joins two studies with different designs. A within-study probe
+experiment at every ladder rung would be far stronger, and does not exist.
+\item \textbf{The non-monotone \code{graph\_ga} resolution} at 500/1000/2000 is
+unexplained. It may be a multiplicity artifact; with three contrasts per cell
+and 24 cells, some instability is expected. We have not tested this.
+\item \textbf{No raw records for two backbones in this package.} The
+\code{reinvent} and \code{augmented\_memory} buffers (270 runs) remain on the
+compute node. The analysis outputs derived from them are included and are
+sufficient to reproduce every number in this paper, but not to re-derive them
+from raw trajectories.
+\end{enumerate}
+
+\paragraph{Claims we are \emph{not} making.} We do not claim \cref{prop:ppi} is
+false; the evidence against it is 2 cells of 13 on a predictive test, and we
+regard that as preliminary. We do not claim PMO is a bad benchmark; we claim its
+resolution at commonly used budgets is lower than its use assumes, and we
+measured that for four backbones. We do not claim the initialization floor is
+novel as a phenomenon---prescreening and initial-population costs are discussed
+in prior work---only that its \emph{identifiability} consequence and the
+budget-versus-$B_0$ check appear not to be stated.
+
+\paragraph{Preliminary observations.} The backbone-dependent sign reversal
+(\cref{sec:res}) and the shape disagreement (\cref{tab:shape}) are each based on
+a single backbone diverging from three. Both warrant replication before they
+carry weight.
+
+\section{Broader Impact}
+
+This work is methodological and uses only public, simulated oracles; it
+generates no new molecules intended for synthesis. Its intended effect is to
+make benchmark-based claims in molecular optimization more conservative. The
+risk of that effect is asymmetric and worth naming: a resolution analysis can be
+misused to dismiss genuine improvements as unmeasurable, when the correct
+response to an under-powered design is to strengthen it rather than to abandon
+the comparison. We also note that oracle-call budgets are a proxy for the cost
+of real experiments; conclusions here concern the proxy, and the mapping from
+simulated oracle calls to laboratory cost is not one we have studied.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We pre-registered a budget-ladder falsification of a probe--payoff bound,
+executed 540 of 675 cells, and recorded a \textsc{theory-fails} verdict against
+our own predicted null. The most durable results are not the verdict. They are
+the resolution map---one backbone that resolves nothing at any budget up to
+10{,}000, and non-monotone resolution in another---and the initialization floor,
+which converts a budget below a backbone's initialization size from a
+low-power comparison into no comparison at all.
+
+The verdict itself we report with a diagnosis attached: our frozen criterion
+tested a claim about admissible selectors against a hindsight policy charged
+nothing, and that choice alone accounts for 31 of its 31 violations. Under the
+restrictions the study applies elsewhere, the violation rate falls from $96.9\%$
+to $7.7\%$. The theory is still rejected, by 2 cells rather than 31, and the
+predictive criterion independently rejects it at $0.154$.
+
+We recommend two concrete practices. First, report a benchmark's resolution at
+the budget in use, not only its scores. Second, check every reported budget
+against the backbone's initialization cost before interpreting a comparison: if
+$B \le B_0$, there is nothing to interpret.
+
+\section*{Reproducibility Statement}
+
+The pre-registration files, their SHA-256 hashes, all analysis code, the frozen
+criteria, the result files from which every number in this paper is read, the
+figure-generation script, and the test suites accompany this paper. The
+executed notebook and a complete artifact inventory are included.
+\Cref{tab:sens} is reproduced by a script included in the package. Raw
+trajectories for two of four backbones are not included for size reasons and
+their location is documented.
+
+\bibliography{Paper}
+\bibliographystyle{icml2026}
+
+\end{document}

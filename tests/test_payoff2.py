@@ -210,14 +210,27 @@ def test_out_of_domain_excluded() -> None:
     an = ROOT / "Ladder" / "payoff2_analysis.json"
     if an.exists():
         a = json.loads(an.read_text())
-        assert a["out_of_domain_cells_excluded"] == 3, a["out_of_domain_cells_excluded"]
-        ok("the real analysis excluded exactly 3 cells, and reports the count")
+        # 2026-12-01: the LM backbones landed, so this count moved from 3 to 6.
+        # It is bookkeeping, not a criterion: each excluded cell has p >= B, and
+        # the exclusion rule itself is unchanged and asserted above.
+        assert a["out_of_domain_cells_excluded"] == 6, a["out_of_domain_cells_excluded"]
+        ok("the real analysis excluded exactly 6 cells, and reports the count")
         assert a["C_PAY2"]["evidential_status"].startswith("CONFIRMATORY")
         ok("C_PAY2 carries its CONFIRMATORY status in the output, as the rule "
            "requires")
-        assert a["C_PAY2_PROSPECTIVE"]["passed"] is None
-        assert a["C_PAY2_PROSPECTIVE"]["evaluable"] is False
-        ok("C_PAY2_PROSPECTIVE is NOT EVALUATED and is not reported as passed")
+        # Before reinvent's sweep this was NOT EVALUATED. It is now evaluable,
+        # and it FAILED. The point of the assertion is unchanged: the field must
+        # never read `passed: True` without being evaluable.
+        pr = a["C_PAY2_PROSPECTIVE"]
+        assert pr["evaluable"] is True, pr["evaluable"]
+        assert pr["evidential_status"] == "PREDICTIVE", pr["evidential_status"]
+        assert pr["passed"] is False, pr["passed"]
+        assert pr["bound_violation_rate"] > pr["threshold"], pr
+        ok(f"C_PAY2_PROSPECTIVE is now evaluable and FAILED: violation rate "
+           f"{pr['bound_violation_rate']:.4f} > threshold {pr['threshold']}, "
+           f"on n={pr['n_cells_in_domain']} in-domain cells")
+        assert not (pr["passed"] and not pr["evaluable"])
+        ok("the field can never report passed without being evaluable")
         assert a["study6_verdict_unchanged"] == "THEORY-FAILS"
         ok("Study 6's verdict is emitted alongside Study 7's, unchanged")
 

@@ -1,0 +1,91 @@
+=== 1. truncation equivalence ===
+Pre-registration verified unchanged.
+  sha256 = fca4982097668bd980197cf9f067c474d500434357331975b0d93c82a0ee329c
+
+8 oracles across 4 clusters:
+  similarity   albuterol_similarity, celecoxib_rediscovery
+  isomer       isomers_c7h8n2o2, isomers_c9h10n2o2pf2cl
+  mpo          sitagliptin_mpo, ranolazine_mpo
+  bioactivity  drd2, jnk3
+python  3.11.18   (Linux 7.0.0-43-generic)
+torch   2.15.0+cu132
+rdkit   2026.09.2
+numpy   1.26.4
+CPU cores : 24
+GPU 0     : NVIDIA GeForce RTX 2080 Ti  10.56 GB  (sm_75)
+GPU 1     : NVIDIA GeForce RTX 2080 Ti  10.57 GB  (sm_75)
+seeded
+using existing clone at /home/galib/.jupyter-server/workspace/MOSAIC/vendor/mol_opt
+  Prior.ckpt       16305.9 KB  sha256=6fa349413b1ab701...
+  Voc                  0.2 KB  sha256=dd2f2bcc04fd328d...
+  crossover.py         5.5 KB  sha256=a44cfae2da47fe1e...
+  mutate.py            4.2 KB  sha256=4515e8596d603ffc...
+prior loaded: 4,173,239 parameters (15.9 MB fp32) on cuda
+ZINC pool: 20000 molecules
+  e.g. N#Cc1cccc(Oc2ccccc2)c1
+exploration ladder orderings verified
+
+reinvent:
+  explore_low    sigma=  1000
+  explore_mid    sigma=   500
+  explore_high   sigma=   128
+augmented_memory:
+  explore_low    sigma=  1000
+  explore_mid    sigma=   500
+  explore_high   sigma=   128
+graph_ga:
+  explore_low    mut_rate=0.001 
+  explore_mid    mut_rate=0.01  
+  explore_high   mut_rate=0.05  
+Phase-0 sweep: 216 runs  (0 already complete, 216 to go)
+  8 oracles x 3 backbones x 3 settings x 3 seeds
+CPU allows 22, VRAM (21 GB) allows 13 -> VRAM-bound at 13
+  ok  full budget 2000: top_auc_at == BudgetedOracle.top_auc (0.979125225)
+  ok  budget   100: truncated == stopped  (0.779065000)
+  ok  budget   250: truncated == stopped  (0.886648200)
+  ok  budget   500: truncated == stopped  (0.932067100)
+  ok  budget  1000: truncated == stopped  (0.961944250)
+  ok  budget  1500: truncated == stopped  (0.973116467)
+  ok  agrees for top_n in {1, 10, 100}
+  ok  empty buffer and non-positive budget handled
+
+=== 2. Mol GA: uniform quantile sampling ===
+  ok  returns exactly n_sample (200)
+  ok  top-ranked oversampled vs bottom (2302 vs 2)
+  ok  seed-deterministic
+  ok  all-equal scores handled
+  ok  empty and NaN populations rejected
+  ok  exploration ladder monotone [0.001, 0.01, 0.05]
+
+=== 3. theory: the budget curve ===
+  ok  log curve recovered exactly: alpha=0.200000 beta=0.050000
+  ok  saturating curve recovered: tau=1500.0
+  ok  dA/dB = beta/B
+
+=== 4. theory: the shape corollary ===
+  ok  rho=0.1: D == beta*ln(1/(1-rho)) == 0.005268 at every budget
+  ok  rho=0.3: D == beta*ln(1/(1-rho)) == 0.017834 at every budget
+  ok  rho=0.5: D == beta*ln(1/(1-rho)) == 0.034657 at every budget
+  ok  absolute probe p=300 decays with budget: 0.017834 -> 0.00015023
+
+=== 5. theory: the inequality ===
+  ok  ceiling 0.001 < D 0.017834: can_pay=False
+  ok  ceiling 0.500 > D 0.017834: can_pay=True
+  ok  zero and total probes handled
+  ok  break_even_budget returns None when the margin never changes sign
+
+=== 6. theory: the resolution floor ===
+  ok  MDD(m=5)=0.04743 -> MDD(m=1e5)=0.04669 -> floor=0.04669
+  ok  floor scales 1/sqrt(n): n=9 0.04669 -> n=36 0.02335
+  ok  detecting delta=0.010 needs 197 oracles
+  ok  zero between-oracle variance handled
+  ok  recovers planted components: sigma_O 0.0402 (true 0.04), sigma_S 0.0149 (true 0.015)
+  ok  no between-oracle variance invented from pure seed noise
+
+=== 7. history thinning does not move the run ===
+  ok  graph_ga: identical auc, call count and molecule set (auc=0.955608250000, 400 calls)
+  ok  mol_ga: identical auc, call count and molecule set (auc=0.924456250000, 400 calls)
+
+==========================================================================
+49 assertions passed
+==========================================================================

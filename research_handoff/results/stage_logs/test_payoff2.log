@@ -1,0 +1,38 @@
+
+=== 1. EXHIBIT A PASSING DATASET for C_PAY2 ===
+  ok  forbidden cell constructed: margin -0.022508 < 0
+  ok  0 of 5 admissible selectors violate -> rate 0.000 <= 0.05
+  ok  C_PAY2 PASSES on this dataset, so its pass region is non-empty
+
+=== 2. EXHIBIT A FAILING DATASET for C_PAY2 ===
+  ok  a probing selector with net_lo -0.012508 > margin -0.022508 violates
+  ok  violation rate 0.200 > 0.05 -> C_PAY2 FAILS on this dataset
+  ok  so C_PAY2 is falsifiable: it is not a criterion that cannot fail
+
+=== 3. PROVE Study 6's C_PAY bound test is UNSATISFIABLE ===
+  ok  1748 random (B, p, ceiling) cells: the hindsight policy violates the bound in EVERY ONE
+  ok  displacement is strictly positive in all 21 in-domain cells (min 0.000509)
+  ok  Study 6's bound test had an EMPTY pass region at freeze time. The verdict THEORY-FAILS was therefore guaranteed, not measured.
+  ok  removing the zero-cost policy is the whole correction; the probing selectors in the same cell do not violate
+
+=== 4. the frozen admissibility lists match the operational test ===
+  ok  Study 7's rule digest verifies: 2e3e491dfc4c56f6
+  ok  lists are disjoint and non-empty: 5 admissible, 1 inadmissible
+  ok  the grid's policy set is exactly the frozen union - no unlisted policy
+  ok  every admissible policy pays on every row; every inadmissible one pays nothing on every row
+
+=== 5. out-of-domain cells are excluded, not scored ===
+  ok  B=250, p=300: p >= B gives a non-finite displacement (inf)
+  ok  B=250, p=600: p >= B gives a non-finite displacement (inf)
+  ok  B=500, p=600: p >= B gives a non-finite displacement (inf)
+  ok  the violation test returns False on a non-finite margin, so such a cell can only be excluded, never scored
+Traceback (most recent call last):
+  File "/home/galib/.jupyter-server/workspace/MOSAIC/tests/test_payoff2.py", line 238, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/galib/.jupyter-server/workspace/MOSAIC/tests/test_payoff2.py", line 230, in main
+    test_out_of_domain_excluded()
+  File "/home/galib/.jupyter-server/workspace/MOSAIC/tests/test_payoff2.py", line 213, in test_out_of_domain_excluded
+    assert a["out_of_domain_cells_excluded"] == 3, a["out_of_domain_cells_excluded"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 6

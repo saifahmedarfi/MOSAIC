@@ -1,0 +1,39 @@
+[2026-11-30 08:09:54] waiting for the running sweep to finish
+[2026-11-30 15:40:20] idle. mol_ga records: 135/135
+[2026-11-30 15:40:20] ANALYSE after mol_ga
+rule verified  sha256 5d915ce6f39bd20b
+cells: 1620 rows  |  analysed ['graph_ga', 'mol_ga']  |  excluded []  |  absent ['augmented_memory', 'genetic_gfn', 'reinvent']
+  missing 405, errored 0
+
+==========================================================================
+VERDICT: THEORY-FAILS
+  C_PAY: sign agreement 0.833 (threshold 0.80), bound violation rate 1.000 (threshold 0.05).
+  declared modal outcome: LADDER-NULL-PERSISTS  -> matched: False
+  note: 405 missing and 0 errored cells, reported in `sweep_status`
+  note: backbones with no records at all: augmented_memory, genetic_gfn, reinvent
+==========================================================================
+wrote Ladder/ladder_analysis.json
+wrote Ladder/ladder_cells.csv
+wrote Ladder/ladder_curves.csv
+wrote Ladder/LADDER_RESULTS.md  (15,647 chars)
+    result = getattr(asarray(obj), method)(*args, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: '<' not supported between instances of 'NoneType' and 'float'
+prospective set at freeze time: ['reinvent']; not-yet-fitted now: ['reinvent']
+
+cells: 16 total | 13 in-domain | 3 out-of-domain excluded
+backbones scored: ['graph_ga'] | absent (no ladder curve): ['reinvent']
+==========================================================================
+VERDICT: PAYOFF-BOUND-HOLDS
+  C_PAY2  violations 0/13 = 0.000 (threshold <= 0.05)  -> pass
+          max admissible net -0.001851; cells with net_lo > 0: 0
+          evidential status: CONFIRMATORY, not a blind prediction
+  C_PAY2_PROSPECTIVE  NOT EVALUATED - reinvent ladder absent
+  C_SIGN2 sign agreement, admissible only: 1.0000 (Study 6, all policies: 0.8333)
+  Study 6's verdict is unchanged: THEORY-FAILS
+==========================================================================
+wrote Ladder/payoff2_analysis.json
+[2026-11-30 15:40:40] START reinvent  (have 0/135, 4 workers)
+rule preregistration_ladder.json  sha256 5d915ce6f39bd20b  verified
+grid: 9 oracles x 1 backbones x 3 settings x 5 seeds = 135 runs
+  0 already complete, 135 to run, 4 workers

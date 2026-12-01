@@ -1,0 +1,144 @@
+\begin{thebibliography}{20}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Agarwal et~al.(2021)Agarwal, Schwarzer, Castro, Courville, and
+  Bellemare]{agarwal2021precipice}
+Agarwal, R., Schwarzer, M., Castro, P.~S., Courville, A., and Bellemare, M.~G.
+\newblock Deep reinforcement learning at the edge of the statistical precipice.
+\newblock In \emph{Advances in Neural Information Processing Systems 34}, 2021.
+
+\bibitem[Bouthillier et~al.(2021)Bouthillier, Delaunay, Bronzi, Trofimov,
+  Nichyporuk, Szeto, Sepah, Raff, Madan, Voleti, Kahou, Michalski, Arbel, Pal,
+  Varoquaux, and Vincent]{bouthillier2021variance}
+Bouthillier, X., Delaunay, P., Bronzi, M., Trofimov, A., Nichyporuk, B., Szeto,
+  J., Sepah, N.~M., Raff, E., Madan, K., Voleti, V., Kahou, S.~E., Michalski,
+  V., Arbel, T., Pal, C., Varoquaux, G., and Vincent, P.
+\newblock Accounting for variance in machine learning benchmarks.
+\newblock In \emph{Proceedings of Machine Learning and Systems}, 2021.
+
+\bibitem[Brown et~al.(2019)Brown, Fiscato, Segler, and
+  Vaucher]{brown2019guacamol}
+Brown, N., Fiscato, M., Segler, M. H.~S., and Vaucher, A.~C.
+\newblock {G}uaca{M}ol: Benchmarking models for de novo molecular design.
+\newblock \emph{Journal of Chemical Information and Modeling}, 59\penalty0
+  (3):\penalty0 1096--1108, 2019.
+
+\bibitem[Dodge et~al.(2019)Dodge, Gururangan, Card, Schwartz, and
+  Smith]{dodge2019showyourwork}
+Dodge, J., Gururangan, S., Card, D., Schwartz, R., and Smith, N.~A.
+\newblock Show your work: Improved reporting of experimental results.
+\newblock In \emph{Proceedings of the 2019 Conference on Empirical Methods in
+  Natural Language Processing}, 2019.
+
+\bibitem[Efron \& Tibshirani(1993)Efron and Tibshirani]{efron1993bootstrap}
+Efron, B. and Tibshirani, R.~J.
+\newblock \emph{An Introduction to the Bootstrap}.
+\newblock Chapman \& Hall, 1993.
+
+\bibitem[Gao et~al.(2022)Gao, Fu, Sun, and Coley]{gao2022pmo}
+Gao, W., Fu, T., Sun, J., and Coley, C.~W.
+\newblock Sample efficiency matters: A benchmark for practical molecular
+  optimization.
+\newblock In \emph{Advances in Neural Information Processing Systems 35,
+  Datasets and Benchmarks Track}, 2022.
+\newblock arXiv:2206.12411.
+
+\bibitem[Guo \& Schwaller(2024)Guo and Schwaller]{guo2024augmentedmemory}
+Guo, J. and Schwaller, P.
+\newblock Augmented memory: Sample-efficient generative molecular design with
+  reinforcement learning.
+\newblock \emph{JACS Au}, 2024.
+\newblock \doi{10.1021/jacsau.4c00066}.
+
+\bibitem[Henderson et~al.(2018)Henderson, Islam, Bachman, Pineau, Precup, and
+  Meger]{henderson2018drlmatters}
+Henderson, P., Islam, R., Bachman, P., Pineau, J., Precup, D., and Meger, D.
+\newblock Deep reinforcement learning that matters.
+\newblock In \emph{Proceedings of the AAAI Conference on Artificial
+  Intelligence}, 2018.
+
+\bibitem[Holm(1979)]{holm1979}
+Holm, S.
+\newblock A simple sequentially rejective multiple test procedure.
+\newblock \emph{Scandinavian Journal of Statistics}, 6\penalty0 (2):\penalty0
+  65--70, 1979.
+
+\bibitem[Huang et~al.(2021)Huang, Fu, Gao, Zhao, Roohani, Leskovec, Coley,
+  Xiao, Sun, and Zitnik]{huang2021tdc}
+Huang, K., Fu, T., Gao, W., Zhao, Y., Roohani, Y., Leskovec, J., Coley, C.~W.,
+  Xiao, C., Sun, J., and Zitnik, M.
+\newblock Therapeutics data commons: Machine learning datasets and tasks for
+  drug discovery and development.
+\newblock In \emph{Advances in Neural Information Processing Systems 34,
+  Datasets and Benchmarks Track}, 2021.
+
+\bibitem[Hurvich \& Tsai(1989)Hurvich and Tsai]{hurvich1989aicc}
+Hurvich, C.~M. and Tsai, C.-L.
+\newblock Regression and time series model selection in small samples.
+\newblock \emph{Biometrika}, 76\penalty0 (2):\penalty0 297--307, 1989.
+
+\bibitem[Irwin et~al.(2012)Irwin, Sterling, Mysinger, Bolstad, and
+  Coleman]{irwin2012zinc}
+Irwin, J.~J., Sterling, T., Mysinger, M.~M., Bolstad, E.~S., and Coleman, R.~G.
+\newblock {ZINC}: A free tool to discover chemistry for biology.
+\newblock \emph{Journal of Chemical Information and Modeling}, 52\penalty0
+  (7):\penalty0 1757--1768, 2012.
+
+\bibitem[Jensen(2019)]{jensen2019graphga}
+Jensen, J.~H.
+\newblock A graph-based genetic algorithm and generative model/{M}onte {C}arlo
+  tree search for the exploration of chemical space.
+\newblock \emph{Chemical Science}, 10\penalty0 (12):\penalty0 3567--3572, 2019.
+\newblock \doi{10.1039/C8SC05372C}.
+
+\bibitem[Kim et~al.(2024)Kim, Kim, Choi, and Park]{kim2024geneticgfn}
+Kim, H., Kim, M., Choi, S., and Park, J.
+\newblock Genetic-guided {GF}low{N}ets for sample efficient molecular
+  optimization.
+\newblock In \emph{Advances in Neural Information Processing Systems 37}, 2024.
+
+\bibitem[Landrum(2026)]{rdkit}
+Landrum, G.
+\newblock {RDK}it: Open-source cheminformatics.
+\newblock \url{https://www.rdkit.org}, 2026.
+\newblock Version 2026.09.2 used in this work.
+
+\bibitem[Nosek et~al.(2018)Nosek, Ebersole, DeHaven, and
+  Mellor]{nosek2018prereg}
+Nosek, B.~A., Ebersole, C.~R., DeHaven, A.~C., and Mellor, D.~T.
+\newblock The preregistration revolution.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 115\penalty0
+  (11):\penalty0 2600--2606, 2018.
+
+\bibitem[Olivecrona et~al.(2017)Olivecrona, Blaschke, Engkvist, and
+  Chen]{olivecrona2017reinvent}
+Olivecrona, M., Blaschke, T., Engkvist, O., and Chen, H.
+\newblock Molecular de-novo design through deep reinforcement learning.
+\newblock \emph{Journal of Cheminformatics}, 9:\penalty0 48, 2017.
+\newblock \doi{10.1186/s13321-017-0235-x}.
+
+\bibitem[Simmons et~al.(2011)Simmons, Nelson, and
+  Simonsohn]{simmons2011falsepositive}
+Simmons, J.~P., Nelson, L.~D., and Simonsohn, U.
+\newblock False-positive psychology: Undisclosed flexibility in data collection
+  and analysis allows presenting anything as significant.
+\newblock \emph{Psychological Science}, 22\penalty0 (11):\penalty0 1359--1366,
+  2011.
+
+\bibitem[Thomas et~al.(2022)Thomas, Bender, and
+  de~Graaf]{thomas2022reevaluating}
+Thomas, M., Bender, A., and de~Graaf, C.
+\newblock Re-evaluating sample efficiency in de novo molecule generation.
+\newblock \emph{arXiv preprint arXiv:2212.01385}, 2022.
+
+\bibitem[Tripp \& Hern{\'a}ndez-Lobato(2023)Tripp and
+  Hern{\'a}ndez-Lobato]{tripp2023molga}
+Tripp, A. and Hern{\'a}ndez-Lobato, J.~M.
+\newblock Genetic algorithms are strong baselines for molecule generation.
+\newblock \emph{arXiv preprint arXiv:2310.09267}, 2023.
+
+\end{thebibliography}

@@ -1,0 +1,254 @@
+rule verified  sha256 5d915ce6f39bd20b
+==========================================================================
+PREFLIGHT
+==========================================================================
+  GPU          NVIDIA GeForce RTX 2080 Ti  10812 MiB
+  GPU          NVIDIA GeForce RTX 2080 Ti  10822 MiB
+  CUDA         13.2
+  RAM          31,877 MiB total, 13,315 MiB available
+  workers      4
+  need (floor) 2,600 MiB  (4 x 650 MiB observed RSS, a FLOOR not a bound)
+  verdict      OK
+==========================================================================
+
+ESTIMATE - read the caveat, this is NOT a measurement
+--------------------------------------------------------------------------
+  augmented_memory    304.7 s/run at 1,000 calls (MEASURED, Phase 2)
+                       3047 s/run at 10,000 if LINEAR ->  28.6 h for 135 runs at 4 workers
+
+  Why linear may be optimistic: graph_ga needed 44x the wall-clock for a
+  10x budget increase, because a converged population re-proposes molecules
+  it has already scored. A language model samples fresh each step, so it
+  should scale closer to linear - but this has never been measured, and
+  `yield_rate` in the records is what will settle it.
+
+  On a GPU the prior network dominates and these numbers should
+  improve substantially. Run --limit 1 and read `elapsed_s` before
+  committing to the full sweep.
+--------------------------------------------------------------------------
+
+134 cells to run, 1 already complete, budget 10000, 4 workers
+[1/134] amlodipine_mpo       augmented_memory  explore_low  s1    283.2s  auc 0.6189   ETA  10.5 h
+[2/134] amlodipine_mpo       augmented_memory  explore_low  s2    288.6s  auc 0.6226   ETA   5.3 h
+[3/134] amlodipine_mpo       augmented_memory  explore_low  s4    296.2s  auc 0.6161   ETA   3.6 h
+[4/134] amlodipine_mpo       augmented_memory  explore_low  s3    324.2s  auc 0.6196   ETA   2.9 h
+[5/134] amlodipine_mpo       augmented_memory  explore_mid  s1    283.7s  auc 0.6293   ETA   4.1 h
+[6/134] amlodipine_mpo       augmented_memory  explore_mid  s0    291.4s  auc 0.6261   ETA   3.4 h
+[7/134] amlodipine_mpo       augmented_memory  explore_mid  s2    281.3s  auc 0.6168   ETA   2.9 h
+[8/134] amlodipine_mpo       augmented_memory  explore_mid  s3    282.9s  auc 0.6144   ETA   2.7 h
+[9/134] amlodipine_mpo       augmented_memory  explore_high s0    197.2s  auc 0.5918   ETA   3.0 h
+[10/134] amlodipine_mpo       augmented_memory  explore_high s1    200.5s  auc 0.5805   ETA   2.7 h
+[11/134] amlodipine_mpo       augmented_memory  explore_high s2    200.8s  auc 0.6086   ETA   2.5 h
+[12/134] amlodipine_mpo       augmented_memory  explore_mid  s4    290.1s  auc 0.6450   ETA   2.4 h
+[13/134] amlodipine_mpo       augmented_memory  explore_high s3    210.2s  auc 0.5836   ETA   2.5 h
+[14/134] amlodipine_mpo       augmented_memory  explore_high s4    209.4s  auc 0.5996   ETA   2.4 h
+[15/134] fexofenadine_mpo     augmented_memory  explore_low  s0    368.2s  auc 0.8529   ETA   2.6 h
+[16/134] fexofenadine_mpo     augmented_memory  explore_low  s1    369.2s  auc 0.8619   ETA   2.5 h
+[17/134] fexofenadine_mpo     augmented_memory  explore_low  s2    343.0s  auc 0.8498   ETA   2.5 h
+[18/134] fexofenadine_mpo     augmented_memory  explore_low  s3    355.3s  auc 0.8556   ETA   2.4 h
+[19/134] fexofenadine_mpo     augmented_memory  explore_low  s4    373.5s  auc 0.8777   ETA   2.6 h
+[20/134] fexofenadine_mpo     augmented_memory  explore_mid  s0    368.5s  auc 0.8688   ETA   2.5 h
+[21/134] fexofenadine_mpo     augmented_memory  explore_mid  s2    337.7s  auc 0.8631   ETA   2.5 h
+[22/134] fexofenadine_mpo     augmented_memory  explore_mid  s1    358.1s  auc 0.8549   ETA   2.4 h
+[23/134] fexofenadine_mpo     augmented_memory  explore_mid  s3    361.1s  auc 0.8573   ETA   2.6 h
+[24/134] fexofenadine_mpo     augmented_memory  explore_high s0    279.0s  auc 0.8282   ETA   2.5 h
+[25/134] fexofenadine_mpo     augmented_memory  explore_mid  s4    366.0s  auc 0.8532   ETA   2.4 h
+[26/134] fexofenadine_mpo     augmented_memory  explore_high s1    283.2s  auc 0.8078   ETA   2.3 h
+[27/134] fexofenadine_mpo     augmented_memory  explore_high s2    264.5s  auc 0.8272   ETA   2.4 h
+[28/134] median1              augmented_memory  explore_low  s0    234.8s  auc 0.3534   ETA   2.3 h
+[29/134] fexofenadine_mpo     augmented_memory  explore_high s3    290.2s  auc 0.8076   ETA   2.3 h
+[30/134] fexofenadine_mpo     augmented_memory  explore_high s4    296.7s  auc 0.8042   ETA   2.2 h
+[31/134] median1              augmented_memory  explore_low  s1    295.9s  auc 0.3504   ETA   2.3 h
+[32/134] median1              augmented_memory  explore_low  s2    277.7s  auc 0.3594   ETA   2.2 h
+[33/134] median1              augmented_memory  explore_low  s4    286.1s  auc 0.3453   ETA   2.2 h
+[34/134] median1              augmented_memory  explore_low  s3    323.7s  auc 0.3522   ETA   2.1 h
+[35/134] median1              augmented_memory  explore_mid  s1    232.0s  auc 0.3452   ETA   2.1 h
+[36/134] median1              augmented_memory  explore_mid  s0    262.6s  auc 0.3522   ETA   2.1 h
+[37/134] median1              augmented_memory  explore_mid  s3    265.3s  auc 0.3529   ETA   2.1 h
+[38/134] median1              augmented_memory  explore_high s0    119.9s  auc 0.3379   ETA   2.0 h
+[39/134] median1              augmented_memory  explore_mid  s2    398.8s  auc 0.3518   ETA   2.0 h
+[40/134] median1              augmented_memory  explore_high s1    122.2s  auc 0.3364   ETA   1.9 h
+[41/134] median1              augmented_memory  explore_high s2    120.1s  auc 0.3197   ETA   1.9 h
+[42/134] median1              augmented_memory  explore_mid  s4    350.7s  auc 0.3547   ETA   1.9 h
+[43/134] median1              augmented_memory  explore_high s3    119.2s  auc 0.3300   ETA   1.8 h
+[44/134] median1              augmented_memory  explore_high s4    120.5s  auc 0.2981   ETA   1.8 h
+[45/134] median2              augmented_memory  explore_low  s1   1072.7s  auc 0.2999   ETA   2.3 h
+[46/134] median2              augmented_memory  explore_low  s0   1164.3s  auc 0.2959   ETA   2.2 h
+[47/134] median2              augmented_memory  explore_low  s3   1334.9s  auc 0.2937   ETA   2.3 h
+[48/134] median2              augmented_memory  explore_mid  s0    672.1s  auc 0.2990   ETA   2.4 h
+[49/134] median2              augmented_memory  explore_mid  s1    702.4s  auc 0.2929   ETA   2.5 h
+[50/134] median2              augmented_memory  explore_low  s4   1200.3s  auc 0.2993   ETA   2.5 h
+[51/134] median2              augmented_memory  explore_mid  s2    678.9s  auc 0.2952   ETA   2.5 h
+[52/134] median2              augmented_memory  explore_high s0    218.8s  auc 0.2434   ETA   2.5 h
+[53/134] median2              augmented_memory  explore_high s1    220.4s  auc 0.2523   ETA   2.5 h
+[54/134] median2              augmented_memory  explore_mid  s3    885.5s  auc 0.2931   ETA   2.5 h
+[55/134] median2              augmented_memory  explore_high s2    209.3s  auc 0.2509   ETA   2.4 h
+[56/134] median2              augmented_memory  explore_mid  s4    819.2s  auc 0.2918   ETA   2.4 h
+[57/134] median2              augmented_memory  explore_high s3    214.2s  auc 0.2417   ETA   2.3 h
+[58/134] median2              augmented_memory  explore_high s4    216.3s  auc 0.2508   ETA   2.3 h
+[59/134] osimertinib_mpo      augmented_memory  explore_low  s1    337.9s  auc 0.8333   ETA   2.3 h
+[60/134] osimertinib_mpo      augmented_memory  explore_low  s0    420.5s  auc 0.8382   ETA   2.3 h
+[61/134] osimertinib_mpo      augmented_memory  explore_low  s2    424.5s  auc 0.8473   ETA   2.3 h
+[62/134] osimertinib_mpo      augmented_memory  explore_low  s3    380.3s  auc 0.8468   ETA   2.2 h
+[63/134] osimertinib_mpo      augmented_memory  explore_low  s4    384.7s  auc 0.8408   ETA   2.2 h
+[64/134] osimertinib_mpo      augmented_memory  explore_mid  s0    371.4s  auc 0.8412   ETA   2.2 h
+[65/134] osimertinib_mpo      augmented_memory  explore_mid  s1    333.4s  auc 0.8416   ETA   2.1 h
+[66/134] osimertinib_mpo      augmented_memory  explore_mid  s2    376.1s  auc 0.8439   ETA   2.1 h
+[67/134] median2              augmented_memory  explore_low  s2   4375.1s  auc 0.2925   ETA   2.1 h
+[68/134] osimertinib_mpo      augmented_memory  explore_mid  s3    411.0s  auc 0.8413   ETA   2.0 h
+[69/134] osimertinib_mpo      augmented_memory  explore_high s0    286.9s  auc 0.8393   ETA   2.0 h
+[70/134] osimertinib_mpo      augmented_memory  explore_mid  s4    383.3s  auc 0.8430   ETA   1.9 h
+[71/134] osimertinib_mpo      augmented_memory  explore_high s1    284.9s  auc 0.8369   ETA   1.9 h
+[72/134] osimertinib_mpo      augmented_memory  explore_high s2    276.4s  auc 0.8323   ETA   1.9 h
+[73/134] osimertinib_mpo      augmented_memory  explore_high s3    277.8s  auc 0.8361   ETA   1.8 h
+[74/134] osimertinib_mpo      augmented_memory  explore_high s4    266.5s  auc 0.8345   ETA   1.8 h
+[75/134] perindopril_mpo      augmented_memory  explore_low  s0    349.1s  auc 0.5709   ETA   1.8 h
+[76/134] perindopril_mpo      augmented_memory  explore_low  s1    337.3s  auc 0.5593   ETA   1.7 h
+[77/134] perindopril_mpo      augmented_memory  explore_low  s2    339.5s  auc 0.5679   ETA   1.7 h
+[78/134] perindopril_mpo      augmented_memory  explore_low  s3    347.3s  auc 0.5766   ETA   1.6 h
+[79/134] perindopril_mpo      augmented_memory  explore_low  s4    355.8s  auc 0.5384   ETA   1.6 h
+[80/134] perindopril_mpo      augmented_memory  explore_mid  s0    332.9s  auc 0.5517   ETA   1.6 h
+[81/134] perindopril_mpo      augmented_memory  explore_mid  s1    346.0s  auc 0.5499   ETA   1.6 h
+[82/134] perindopril_mpo      augmented_memory  explore_mid  s2    343.5s  auc 0.5468   ETA   1.5 h
+[83/134] perindopril_mpo      augmented_memory  explore_mid  s3    359.3s  auc 0.5579   ETA   1.5 h
+[84/134] perindopril_mpo      augmented_memory  explore_high s0    215.7s  auc 0.4878   ETA   1.5 h
+[85/134] perindopril_mpo      augmented_memory  explore_high s1    208.0s  auc 0.4932   ETA   1.4 h
+[86/134] perindopril_mpo      augmented_memory  explore_mid  s4    341.0s  auc 0.5502   ETA   1.4 h
+[87/134] perindopril_mpo      augmented_memory  explore_high s2    215.4s  auc 0.5052   ETA   1.4 h
+[88/134] perindopril_mpo      augmented_memory  explore_high s3    214.7s  auc 0.5007   ETA   1.3 h
+[89/134] perindopril_mpo      augmented_memory  explore_high s4    215.0s  auc 0.4907   ETA   1.3 h
+[90/134] ranolazine_mpo       augmented_memory  explore_low  s0    588.3s  auc 0.8027   ETA   1.3 h
+[91/134] ranolazine_mpo       augmented_memory  explore_low  s1    470.6s  auc 0.8059   ETA   1.2 h
+[92/134] ranolazine_mpo       augmented_memory  explore_low  s3    482.1s  auc 0.8132   ETA   1.2 h
+[93/134] ranolazine_mpo       augmented_memory  explore_low  s2    499.9s  auc 0.8069   ETA   1.2 h
+[94/134] ranolazine_mpo       augmented_memory  explore_low  s4    508.7s  auc 0.7958   ETA   1.2 h
+[95/134] ranolazine_mpo       augmented_memory  explore_mid  s2    441.1s  auc 0.7933   ETA   1.1 h
+[96/134] ranolazine_mpo       augmented_memory  explore_mid  s0    498.8s  auc 0.7991   ETA   1.1 h
+[97/134] ranolazine_mpo       augmented_memory  explore_mid  s1    483.9s  auc 0.7976   ETA   1.1 h
+[98/134] ranolazine_mpo       augmented_memory  explore_high s1    321.7s  auc 0.7626   ETA   1.1 h
+[99/134] ranolazine_mpo       augmented_memory  explore_high s0    345.3s  auc 0.7549   ETA   1.0 h
+[100/134] ranolazine_mpo       augmented_memory  explore_mid  s3    453.8s  auc 0.8006   ETA   1.0 h
+[101/134] ranolazine_mpo       augmented_memory  explore_mid  s4    464.7s  auc 0.8000   ETA   0.9 h
+[102/134] ranolazine_mpo       augmented_memory  explore_high s3    305.1s  auc 0.7651   ETA   0.9 h
+[103/134] ranolazine_mpo       augmented_memory  explore_high s2    312.4s  auc 0.7494   ETA   0.9 h
+[104/134] ranolazine_mpo       augmented_memory  explore_high s4    293.2s  auc 0.7667   ETA   0.9 h
+[105/134] sitagliptin_mpo      augmented_memory  explore_low  s2    231.3s  auc 0.5761   ETA   0.8 h
+[106/134] sitagliptin_mpo      augmented_memory  explore_low  s1    435.5s  auc 0.4898   ETA   0.8 h
+[107/134] sitagliptin_mpo      augmented_memory  explore_low  s4    254.9s  auc 0.4599   ETA   0.8 h
+[108/134] sitagliptin_mpo      augmented_memory  explore_mid  s0    262.7s  auc 0.4245   ETA   0.8 h
+[109/134] sitagliptin_mpo      augmented_memory  explore_low  s3    641.5s  auc 0.5593   ETA   0.7 h
+[110/134] sitagliptin_mpo      augmented_memory  explore_mid  s1    264.2s  auc 0.5045   ETA   0.7 h
+[111/134] sitagliptin_mpo      augmented_memory  explore_mid  s3    202.9s  auc 0.5326   ETA   0.7 h
+[112/134] sitagliptin_mpo      augmented_memory  explore_mid  s2    231.4s  auc 0.5585   ETA   0.6 h
+[113/134] sitagliptin_mpo      augmented_memory  explore_mid  s4    253.0s  auc 0.4978   ETA   0.6 h
+[114/134] sitagliptin_mpo      augmented_memory  explore_high s0    162.1s  auc 0.3929   ETA   0.6 h
+[115/134] sitagliptin_mpo      augmented_memory  explore_high s1    166.5s  auc 0.4436   ETA   0.5 h
+[116/134] sitagliptin_mpo      augmented_memory  explore_low  s0   1308.3s  auc 0.5754   ETA   0.5 h
+[117/134] sitagliptin_mpo      augmented_memory  explore_high s2    153.5s  auc 0.3875   ETA   0.5 h
+[118/134] sitagliptin_mpo      augmented_memory  explore_high s3    181.5s  auc 0.4064   ETA   0.4 h
+[119/134] sitagliptin_mpo      augmented_memory  explore_high s4    176.8s  auc 0.3602   ETA   0.4 h
+[120/134] zaleplon_mpo         augmented_memory  explore_low  s0    217.1s  auc 0.5253   ETA   0.4 h
+[121/134] zaleplon_mpo         augmented_memory  explore_low  s1    212.3s  auc 0.5160   ETA   0.4 h
+[122/134] zaleplon_mpo         augmented_memory  explore_low  s2    245.2s  auc 0.5395   ETA   0.3 h
+[123/134] zaleplon_mpo         augmented_memory  explore_low  s3    263.8s  auc 0.5304   ETA   0.3 h
+[124/134] zaleplon_mpo         augmented_memory  explore_low  s4    227.1s  auc 0.5350   ETA   0.3 h
+[125/134] zaleplon_mpo         augmented_memory  explore_mid  s0    217.9s  auc 0.5107   ETA   0.2 h
+[126/134] zaleplon_mpo         augmented_memory  explore_mid  s1    198.8s  auc 0.5133   ETA   0.2 h
+[127/134] zaleplon_mpo         augmented_memory  explore_mid  s2    206.3s  auc 0.5070   ETA   0.2 h
+[128/134] zaleplon_mpo         augmented_memory  explore_mid  s3    220.3s  auc 0.5334   ETA   0.2 h
+[129/134] zaleplon_mpo         augmented_memory  explore_mid  s4    196.5s  auc 0.5214   ETA   0.1 h
+[130/134] zaleplon_mpo         augmented_memory  explore_high s0    183.6s  auc 0.5129   ETA   0.1 h
+[131/134] zaleplon_mpo         augmented_memory  explore_high s1    164.4s  auc 0.5028   ETA   0.1 h
+[132/134] zaleplon_mpo         augmented_memory  explore_high s2    166.7s  auc 0.5100   ETA   0.1 h
+[133/134] zaleplon_mpo         augmented_memory  explore_high s3    167.9s  auc 0.4940   ETA   0.0 h
+[134/134] zaleplon_mpo         augmented_memory  explore_high s4     99.3s  auc 0.5013   ETA   0.0 h
+Pre-registration verified unchanged.
+  sha256 = fca4982097668bd980197cf9f067c474d500434357331975b0d93c82a0ee329c
+
+8 oracles across 4 clusters:
+  similarity   albuterol_similarity, celecoxib_rediscovery
+  isomer       isomers_c7h8n2o2, isomers_c9h10n2o2pf2cl
+  mpo          sitagliptin_mpo, ranolazine_mpo
+  bioactivity  drd2, jnk3
+python  3.11.18   (Linux 7.0.0-43-generic)
+torch   2.15.0+cu132
+rdkit   2026.09.2
+numpy   1.26.4
+CPU cores : 24
+GPU 0     : NVIDIA GeForce RTX 2080 Ti  10.56 GB  (sm_75)
+GPU 1     : NVIDIA GeForce RTX 2080 Ti  10.57 GB  (sm_75)
+seeded
+using existing clone at /home/galib/.jupyter-server/workspace/MOSAIC/vendor/mol_opt
+  Prior.ckpt       16305.9 KB  sha256=6fa349413b1ab701...
+  Voc                  0.2 KB  sha256=dd2f2bcc04fd328d...
+  crossover.py         5.5 KB  sha256=a44cfae2da47fe1e...
+  mutate.py            4.2 KB  sha256=4515e8596d603ffc...
+prior loaded: 4,173,239 parameters (15.9 MB fp32) on cuda
+ZINC pool: 20000 molecules
+  e.g. N#Cc1cccc(Oc2ccccc2)c1
+exploration ladder orderings verified
+
+reinvent:
+  explore_low    sigma=  1000
+  explore_mid    sigma=   500
+  explore_high   sigma=   128
+augmented_memory:
+  explore_low    sigma=  1000
+  explore_mid    sigma=   500
+  explore_high   sigma=   128
+graph_ga:
+  explore_low    mut_rate=0.001 
+  explore_mid    mut_rate=0.01  
+  explore_high   mut_rate=0.05  
+Phase-0 sweep: 216 runs  (0 already complete, 216 to go)
+  8 oracles x 3 backbones x 3 settings x 3 seeds
+CPU allows 22, VRAM (21 GB) allows 13 -> VRAM-bound at 13
+Pre-registration verified unchanged.
+  sha256 = fca4982097668bd980197cf9f067c474d500434357331975b0d93c82a0ee329c
+
+8 oracles across 4 clusters:
+  similarity   albuterol_similarity, celecoxib_rediscovery
+  isomer       isomers_c7h8n2o2, isomers_c9h10n2o2pf2cl
+  mpo          sitagliptin_mpo, ranolazine_mpo
+  bioactivity  drd2, jnk3
+python  3.11.18   (Linux 7.0.0-43-generic)
+torch   2.15.0+cu132
+rdkit   2026.09.2
+numpy   1.26.4
+CPU cores : 24
+GPU 0     : NVIDIA GeForce RTX 2080 Ti  10.56 GB  (sm_75)
+GPU 1     : NVIDIA GeForce RTX 2080 Ti  10.57 GB  (sm_75)
+seeded
+using existing clone at /home/galib/.jupyter-server/workspace/MOSAIC/vendor/mol_opt
+  Prior.ckpt       16305.9 KB  sha256=6fa349413b1ab701...
+  Voc                  0.2 KB  sha256=dd2f2bcc04fd328d...
+  crossover.py         5.5 KB  sha256=a44cfae2da47fe1e...
+  mutate.py            4.2 KB  sha256=4515e8596d603ffc...
+prior loaded: 4,173,239 parameters (15.9 MB fp32) on cuda
+ZINC pool: 20000 molecules
+  e.g. N#Cc1cccc(Oc2ccccc2)c1
+exploration ladder orderings verified
+
+reinvent:
+  explore_low    sigma=  1000
+  explore_mid    sigma=   500
+  explore_high   sigma=   128
+augmented_memory:
+  explore_low    sigma=  1000
+  explore_mid    sigma=   500
+  explore_high   sigma=   128
+graph_ga:
+  explore_low    mut_rate=0.001 
+  explore_mid    mut_rate=0.01  
+  explore_high   mut_rate=0.05  
+Phase-0 sweep: 216 runs  (0 already complete, 216 to go)
+  8 oracles x 3 backbones x 3 settings x 3 seeds
+CPU allows 22, VRAM (21 GB) allows 13 -> VRAM-bound at 13
+
+134 ok, 0 error in 210.2 min
+
+Records are in /home/galib/.jupyter-server/workspace/MOSAIC/Ladder/runs. Copy them back into Ladder/runs/ and re-run:
+  python Ladder/analyze_ladder.py
+  python Ladder/ladder_report.py
+  python Ladder/make_figure.py
+  python Ladder/analyze_payoff2.py   # reinvent makes C_PAY2_PROSPECTIVE evaluable

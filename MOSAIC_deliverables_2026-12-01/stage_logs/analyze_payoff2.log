@@ -1,0 +1,16 @@
+rule preregistration_payoff2.json  sha256 2e3e491dfc4c56f6  verified
+admissibility verified  admissible=['bandit_etc', 'cluster_tag', 'gini_monotone', 'knn1', 'tree2']  inadmissible=['oracle_best']
+prospective set at freeze time: ['reinvent']; not-yet-fitted now: []
+
+cells: 32 total | 26 in-domain | 6 out-of-domain excluded
+backbones scored: ['graph_ga', 'reinvent'] | absent (no ladder curve): []
+==========================================================================
+VERDICT: PAYOFF-BOUND-FAILS
+  C_PAY2  violations 2/26 = 0.077 (threshold <= 0.05)  -> FAIL
+          max admissible net +0.003475; cells with net_lo > 0: 0
+          evidential status: CONFIRMATORY, not a blind prediction
+  C_PAY2_PROSPECTIVE  0.154
+  C_SIGN2 sign agreement, admissible only: 0.8846 (Study 6, all policies: 0.8333)
+  Study 6's verdict is unchanged: THEORY-FAILS
+==========================================================================
+wrote Ladder/payoff2_analysis.json

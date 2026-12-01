@@ -1,0 +1,571 @@
+{
+  "reference_point": {
+    "budget": 1000,
+    "probe_calls": 300
+  },
+  "backbones": {
+    "graph_ga": {
+      "knn1": {
+        "auc": 0.44844898815864875,
+        "delta_vs_fixed_best": 0.0008763903270530039,
+        "net": -0.054611827455277505,
+        "ci": [
+          -0.06357554861426867,
+          -0.04658673760273729
+        ],
+        "ci_excludes_zero": false,
+        "needs_probe": true,
+        "hits": 3,
+        "p_raw": 1.0,
+        "p_holm": 1.0
+      },
+      "tree2": {
+        "auc": 0.44954391439261043,
+        "delta_vs_fixed_best": 0.0019713165610146625,
+        "net": -0.053516901221315846,
+        "ci": [
+          -0.060447064839894406,
+          -0.04658673760273729
+        ],
+        "ci_excludes_zero": false,
+        "needs_probe": true,
+        "hits": 3,
+        "p_raw": 1.0,
+        "p_holm": 1.0
+      },
+      "gini_monotone": {
+        "auc": 0.4423713275680896,
+        "delta_vs_fixed_best": -0.005201270263506124,
+        "net": -0.06068948804583663,
+        "ci": [
+          -0.06954400500453829,
+          -0.05317332463414961
+        ],
+        "ci_excludes_zero": false,
+        "needs_probe": true,
+        "hits": 1,
+        "p_raw": 1.0,
+        "p_holm": 1.0
+      },
+      "cluster_tag": {
+        "auc": 0.4523798935989277,
+        "delta_vs_fixed_best": 0.004807295767331993,
+        "net": -0.05068092201499851,
+        "ci": [
+          -0.05488213726085458,
+          -0.0454452934660959
+        ],
+        "ci_excludes_zero": false,
+        "needs_probe": true,
+        "hits": 4,
+        "p_raw": 1.0,
+        "p_holm": 1.0
+      },
+      "fixed_best": {
+        "auc": 0.44757259783159575,
+        "delta_vs_fixed_best": 0.0,
+        "net": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "ci_excludes_zero": false,
+        "needs_probe": false,
+        "hits": 0
+      },
+      "bandit_etc": {
+        "auc": 0.456414285175369,
+        "delta_vs_fixed_best": 0.008841687343773216,
+        "net": -0.04664653043855729,
+        "ci": [
+          -0.05159926451339322,
+          -0.04095860901615179
+        ],
+        "ci_excludes_zero": false,
+        "needs_probe": true,
+        "hits": 6
+      },
+      "random": {
+        "auc": 0.4486236249664297,
+        "delta_vs_fixed_best": 0.0010510271348339421,
+        "net": 0.0010510271348339421,
+        "ci": [
+          -0.00202354140420051,
+          0.004281370921288597
+        ],
+        "ci_excludes_zero": false,
+        "needs_probe": false,
+        "hits": null
+      },
+      "fixed_low": {
+        "auc": 0.4433844929392701,
+        "delta_vs_fixed_best": -0.004188104892325659,
+        "net": -0.004188104892325659,
+        "ci": [
+          -0.015126117357669732,
+          0.006473568299108945
+        ],
+        "ci_excludes_zero": false,
+        "needs_probe": false,
+        "hits": null
+      },
+      "fixed_mid": {
+        "auc": 0.4513906137469273,
+        "delta_vs_fixed_best": 0.0038180159153315373,
+        "net": 0.0038180159153315373,
+        "ci": [
+          0.0009442499999999937,
+          0.00653865975704614
+        ],
+        "ci_excludes_zero": true,
+        "needs_probe": false,
+        "hits": null
+      },
+      "fixed_high": {
+        "auc": 0.4510957682130917,
+        "delta_vs_fixed_best": 0.0035231703814959936,
+        "net": 0.0035231703814959936,
+        "ci": [
+          -0.0002878832887984045,
+          0.00971856338817205
+        ],
+        "ci_excludes_zero": false,
+        "needs_probe": false,
+        "hits": null
+      },
+      "oracle_best": {
+        "auc": 0.4578157390774278,
+        "delta_vs_fixed_best": 0.010243141245832001,
+        "net": 0.010243141245832001,
+        "ci": [
+          0.005445887010584197,
+          0.015583964886818359
+        ],
+        "ci_excludes_zero": true,
+        "needs_probe": false,
+        "hits": null
+      },
+      "_probe_cost": {
+        "value": 0.055488217782330505,
+        "exact": true
+      },
+      "_ceiling_gap": 0.010243141245832001
+    },
+    "reinvent": {
+      "knn1": {
+        "auc": 0.41479507709579644,
+        "delta_vs_fixed_best": 0.006317229662490369,
+        "net": -0.06151025383840824,
+        "ci": [
+          -0.06815312434962541,
+          -0.05289705415492612
+        ],
+        "ci_excludes_zero": false,
+        "needs_probe": true,
+        "hits": 6,
+        "p_raw": 1.0,
+        "p_holm": 1.0
+      },
+      "tree2": {
+        "auc": 0.3959133016698026,
+        "delta_vs_fixed_best": -0.0125645457635035,
+        "net": -0.08039202926440212,
+        "ci": [
+          -0.11364585920180104,
+          -0.05953992466614329
+        ],
+        "ci_excludes_zero": false,
+        "needs_probe": true,
+        "hits": 4,
+        "p_raw": 1.0,
+        "p_holm": 1.0
+      },
+      "gini_monotone": {
+        "auc": 0.41447924824211635,
+        "delta_vs_fixed_best": 0.006001400808810248,
+        "net": -0.06182608269208836,
+        "ci": [
+          -0.069050607131955,
+          -0.05359422120663774
+        ],
+        "ci_excludes_zero": false,
+        "needs_probe": true,
+        "hits": 4,
+        "p_raw": 1.0,
+        "p_holm": 1.0
+      },
+      "cluster_tag": {
+        "auc": 0.38939880921535297,
+        "delta_vs_fixed_best": -0.019079038217953117,
+        "net": -0.08690652171885173,
+        "ci": [
+          -0.11734355856987774,
+          -0.06799030392526201
+        ],
+        "ci_excludes_zero": false,
+        "needs_probe": true,
+        "hits": 2,
+        "p_raw": 1.0,
+        "p_holm": 1.0
+      },
+      "fixed_best": {
+        "auc": 0.40847784743330606,
+        "delta_vs_fixed_best": 0.0,
+        "net": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "ci_excludes_zero": false,
+        "needs_probe": false,
+        "hits": 5
+      },
+      "bandit_etc": {
+        "auc": 0.4111459956129049,
+        "delta_vs_fixed_best": 0.0026681481795988136,
+        "net": -0.0651593353212998,
+        "ci": [
+          -0.0791703897165216,
+          -0.052894668273479335
+        ],
+        "ci_excludes_zero": false,
+        "needs_probe": true,
+        "hits": 5
+      },
+      "random": {
+        "auc": 0.3937440991966542,
+        "delta_vs_fixed_best": -0.014733748236651877,
+        "net": -0.014733748236651877,
+        "ci": [
+          -0.03551570731292446,
+          0.0029692829811521493
+        ],
+        "ci_excludes_zero": false,
+        "needs_probe": false,
+        "hits": null
+      },
+      "fixed_low": {
+        "auc": 0.38998224591947594,
+        "delta_vs_fixed_best": -0.018495601513830107,
+        "net": -0.018495601513830107,
+        "ci": [
+          -0.055947178847944035,
+          0.005564573745243922
+        ],
+        "ci_excludes_zero": false,
+        "needs_probe": false,
+        "hits": null
+      },
+      "fixed_mid": {
+        "auc": 0.40847784743330606,
+        "delta_vs_fixed_best": 0.0,
+        "net": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "ci_excludes_zero": false,
+        "needs_probe": false,
+        "hits": null
+      },
+      "fixed_high": {
+        "auc": 0.3827722042371806,
+        "delta_vs_fixed_best": -0.02570564319612552,
+        "net": -0.02570564319612552,
+        "ci": [
+          -0.06290864335069786,
+          0.006872781505232871
+        ],
+        "ci_excludes_zero": false,
+        "needs_probe": false,
+        "hits": null
+      },
+      "oracle_best": {
+        "auc": 0.4167625832762365,
+        "delta_vs_fixed_best": 0.008284735842930387,
+        "net": 0.008284735842930387,
+        "ci": [
+          0.0018046857560766183,
+          0.016623357174188398
+        ],
+        "ci_excludes_zero": true,
+        "needs_probe": false,
+        "hits": null
+      },
+      "_probe_cost": {
+        "value": 0.06782748350089861,
+        "exact": true
+      },
+      "_ceiling_gap": 0.008284735842930387
+    }
+  },
+  "per_oracle": {
+    "graph_ga": [
+      {
+        "oracle": "albuterol_similarity",
+        "cluster": "similarity",
+        "oracle_best": 0.459056136,
+        "_truth": "explore_low",
+        "knn1": 0.459056136,
+        "tree2": 0.459056136,
+        "gini_monotone": 0.4433355373,
+        "cluster_tag": 0.459056136,
+        "fixed_best": 0.4433355373,
+        "bandit_etc": 0.4505756944,
+        "fixed_low": 0.459056136,
+        "fixed_mid": 0.4505756944,
+        "fixed_high": 0.4433355373,
+        "random": 0.4509891226
+      },
+      {
+        "oracle": "celecoxib_rediscovery",
+        "cluster": "similarity",
+        "oracle_best": 0.3218466735,
+        "_truth": "explore_low",
+        "knn1": 0.3218466735,
+        "tree2": 0.3218466735,
+        "gini_monotone": 0.3197496651,
+        "cluster_tag": 0.3218466735,
+        "fixed_best": 0.3169980293,
+        "bandit_etc": 0.3218466735,
+        "fixed_low": 0.3218466735,
+        "fixed_mid": 0.3169980293,
+        "fixed_high": 0.3197496651,
+        "random": 0.319531456
+      },
+      {
+        "oracle": "drd2",
+        "cluster": "bioactivity",
+        "oracle_best": 0.6516085379,
+        "_truth": "explore_low",
+        "knn1": 0.6511804146,
+        "tree2": 0.6511804146,
+        "gini_monotone": 0.6511804146,
+        "cluster_tag": 0.6516085379,
+        "fixed_best": 0.6511804146,
+        "bandit_etc": 0.6488773483,
+        "fixed_low": 0.6516085379,
+        "fixed_mid": 0.6511804146,
+        "fixed_high": 0.6488773483,
+        "random": 0.6505554336
+      },
+      {
+        "oracle": "isomers_c7h8n2o2",
+        "cluster": "isomer",
+        "oracle_best": 0.7085939541,
+        "_truth": "explore_high",
+        "knn1": 0.6602638527,
+        "tree2": 0.6849639153,
+        "gini_monotone": 0.6602638527,
+        "cluster_tag": 0.6849639153,
+        "fixed_best": 0.6849639153,
+        "bandit_etc": 0.7085939541,
+        "fixed_low": 0.6602638527,
+        "fixed_mid": 0.6849639153,
+        "fixed_high": 0.7085939541,
+        "random": 0.6846072407
+      },
+      {
+        "oracle": "isomers_c9h10n2o2pf2cl",
+        "cluster": "isomer",
+        "oracle_best": 0.5546693964,
+        "_truth": "explore_mid",
+        "knn1": 0.5449346066,
+        "tree2": 0.5449346066,
+        "gini_monotone": 0.5199311742,
+        "cluster_tag": 0.5449346066,
+        "fixed_best": 0.5449346066,
+        "bandit_etc": 0.5546693964,
+        "fixed_low": 0.5199311742,
+        "fixed_mid": 0.5546693964,
+        "fixed_high": 0.5449346066,
+        "random": 0.5398450591
+      },
+      {
+        "oracle": "jnk3",
+        "cluster": "bioactivity",
+        "oracle_best": 0.199665,
+        "_truth": "explore_low",
+        "knn1": 0.199665,
+        "tree2": 0.199665,
+        "gini_monotone": 0.189758,
+        "cluster_tag": 0.199665,
+        "fixed_best": 0.182204,
+        "bandit_etc": 0.199665,
+        "fixed_low": 0.199665,
+        "fixed_mid": 0.189758,
+        "fixed_high": 0.182204,
+        "random": 0.1905423333
+      },
+      {
+        "oracle": "ranolazine_mpo",
+        "cluster": "mpo",
+        "oracle_best": 0.5165354843,
+        "_truth": "explore_high",
+        "knn1": 0.5124287296,
+        "tree2": 0.496488077,
+        "gini_monotone": 0.5165354843,
+        "cluster_tag": 0.5124287296,
+        "fixed_best": 0.5124287296,
+        "bandit_etc": 0.5165354843,
+        "fixed_low": 0.496488077,
+        "fixed_mid": 0.5124287296,
+        "fixed_high": 0.5165354843,
+        "random": 0.508484097
+      },
+      {
+        "oracle": "sitagliptin_mpo",
+        "cluster": "mpo",
+        "oracle_best": 0.2505507303,
+        "_truth": "explore_mid",
+        "knn1": 0.2382164922,
+        "tree2": 0.2382164922,
+        "gini_monotone": 0.2382164922,
+        "cluster_tag": 0.2445355499,
+        "fixed_best": 0.2445355499,
+        "bandit_etc": 0.2505507303,
+        "fixed_low": 0.2382164922,
+        "fixed_mid": 0.2505507303,
+        "fixed_high": 0.2445355499,
+        "random": 0.2444342575
+      }
+    ],
+    "reinvent": [
+      {
+        "oracle": "albuterol_similarity",
+        "cluster": "similarity",
+        "oracle_best": 0.4460955963,
+        "_truth": "explore_high",
+        "knn1": 0.4316581102,
+        "tree2": 0.4316581102,
+        "gini_monotone": 0.4460955963,
+        "cluster_tag": 0.4316581102,
+        "fixed_best": 0.4316581102,
+        "bandit_etc": 0.4429348261,
+        "fixed_low": 0.4429348261,
+        "fixed_mid": 0.4316581102,
+        "fixed_high": 0.4460955963,
+        "random": 0.4402295109
+      },
+      {
+        "oracle": "celecoxib_rediscovery",
+        "cluster": "similarity",
+        "oracle_best": 0.333260837,
+        "_truth": "explore_mid",
+        "knn1": 0.3319582736,
+        "tree2": 0.3319582736,
+        "gini_monotone": 0.3319582736,
+        "cluster_tag": 0.3319582736,
+        "fixed_best": 0.333260837,
+        "bandit_etc": 0.333260837,
+        "fixed_low": 0.3285608471,
+        "fixed_mid": 0.333260837,
+        "fixed_high": 0.3319582736,
+        "random": 0.3312599859
+      },
+      {
+        "oracle": "drd2",
+        "cluster": "bioactivity",
+        "oracle_best": 0.6010984617,
+        "_truth": "explore_mid",
+        "knn1": 0.6010984617,
+        "tree2": 0.6010984617,
+        "gini_monotone": 0.6010984617,
+        "cluster_tag": 0.6010984617,
+        "fixed_best": 0.6010984617,
+        "bandit_etc": 0.6010984617,
+        "fixed_low": 0.4601425342,
+        "fixed_mid": 0.6010984617,
+        "fixed_high": 0.5199897352,
+        "random": 0.5270769104
+      },
+      {
+        "oracle": "isomers_c7h8n2o2",
+        "cluster": "isomer",
+        "oracle_best": 0.497984165,
+        "_truth": "explore_mid",
+        "knn1": 0.497984165,
+        "tree2": 0.3762360176,
+        "gini_monotone": 0.4943942338,
+        "cluster_tag": 0.3762360176,
+        "fixed_best": 0.497984165,
+        "bandit_etc": 0.4943942338,
+        "fixed_low": 0.4943942338,
+        "fixed_mid": 0.497984165,
+        "fixed_high": 0.3762360176,
+        "random": 0.4562048054
+      },
+      {
+        "oracle": "isomers_c9h10n2o2pf2cl",
+        "cluster": "isomer",
+        "oracle_best": 0.5173532999,
+        "_truth": "explore_high",
+        "knn1": 0.5173532999,
+        "tree2": 0.4880472439,
+        "gini_monotone": 0.5104970026,
+        "cluster_tag": 0.4880472439,
+        "fixed_best": 0.4880472439,
+        "bandit_etc": 0.5173532999,
+        "fixed_low": 0.5104970026,
+        "fixed_mid": 0.4880472439,
+        "fixed_high": 0.5173532999,
+        "random": 0.5052991821
+      },
+      {
+        "oracle": "jnk3",
+        "cluster": "bioactivity",
+        "oracle_best": 0.197973,
+        "_truth": "explore_mid",
+        "knn1": 0.197973,
+        "tree2": 0.197973,
+        "gini_monotone": 0.197973,
+        "cluster_tag": 0.197973,
+        "fixed_best": 0.197973,
+        "bandit_etc": 0.159791,
+        "fixed_low": 0.180174,
+        "fixed_mid": 0.197973,
+        "fixed_high": 0.159791,
+        "random": 0.1793126667
+      },
+      {
+        "oracle": "ranolazine_mpo",
+        "cluster": "mpo",
+        "oracle_best": 0.5208850114,
+        "_truth": "explore_high",
+        "knn1": 0.5208850114,
+        "tree2": 0.5208850114,
+        "gini_monotone": 0.5208850114,
+        "cluster_tag": 0.4983506667,
+        "fixed_best": 0.4983506667,
+        "bandit_etc": 0.5208850114,
+        "fixed_low": 0.4902221169,
+        "fixed_mid": 0.4983506667,
+        "fixed_high": 0.5208850114,
+        "random": 0.5031525983
+      },
+      {
+        "oracle": "sitagliptin_mpo",
+        "cluster": "mpo",
+        "oracle_best": 0.2194502951,
+        "_truth": "explore_mid",
+        "knn1": 0.2194502951,
+        "tree2": 0.2194502951,
+        "gini_monotone": 0.2129324066,
+        "cluster_tag": 0.1898687001,
+        "fixed_best": 0.2194502951,
+        "bandit_etc": 0.2194502951,
+        "fixed_low": 0.2129324066,
+        "fixed_mid": 0.2194502951,
+        "fixed_high": 0.1898687001,
+        "random": 0.2074171339
+      }
+    ]
+  },
+  "criteria": {
+    "C_NET_passes": false,
+    "any_gross_gain": true
+  },
+  "verdict": "CONTROLLER-FREE-POSITIVE",
+  "declared_modal_outcome": "CONTROLLER-NEGATIVE",
+  "modal_matched": false
+}

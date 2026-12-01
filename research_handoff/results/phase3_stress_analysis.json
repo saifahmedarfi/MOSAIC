@@ -1,0 +1,2386 @@
+{
+  "phase": 3,
+  "title": "Landscape-Conditional Exploration - Phase 3 stress and generality",
+  "version": "2.0.0",
+  "proposal_section": "7.4",
+  "prereg_sha256": "e2f86a59369412622d94776aff2621c01bb1bd4d14bdc22b942bdf8822e86c75",
+  "features_sha256": "ddf2761f218a77c2849c64627168a6b26d21b338df5918f2af02203c3cd1263b",
+  "verdict": {
+    "verdict": "NULL-ROBUST",
+    "consequence": "No confirmed landscape flip at any budget on any backbone, and no confirmed budget shift. Phase 1's null survives the stress axes 7.4 names. Write up C1 as a bounded negative result: the bound is the grid in this pre-registration.",
+    "gates": {
+      "sklearn_tripwire": true,
+      "upstream_chain": true,
+      "prereg_ordering": true,
+      "truncation_equivalence": true,
+      "sweep_complete": true
+    },
+    "gates_failed": [],
+    "landscape_flip_passes": {
+      "graph_ga@250": false,
+      "graph_ga@500": false,
+      "graph_ga@1000": false,
+      "graph_ga@2000": false,
+      "reinvent@250": false,
+      "reinvent@500": false,
+      "reinvent@1000": false,
+      "reinvent@2000": false
+    },
+    "landscape_flip_any": [],
+    "landscape_flip_at_reference_budget": [],
+    "budget_flip_passes": {
+      "graph_ga": false,
+      "reinvent": false
+    },
+    "diagnostic_passes": {
+      "graph_ga@k75": false,
+      "graph_ga@k150": false,
+      "graph_ga@k300": false,
+      "graph_ga@k600": false,
+      "reinvent@k75": false,
+      "reinvent@k150": false,
+      "reinvent@k300": false,
+      "reinvent@k600": false
+    },
+    "transfer_status": "ok",
+    "transfer_agreement_rate": 0.25,
+    "viable_cells": 0,
+    "evaluable_cells": 26,
+    "declared_modal_outcome": "NULL-ROBUST",
+    "matched_declared_modal": true,
+    "prereg_sha256": "e2f86a59369412622d94776aff2621c01bb1bd4d14bdc22b942bdf8822e86c75",
+    "features_sha256": "ddf2761f218a77c2849c64627168a6b26d21b338df5918f2af02203c3cd1263b",
+    "n_records": 240,
+    "decided_at": "2026-11-23 20:25:03"
+  },
+  "design": {
+    "oracles": [
+      "albuterol_similarity",
+      "celecoxib_rediscovery",
+      "isomers_c7h8n2o2",
+      "isomers_c9h10n2o2pf2cl",
+      "sitagliptin_mpo",
+      "ranolazine_mpo",
+      "drd2",
+      "jnk3"
+    ],
+    "clusters": {
+      "similarity": [
+        "albuterol_similarity",
+        "celecoxib_rediscovery"
+      ],
+      "isomer": [
+        "isomers_c7h8n2o2",
+        "isomers_c9h10n2o2pf2cl"
+      ],
+      "mpo": [
+        "sitagliptin_mpo",
+        "ranolazine_mpo"
+      ],
+      "bioactivity": [
+        "drd2",
+        "jnk3"
+      ]
+    },
+    "settings": [
+      "explore_low",
+      "explore_mid",
+      "explore_high"
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "backbones_declared": [
+      "graph_ga",
+      "reinvent"
+    ],
+    "backbones_run": [
+      "graph_ga",
+      "reinvent"
+    ],
+    "execution_budget": 2000,
+    "analysis_budgets": [
+      250,
+      500,
+      1000,
+      2000
+    ],
+    "probe_lengths": [
+      75,
+      150,
+      300,
+      600
+    ],
+    "run_tier2": true,
+    "reference_budget": 1000,
+    "reference_probe": 300
+  },
+  "gates": {
+    "tripwire": {
+      "drd2": {
+        "scores": [
+          0.0052,
+          0.0057,
+          0.0003,
+          0.0891
+        ],
+        "live": true
+      },
+      "jnk3": {
+        "scores": [
+          0.0,
+          0.0,
+          0.0,
+          0.01
+        ],
+        "live": true
+      }
+    },
+    "upstream_chain": {
+      "phase0": {
+        "status": "ok",
+        "verdict": "PARTIAL",
+        "path": "phase0_verdict.json",
+        "sha256": "fca4982097668bd9"
+      },
+      "phase1": {
+        "status": "ok",
+        "verdict": "NULL",
+        "path": "phase1_verdict.json",
+        "sha256": "bad00ca8186a58d7"
+      }
+    },
+    "truncation": {
+      "oracle": "albuterol_similarity",
+      "setting": "explore_mid",
+      "seed": 0,
+      "n_compared": 1000,
+      "prefix_agree": 1000,
+      "prefix_identical": true,
+      "auc_recorded_short": 0.46023103974786667,
+      "auc_at_short_from_short": 0.46023103974786667,
+      "auc_at_short_from_long": 0.46023103974786667,
+      "delta": 0.0,
+      "passes": true,
+      "wall_s": 45.0
+    },
+    "ordering": {
+      "status": "ok",
+      "n_records": 0,
+      "predate_rule": [],
+      "n_predate": 0,
+      "wrong_hash": [],
+      "n_wrong_hash": 0
+    }
+  },
+  "sweep": {
+    "ran": 240,
+    "ok": 240,
+    "failed": 0,
+    "wall_min": 297.0,
+    "expected": 240,
+    "loaded": 240,
+    "dropped": {
+      "bad_json": 0,
+      "wrong_hash": 0,
+      "not_ok": 0,
+      "no_trace": 0
+    },
+    "complete": true
+  },
+  "S1a_landscape_by_budget": {
+    "graph_ga@250": {
+      "passes": false,
+      "n_confirmed": 0,
+      "n_pairs_tested": 3,
+      "pairs": [
+        {
+          "c1": "bioactivity",
+          "c2": "similarity",
+          "e1": "explore_high",
+          "e2": "explore_mid",
+          "D": 0.0074562003506763175,
+          "lo": -0.06680018949341562,
+          "hi": 0.08966208701988763,
+          "replication": 0.2287,
+          "confirmed": false,
+          "status": "ok"
+        },
+        {
+          "c1": "isomer",
+          "c2": "similarity",
+          "e1": "explore_high",
+          "e2": "explore_mid",
+          "D": 0.01579712025608493,
+          "lo": -0.04209213683002637,
+          "hi": 0.08783948425232188,
+          "replication": 0.2863,
+          "confirmed": false,
+          "status": "ok"
+        },
+        {
+          "c1": "mpo",
+          "c2": "similarity",
+          "e1": "explore_high",
+          "e2": "explore_mid",
+          "D": 0.007431946921429733,
+          "lo": -0.02391310825211294,
+          "hi": 0.035199779473601985,
+          "replication": 0.3043,
+          "confirmed": false,
+          "status": "ok"
+        }
+      ],
+      "wall_s": 14.7
+    },
+    "graph_ga@500": {
+      "passes": false,
+      "n_confirmed": 0,
+      "n_pairs_tested": 4,
+      "pairs": [
+        {
+          "c1": "bioactivity",
+          "c2": "isomer",
+          "e1": "explore_low",
+          "e2": "explore_high",
+          "D": 0.04456926474063011,
+          "lo": -0.07001373405724763,
+          "hi": 0.1526962908318634,
+          "replication": 0.2194,
+          "confirmed": false,
+          "status": "ok"
+        },
+        {
+          "c1": "bioactivity",
+          "c2": "mpo",
+          "e1": "explore_low",
+          "e2": "explore_high",
+          "D": 0.03171489280331791,
+          "lo": -0.0761287301112684,
+          "hi": 0.13003611852930363,
+          "replication": 0.2427,
+          "confirmed": false,
+          "status": "ok"
+        },
+        {
+          "c1": "isomer",
+          "c2": "similarity",
+          "e1": "explore_high",
+          "e2": "explore_low",
+          "D": 0.040912313561706215,
+          "lo": -0.014001282974341885,
+          "hi": 0.10702947074446091,
+          "replication": 0.2515,
+          "confirmed": false,
+          "status": "ok"
+        },
+        {
+          "c1": "mpo",
+          "c2": "similarity",
+          "e1": "explore_high",
+          "e2": "explore_low",
+          "D": 0.02805794162439401,
+          "lo": -0.02181959908906259,
+          "hi": 0.06720152663319455,
+          "replication": 0.2937,
+          "confirmed": false,
+          "status": "ok"
+        }
+      ],
+      "wall_s": 19.5
+    },
+    "graph_ga@1000": {
+      "passes": false,
+      "n_confirmed": 0,
+      "n_pairs_tested": 5,
+      "pairs": [
+        {
+          "c1": "bioactivity",
+          "c2": "isomer",
+          "e1": "explore_low",
+          "e2": "explore_high",
+          "D": 0.04676286173868949,
+          "lo": -0.04564756343980268,
+          "hi": 0.13060268407312003,
+          "replication": 0.2586,
+          "confirmed": false,
+          "status": "ok"
+        },
+        {
+          "c1": "bioactivity",
+          "c2": "mpo",
+          "e1": "explore_low",
+          "e2": "explore_mid",
+          "D": 0.019305007061184265,
+          "lo": -0.06787321776015372,
+          "hi": 0.10310818964423837,
+          "replication": 0.1904,
+          "confirmed": false,
+          "status": "ok"
+        },
+        {
+          "c1": "isomer",
+          "c2": "mpo",
+          "e1": "explore_high",
+          "e2": "explore_mid",
+          "D": 0.007901837429340586,
+          "lo": -0.053621159040650075,
+          "hi": 0.07385435851765458,
+          "replication": 0.2541,
+          "confirmed": false,
+          "status": "ok"
+        },
+        {
+          "c1": "isomer",
+          "c2": "similarity",
+          "e1": "explore_high",
+          "e2": "explore_low",
+          "D": 0.04557557042032351,
+          "lo": 0.0016605325088216991,
+          "hi": 0.09524663176203811,
+          "replication": 0.4368,
+          "confirmed": false,
+          "status": "ok"
+        },
+        {
+          "c1": "mpo",
+          "c2": "similarity",
+          "e1": "explore_mid",
+          "e2": "explore_low",
+          "D": 0.020801988265750082,
+          "lo": -0.02737116789268881,
+          "hi": 0.06785104343505698,
+          "replication": 0.3092,
+          "confirmed": false,
+          "status": "ok"
+        }
+      ],
+      "wall_s": 24.5
+    },
+    "graph_ga@2000": {
+      "passes": false,
+      "n_confirmed": 0,
+      "n_pairs_tested": 5,
+      "pairs": [
+        {
+          "c1": "bioactivity",
+          "c2": "isomer",
+          "e1": "explore_low",
+          "e2": "explore_high",
+          "D": 0.04670458952720258,
+          "lo": -0.040599587126714694,
+          "hi": 0.13917089033268798,
+          "replication": 0.2,
+          "confirmed": false,
+          "status": "ok"
+        },
+        {
+          "c1": "bioactivity",
+          "c2": "mpo",
+          "e1": "explore_low",
+          "e2": "explore_mid",
+          "D": 0.01391941728304319,
+          "lo": -0.0722578093949895,
+          "hi": 0.10546464104183059,
+          "replication": 0.1756,
+          "confirmed": false,
+          "status": "ok"
+        },
+        {
+          "c1": "isomer",
+          "c2": "mpo",
+          "e1": "explore_high",
+          "e2": "explore_mid",
+          "D": 0.0052047932698174315,
+          "lo": -0.0604683487996064,
+          "hi": 0.07414261262637035,
+          "replication": 0.2188,
+          "confirmed": false,
+          "status": "ok"
+        },
+        {
+          "c1": "isomer",
+          "c2": "similarity",
+          "e1": "explore_high",
+          "e2": "explore_low",
+          "D": 0.0638830848222463,
+          "lo": 0.009701603837629634,
+          "hi": 0.12732882144262808,
+          "replication": 0.4154,
+          "confirmed": false,
+          "status": "ok"
+        },
+        {
+          "c1": "mpo",
+          "c2": "similarity",
+          "e1": "explore_mid",
+          "e2": "explore_low",
+          "D": 0.02306242177019613,
+          "lo": -0.034958276043148856,
+          "hi": 0.07982553464702684,
+          "replication": 0.3572,
+          "confirmed": false,
+          "status": "ok"
+        }
+      ],
+      "wall_s": 24.9
+    },
+    "reinvent@250": {
+      "passes": false,
+      "n_confirmed": 0,
+      "n_pairs_tested": 5,
+      "pairs": [
+        {
+          "c1": "bioactivity",
+          "c2": "isomer",
+          "e1": "explore_mid",
+          "e2": "explore_high",
+          "D": 0.03570461008869487,
+          "lo": -0.021739078961054398,
+          "hi": 0.0946565141773152,
+          "replication": 0.4687,
+          "confirmed": false,
+          "status": "ok"
+        },
+        {
+          "c1": "bioactivity",
+          "c2": "similarity",
+          "e1": "explore_mid",
+          "e2": "explore_low",
+          "D": 0.037010925433305544,
+          "lo": -0.01122932260744289,
+          "hi": 0.09404278534824662,
+          "replication": 0.2814,
+          "confirmed": false,
+          "status": "ok"
+        },
+        {
+          "c1": "isomer",
+          "c2": "mpo",
+          "e1": "explore_high",
+          "e2": "explore_mid",
+          "D": 0.025269346124946662,
+          "lo": -0.030528295281533595,
+          "hi": 0.07256468909010812,
+          "replication": 0.4028,
+          "confirmed": false,
+          "status": "ok"
+        },
+        {
+          "c1": "isomer",
+          "c2": "similarity",
+          "e1": "explore_high",
+          "e2": "explore_low",
+          "D": 0.021324138030033607,
+          "lo": -0.027076860599014825,
+          "hi": 0.08744727043519902,
+          "replication": 0.2814,
+          "confirmed": false,
+          "status": "ok"
+        },
+        {
+          "c1": "mpo",
+          "c2": "similarity",
+          "e1": "explore_mid",
+          "e2": "explore_low",
+          "D": 0.014450330108159215,
+          "lo": -0.011481367540469172,
+          "hi": 0.04147940417679818,
+          "replication": 0.2359,
+          "confirmed": false,
+          "status": "ok"
+        }
+      ],
+      "wall_s": 24.6
+    },
+    "reinvent@500": {
+      "passes": false,
+      "n_confirmed": 0,
+      "n_pairs_tested": 5,
+      "pairs": [
+        {
+          "c1": "bioactivity",
+          "c2": "isomer",
+          "e1": "explore_mid",
+          "e2": "explore_low",
+          "D": 0.08581708768267426,
+          "lo": -0.01722880179604436,
+          "hi": 0.2098194346577495,
+          "replication": 0.4682,
+          "confirmed": false,
+          "status": "ok"
+        },
+        {
+          "c1": "bioactivity",
+          "c2": "similarity",
+          "e1": "explore_mid",
+          "e2": "explore_high",
+          "D": 0.05284633293920585,
+          "lo": -0.009301230251899446,
+          "hi": 0.14512854662206695,
+          "replication": 0.3866,
+          "confirmed": false,
+          "status": "ok"
+        },
+        {
+          "c1": "isomer",
+          "c2": "mpo",
+          "e1": "explore_low",
+          "e2": "explore_mid",
+          "D": 0.017323923493184012,
+          "lo": -0.027861654114729857,
+          "hi": 0.06570584132931048,
+          "replication": 0.2017,
+          "confirmed": false,
+          "status": "ok"
+        },
+        {
+          "c1": "isomer",
+          "c2": "similarity",
+          "e1": "explore_low",
+          "e2": "explore_high",
+          "D": 0.027137920848335217,
+          "lo": -0.055162058095091206,
+          "hi": 0.09997118465701939,
+          "replication": 0.2461,
+          "confirmed": false,
+          "status": "ok"
+        },
+        {
+          "c1": "mpo",
+          "c2": "similarity",
+          "e1": "explore_mid",
+          "e2": "explore_high",
+          "D": 0.0039376027053742435,
+          "lo": -0.03274099333936826,
+          "hi": 0.03933080743984474,
+          "replication": 0.1604,
+          "confirmed": false,
+          "status": "ok"
+        }
+      ],
+      "wall_s": 24.4
+    },
+    "reinvent@1000": {
+      "passes": false,
+      "n_confirmed": 0,
+      "n_pairs_tested": 5,
+      "pairs": [
+        {
+          "c1": "bioactivity",
+          "c2": "isomer",
+          "e1": "explore_mid",
+          "e2": "explore_low",
+          "D": 0.08880737753599743,
+          "lo": -0.0059557437862107635,
+          "hi": 0.2017016552844897,
+          "replication": 0.5338,
+          "confirmed": false,
+          "status": "ok"
+        },
+        {
+          "c1": "bioactivity",
+          "c2": "similarity",
+          "e1": "explore_mid",
+          "e2": "explore_high",
+          "D": 0.06621282461126399,
+          "lo": 0.010406581645440586,
+          "hi": 0.13390601559621115,
+          "replication": 0.4935,
+          "confirmed": false,
+          "status": "ok"
+        },
+        {
+          "c1": "isomer",
+          "c2": "mpo",
+          "e1": "explore_low",
+          "e2": "explore_mid",
+          "D": 0.016753132873429277,
+          "lo": -0.023810695732925515,
+          "hi": 0.05600053361836172,
+          "replication": 0.2562,
+          "confirmed": false,
+          "status": "ok"
+        },
+        {
+          "c1": "isomer",
+          "c2": "similarity",
+          "e1": "explore_low",
+          "e2": "explore_high",
+          "D": 0.058930057807640546,
+          "lo": -0.0296152873062146,
+          "hi": 0.15408016278880246,
+          "replication": 0.2826,
+          "confirmed": false,
+          "status": "ok"
+        },
+        {
+          "c1": "mpo",
+          "c2": "similarity",
+          "e1": "explore_mid",
+          "e2": "explore_high",
+          "D": 0.010091086453668074,
+          "lo": -0.034321160992763694,
+          "hi": 0.0546179781549767,
+          "replication": 0.2315,
+          "confirmed": false,
+          "status": "ok"
+        }
+      ],
+      "wall_s": 24.6
+    },
+    "reinvent@2000": {
+      "passes": false,
+      "n_confirmed": 0,
+      "n_pairs_tested": 5,
+      "pairs": [
+        {
+          "c1": "bioactivity",
+          "c2": "isomer",
+          "e1": "explore_mid",
+          "e2": "explore_low",
+          "D": 0.05848878674176827,
+          "lo": -0.021062903764889566,
+          "hi": 0.12526453774918364,
+          "replication": 0.6257,
+          "confirmed": false,
+          "status": "ok"
+        },
+        {
+          "c1": "bioactivity",
+          "c2": "similarity",
+          "e1": "explore_mid",
+          "e2": "explore_high",
+          "D": 0.10337673290070215,
+          "lo": 0.022473838861539627,
+          "hi": 0.20219016704727935,
+          "replication": 0.4828,
+          "confirmed": false,
+          "status": "ok"
+        },
+        {
+          "c1": "isomer",
+          "c2": "mpo",
+          "e1": "explore_low",
+          "e2": "explore_mid",
+          "D": 0.02381198043942001,
+          "lo": -0.018058613114708234,
+          "hi": 0.06574726618875401,
+          "replication": 0.4584,
+          "confirmed": false,
+          "status": "ok"
+        },
+        {
+          "c1": "isomer",
+          "c2": "similarity",
+          "e1": "explore_low",
+          "e2": "explore_high",
+          "D": 0.05393350010351344,
+          "lo": -0.008475631013852751,
+          "hi": 0.11769235544462822,
+          "replication": 0.3583,
+          "confirmed": false,
+          "status": "ok"
+        },
+        {
+          "c1": "mpo",
+          "c2": "similarity",
+          "e1": "explore_mid",
+          "e2": "explore_high",
+          "D": 0.02979017004030088,
+          "lo": -0.02878632350741639,
+          "hi": 0.09215293895898145,
+          "replication": 0.3436,
+          "confirmed": false,
+          "status": "ok"
+        }
+      ],
+      "wall_s": 25.1
+    }
+  },
+  "S1b_budget_flip": {
+    "graph_ga": {
+      "passes": false,
+      "n_confirmed": 0,
+      "n_pairs_tested": 4,
+      "pairs": [
+        {
+          "c1": 250,
+          "c2": 1000,
+          "e1": "explore_high",
+          "e2": "explore_mid",
+          "D": 0.004277339528644342,
+          "lo": -0.046310131532993466,
+          "hi": 0.04720188251121337,
+          "replication": 0.1754,
+          "confirmed": false,
+          "status": "ok"
+        },
+        {
+          "c1": 250,
+          "c2": 2000,
+          "e1": "explore_high",
+          "e2": "explore_mid",
+          "D": 0.006904322368648574,
+          "lo": -0.047030660175401764,
+          "hi": 0.047626066903611194,
+          "replication": 0.1703,
+          "confirmed": false,
+          "status": "ok"
+        },
+        {
+          "c1": 500,
+          "c2": 1000,
+          "e1": "explore_high",
+          "e2": "explore_mid",
+          "D": 0.0009821375979147673,
+          "lo": -0.04788224420746919,
+          "hi": 0.04692743007239974,
+          "replication": 0.1741,
+          "confirmed": false,
+          "status": "ok"
+        },
+        {
+          "c1": 500,
+          "c2": 2000,
+          "e1": "explore_high",
+          "e2": "explore_mid",
+          "D": 0.003609120437919,
+          "lo": -0.046552521073137586,
+          "hi": 0.046718364523794235,
+          "replication": 0.1724,
+          "confirmed": false,
+          "status": "ok"
+        }
+      ],
+      "wall_s": 57.7
+    },
+    "reinvent": {
+      "passes": false,
+      "n_confirmed": 0,
+      "n_pairs_tested": 3,
+      "pairs": [
+        {
+          "c1": 250,
+          "c2": 500,
+          "e1": "explore_high",
+          "e2": "explore_mid",
+          "D": 0.016051829289800285,
+          "lo": -0.05665792732422265,
+          "hi": 0.057836128782989736,
+          "replication": 0.0833,
+          "confirmed": false,
+          "status": "ok"
+        },
+        {
+          "c1": 250,
+          "c2": 1000,
+          "e1": "explore_high",
+          "e2": "explore_mid",
+          "D": 0.02670024293186904,
+          "lo": -0.05795652479023127,
+          "hi": 0.058069986688546925,
+          "replication": 0.0784,
+          "confirmed": false,
+          "status": "ok"
+        },
+        {
+          "c1": 250,
+          "c2": 2000,
+          "e1": "explore_high",
+          "e2": "explore_mid",
+          "D": 0.03637893716980853,
+          "lo": -0.05682214905162253,
+          "hi": 0.05843745921410127,
+          "replication": 0.083,
+          "confirmed": false,
+          "status": "ok"
+        }
+      ],
+      "wall_s": 43.1
+    }
+  },
+  "S2a_criterion_B_by_probe": {
+    "graph_ga@k75": {
+      "passes": false,
+      "n_oracles": 8,
+      "primary_rho": 0.6943650748294136,
+      "primary_p": 0.9714285714285714,
+      "secondary_significant": [],
+      "degenerate_features": [
+        "q50_gap",
+        "q75_gap",
+        "q90_gap",
+        "q99_gap"
+      ]
+    },
+    "graph_ga@k150": {
+      "passes": false,
+      "n_oracles": 8,
+      "primary_rho": 0.5657789498610036,
+      "primary_p": 0.930952380952381,
+      "secondary_significant": [],
+      "degenerate_features": [
+        "q50_gap",
+        "q75_gap",
+        "q90_gap",
+        "q99_gap"
+      ]
+    },
+    "graph_ga@k300": {
+      "passes": false,
+      "n_oracles": 8,
+      "primary_rho": 0.5657789498610036,
+      "primary_p": 0.930952380952381,
+      "secondary_significant": [],
+      "degenerate_features": [
+        "q50_gap",
+        "q75_gap",
+        "q90_gap",
+        "q99_gap"
+      ]
+    },
+    "graph_ga@k600": {
+      "passes": false,
+      "n_oracles": 8,
+      "primary_rho": 0.5657789498610036,
+      "primary_p": 0.930952380952381,
+      "secondary_significant": [],
+      "degenerate_features": [
+        "q50_gap",
+        "q75_gap",
+        "q90_gap",
+        "q99_gap"
+      ]
+    },
+    "reinvent@k75": {
+      "passes": false,
+      "n_oracles": 8,
+      "primary_rho": -0.2817180849095055,
+      "primary_p": 0.2857142857142857,
+      "secondary_significant": [],
+      "degenerate_features": [
+        "q50_gap",
+        "q75_gap",
+        "q90_gap",
+        "q99_gap"
+      ]
+    },
+    "reinvent@k150": {
+      "passes": false,
+      "n_oracles": 8,
+      "primary_rho": -0.2817180849095055,
+      "primary_p": 0.2857142857142857,
+      "secondary_significant": [],
+      "degenerate_features": [
+        "q50_gap",
+        "q75_gap",
+        "q90_gap",
+        "q99_gap"
+      ]
+    },
+    "reinvent@k300": {
+      "passes": false,
+      "n_oracles": 8,
+      "primary_rho": -0.2817180849095055,
+      "primary_p": 0.2857142857142857,
+      "secondary_significant": [],
+      "degenerate_features": [
+        "q50_gap",
+        "q75_gap",
+        "q90_gap",
+        "q99_gap"
+      ]
+    },
+    "reinvent@k600": {
+      "passes": false,
+      "n_oracles": 8,
+      "primary_rho": -0.2817180849095055,
+      "primary_p": 0.2857142857142857,
+      "secondary_significant": [],
+      "degenerate_features": [
+        "q50_gap",
+        "q75_gap",
+        "q90_gap",
+        "q99_gap"
+      ]
+    }
+  },
+  "S2b_feature_stability": [
+    {
+      "probe_calls": 75,
+      "feature": "reward_mean",
+      "rho": 0.9285714285714286,
+      "p": 0.002232142857142857,
+      "n": 8,
+      "degenerate": false
+    },
+    {
+      "probe_calls": 75,
+      "feature": "reward_std",
+      "rho": 0.9761904761904762,
+      "p": 0.0003968253968253968,
+      "n": 8,
+      "degenerate": false
+    },
+    {
+      "probe_calls": 75,
+      "feature": "reward_skew",
+      "rho": 0.9047619047619048,
+      "p": 0.004563492063492064,
+      "n": 8,
+      "degenerate": false
+    },
+    {
+      "probe_calls": 75,
+      "feature": "reward_kurtosis",
+      "rho": 0.9047619047619048,
+      "p": 0.004563492063492064,
+      "n": 8,
+      "degenerate": false
+    },
+    {
+      "probe_calls": 75,
+      "feature": "gini",
+      "rho": 0.9523809523809523,
+      "p": 0.001140873015873016,
+      "n": 8,
+      "degenerate": false
+    },
+    {
+      "probe_calls": 75,
+      "feature": "dynamic_range",
+      "rho": 0.6904761904761905,
+      "p": 0.06939484126984127,
+      "n": 8,
+      "degenerate": false
+    },
+    {
+      "probe_calls": 75,
+      "feature": "q50_gap",
+      "rho": null,
+      "p": null,
+      "n": 0,
+      "degenerate": true
+    },
+    {
+      "probe_calls": 75,
+      "feature": "q75_gap",
+      "rho": null,
+      "p": null,
+      "n": 0,
+      "degenerate": true
+    },
+    {
+      "probe_calls": 75,
+      "feature": "q90_gap",
+      "rho": null,
+      "p": null,
+      "n": 0,
+      "degenerate": true
+    },
+    {
+      "probe_calls": 75,
+      "feature": "q99_gap",
+      "rho": null,
+      "p": null,
+      "n": 0,
+      "degenerate": true
+    },
+    {
+      "probe_calls": 75,
+      "feature": "ruggedness_corr",
+      "rho": -0.09523809523809523,
+      "p": 0.8401289682539682,
+      "n": 8,
+      "degenerate": false
+    },
+    {
+      "probe_calls": 75,
+      "feature": "ruggedness_absdelta",
+      "rho": 0.5238095238095238,
+      "p": 0.19662698412698412,
+      "n": 8,
+      "degenerate": false
+    },
+    {
+      "probe_calls": 75,
+      "feature": "basin_width",
+      "rho": 0.7619047619047619,
+      "p": 0.03675595238095238,
+      "n": 8,
+      "degenerate": false
+    },
+    {
+      "probe_calls": 75,
+      "feature": "neighbor_gain",
+      "rho": 0.5476190476190477,
+      "p": 0.17098214285714286,
+      "n": 8,
+      "degenerate": false
+    },
+    {
+      "probe_calls": 150,
+      "feature": "reward_mean",
+      "rho": 1.0,
+      "p": 4.96031746031746e-05,
+      "n": 8,
+      "degenerate": false
+    },
+    {
+      "probe_calls": 150,
+      "feature": "reward_std",
+      "rho": 0.9761904761904762,
+      "p": 0.0003968253968253968,
+      "n": 8,
+      "degenerate": false
+    },
+    {
+      "probe_calls": 150,
+      "feature": "reward_skew",
+      "rho": 0.9285714285714286,
+      "p": 0.002232142857142857,
+      "n": 8,
+      "degenerate": false
+    },
+    {
+      "probe_calls": 150,
+      "feature": "reward_kurtosis",
+      "rho": 0.9761904761904762,
+      "p": 0.0003968253968253968,
+      "n": 8,
+      "degenerate": false
+    },
+    {
+      "probe_calls": 150,
+      "feature": "gini",
+      "rho": 1.0,
+      "p": 4.96031746031746e-05,
+      "n": 8,
+      "degenerate": false
+    },
+    {
+      "probe_calls": 150,
+      "feature": "dynamic_range",
+      "rho": 0.7857142857142857,
+      "p": 0.027926587301587303,
+      "n": 8,
+      "degenerate": false
+    },
+    {
+      "probe_calls": 150,
+      "feature": "q50_gap",
+      "rho": null,
+      "p": null,
+      "n": 0,
+      "degenerate": true
+    },
+    {
+      "probe_calls": 150,
+      "feature": "q75_gap",
+      "rho": null,
+      "p": null,
+      "n": 0,
+      "degenerate": true
+    },
+    {
+      "probe_calls": 150,
+      "feature": "q90_gap",
+      "rho": null,
+      "p": null,
+      "n": 0,
+      "degenerate": true
+    },
+    {
+      "probe_calls": 150,
+      "feature": "q99_gap",
+      "rho": null,
+      "p": null,
+      "n": 0,
+      "degenerate": true
+    },
+    {
+      "probe_calls": 150,
+      "feature": "ruggedness_corr",
+      "rho": 0.047619047619047616,
+      "p": 0.9348710317460317,
+      "n": 8,
+      "degenerate": false
+    },
+    {
+      "probe_calls": 150,
+      "feature": "ruggedness_absdelta",
+      "rho": 0.8095238095238095,
+      "p": 0.02177579365079365,
+      "n": 8,
+      "degenerate": false
+    },
+    {
+      "probe_calls": 150,
+      "feature": "basin_width",
+      "rho": 0.8095238095238095,
+      "p": 0.02177579365079365,
+      "n": 8,
+      "degenerate": false
+    },
+    {
+      "probe_calls": 150,
+      "feature": "neighbor_gain",
+      "rho": 0.8809523809523809,
+      "p": 0.007242063492063492,
+      "n": 8,
+      "degenerate": false
+    },
+    {
+      "probe_calls": 300,
+      "feature": "reward_mean",
+      "rho": 1.0,
+      "p": 4.96031746031746e-05,
+      "n": 8,
+      "degenerate": false
+    },
+    {
+      "probe_calls": 300,
+      "feature": "reward_std",
+      "rho": 0.9761904761904762,
+      "p": 0.0003968253968253968,
+      "n": 8,
+      "degenerate": false
+    },
+    {
+      "probe_calls": 300,
+      "feature": "reward_skew",
+      "rho": 1.0,
+      "p": 4.96031746031746e-05,
+      "n": 8,
+      "degenerate": false
+    },
+    {
+      "probe_calls": 300,
+      "feature": "reward_kurtosis",
+      "rho": 1.0,
+      "p": 4.96031746031746e-05,
+      "n": 8,
+      "degenerate": false
+    },
+    {
+      "probe_calls": 300,
+      "feature": "gini",
+      "rho": 1.0,
+      "p": 4.96031746031746e-05,
+      "n": 8,
+      "degenerate": false
+    },
+    {
+      "probe_calls": 300,
+      "feature": "dynamic_range",
+      "rho": 0.6904761904761905,
+      "p": 0.06939484126984127,
+      "n": 8,
+      "degenerate": false
+    },
+    {
+      "probe_calls": 300,
+      "feature": "q50_gap",
+      "rho": null,
+      "p": null,
+      "n": 0,
+      "degenerate": true
+    },
+    {
+      "probe_calls": 300,
+      "feature": "q75_gap",
+      "rho": null,
+      "p": null,
+      "n": 0,
+      "degenerate": true
+    },
+    {
+      "probe_calls": 300,
+      "feature": "q90_gap",
+      "rho": null,
+      "p": null,
+      "n": 0,
+      "degenerate": true
+    },
+    {
+      "probe_calls": 300,
+      "feature": "q99_gap",
+      "rho": null,
+      "p": null,
+      "n": 0,
+      "degenerate": true
+    },
+    {
+      "probe_calls": 300,
+      "feature": "ruggedness_corr",
+      "rho": 0.47619047619047616,
+      "p": 0.24305555555555555,
+      "n": 8,
+      "degenerate": false
+    },
+    {
+      "probe_calls": 300,
+      "feature": "ruggedness_absdelta",
+      "rho": 0.9761904761904762,
+      "p": 0.0003968253968253968,
+      "n": 8,
+      "degenerate": false
+    },
+    {
+      "probe_calls": 300,
+      "feature": "basin_width",
+      "rho": 0.9047619047619048,
+      "p": 0.004563492063492064,
+      "n": 8,
+      "degenerate": false
+    },
+    {
+      "probe_calls": 300,
+      "feature": "neighbor_gain",
+      "rho": 0.9047619047619048,
+      "p": 0.004563492063492064,
+      "n": 8,
+      "degenerate": false
+    },
+    {
+      "probe_calls": 600,
+      "feature": "reward_mean",
+      "rho": 1.0,
+      "p": 4.96031746031746e-05,
+      "n": 8,
+      "degenerate": false
+    },
+    {
+      "probe_calls": 600,
+      "feature": "reward_std",
+      "rho": 1.0,
+      "p": 4.96031746031746e-05,
+      "n": 8,
+      "degenerate": false
+    },
+    {
+      "probe_calls": 600,
+      "feature": "reward_skew",
+      "rho": 1.0,
+      "p": 4.96031746031746e-05,
+      "n": 8,
+      "degenerate": false
+    },
+    {
+      "probe_calls": 600,
+      "feature": "reward_kurtosis",
+      "rho": 1.0,
+      "p": 4.96031746031746e-05,
+      "n": 8,
+      "degenerate": false
+    },
+    {
+      "probe_calls": 600,
+      "feature": "gini",
+      "rho": 1.0,
+      "p": 4.96031746031746e-05,
+      "n": 8,
+      "degenerate": false
+    },
+    {
+      "probe_calls": 600,
+      "feature": "dynamic_range",
+      "rho": 1.0,
+      "p": 4.96031746031746e-05,
+      "n": 8,
+      "degenerate": false
+    },
+    {
+      "probe_calls": 600,
+      "feature": "q50_gap",
+      "rho": null,
+      "p": null,
+      "n": 0,
+      "degenerate": true
+    },
+    {
+      "probe_calls": 600,
+      "feature": "q75_gap",
+      "rho": null,
+      "p": null,
+      "n": 0,
+      "degenerate": true
+    },
+    {
+      "probe_calls": 600,
+      "feature": "q90_gap",
+      "rho": null,
+      "p": null,
+      "n": 0,
+      "degenerate": true
+    },
+    {
+      "probe_calls": 600,
+      "feature": "q99_gap",
+      "rho": null,
+      "p": null,
+      "n": 0,
+      "degenerate": true
+    },
+    {
+      "probe_calls": 600,
+      "feature": "ruggedness_corr",
+      "rho": 1.0,
+      "p": 4.96031746031746e-05,
+      "n": 8,
+      "degenerate": false
+    },
+    {
+      "probe_calls": 600,
+      "feature": "ruggedness_absdelta",
+      "rho": 1.0,
+      "p": 4.96031746031746e-05,
+      "n": 8,
+      "degenerate": false
+    },
+    {
+      "probe_calls": 600,
+      "feature": "basin_width",
+      "rho": 1.0,
+      "p": 4.96031746031746e-05,
+      "n": 8,
+      "degenerate": false
+    },
+    {
+      "probe_calls": 600,
+      "feature": "neighbor_gain",
+      "rho": 1.0,
+      "p": 4.96031746031746e-05,
+      "n": 8,
+      "degenerate": false
+    }
+  ],
+  "S3_transfer": {
+    "status": "ok",
+    "backbones_seen": [
+      "graph_ga",
+      "reinvent"
+    ],
+    "agreement_rate": 0.25,
+    "n_comparable": 8,
+    "n_oracles": 8,
+    "table": [
+      {
+        "oracle": "albuterol_similarity",
+        "cluster": "similarity",
+        "graph_ga": "explore_low",
+        "reinvent": "explore_high",
+        "agree": false,
+        "comparable": true
+      },
+      {
+        "oracle": "celecoxib_rediscovery",
+        "cluster": "similarity",
+        "graph_ga": "explore_low",
+        "reinvent": "explore_mid",
+        "agree": false,
+        "comparable": true
+      },
+      {
+        "oracle": "isomers_c7h8n2o2",
+        "cluster": "isomer",
+        "graph_ga": "explore_high",
+        "reinvent": "explore_mid",
+        "agree": false,
+        "comparable": true
+      },
+      {
+        "oracle": "isomers_c9h10n2o2pf2cl",
+        "cluster": "isomer",
+        "graph_ga": "explore_mid",
+        "reinvent": "explore_high",
+        "agree": false,
+        "comparable": true
+      },
+      {
+        "oracle": "sitagliptin_mpo",
+        "cluster": "mpo",
+        "graph_ga": "explore_mid",
+        "reinvent": "explore_mid",
+        "agree": true,
+        "comparable": true
+      },
+      {
+        "oracle": "ranolazine_mpo",
+        "cluster": "mpo",
+        "graph_ga": "explore_high",
+        "reinvent": "explore_high",
+        "agree": true,
+        "comparable": true
+      },
+      {
+        "oracle": "drd2",
+        "cluster": "bioactivity",
+        "graph_ga": "explore_low",
+        "reinvent": "explore_mid",
+        "agree": false,
+        "comparable": true
+      },
+      {
+        "oracle": "jnk3",
+        "cluster": "bioactivity",
+        "graph_ga": "explore_low",
+        "reinvent": "explore_mid",
+        "agree": false,
+        "comparable": true
+      }
+    ],
+    "primary_feature_by_backbone": {
+      "graph_ga": {
+        "status": "ok",
+        "n": 8,
+        "rho": 0.5657789498610036,
+        "p": 0.930952380952381,
+        "feature": "gini"
+      },
+      "reinvent": {
+        "status": "ok",
+        "n": 8,
+        "rho": -0.2817180849095055,
+        "p": 0.2857142857142857,
+        "feature": "gini"
+      }
+    },
+    "chance_rate": 0.3333333333333333
+  },
+  "S4_viability": [
+    {
+      "backbone": "graph_ga",
+      "budget": 250,
+      "probe_calls": 75,
+      "status": "ok",
+      "reason": "",
+      "headroom": -0.002172279571181721,
+      "headroom_lo": -0.007052668152861782,
+      "headroom_hi": 0.0015950445690215247,
+      "best_fixed_setting": "explore_high",
+      "cost": 0.053464972379492055,
+      "net": -0.055637251950673774,
+      "net_lo": -0.06051764053235384,
+      "net_hi": -0.051869927810470534,
+      "viable": false
+    },
+    {
+      "backbone": "graph_ga",
+      "budget": 250,
+      "probe_calls": 150,
+      "status": "ok",
+      "reason": "",
+      "headroom": -0.002172279571181721,
+      "headroom_lo": -0.007052668152861782,
+      "headroom_hi": 0.0015950445690215247,
+      "best_fixed_setting": "explore_high",
+      "cost": 0.11598146482368527,
+      "net": -0.11815374439486699,
+      "net_lo": -0.12303413297654704,
+      "net_hi": -0.11438642025466374,
+      "viable": false
+    },
+    {
+      "backbone": "graph_ga",
+      "budget": 250,
+      "probe_calls": 300,
+      "status": "undefined",
+      "reason": "probe >= budget",
+      "headroom": null,
+      "headroom_lo": null,
+      "headroom_hi": null,
+      "best_fixed_setting": null,
+      "cost": null,
+      "net": null,
+      "net_lo": null,
+      "net_hi": null,
+      "viable": false
+    },
+    {
+      "backbone": "graph_ga",
+      "budget": 250,
+      "probe_calls": 600,
+      "status": "undefined",
+      "reason": "probe >= budget",
+      "headroom": null,
+      "headroom_lo": null,
+      "headroom_hi": null,
+      "best_fixed_setting": null,
+      "cost": null,
+      "net": null,
+      "net_lo": null,
+      "net_hi": null,
+      "viable": false
+    },
+    {
+      "backbone": "graph_ga",
+      "budget": 500,
+      "probe_calls": 75,
+      "status": "ok",
+      "reason": "",
+      "headroom": 0.0013472824254899991,
+      "headroom_lo": -0.0026588789566559523,
+      "headroom_hi": 0.005704515593970155,
+      "best_fixed_setting": "explore_high",
+      "cost": 0.02698538451659022,
+      "net": -0.02563810209110022,
+      "net_lo": -0.029644263473246172,
+      "net_hi": -0.021280868922620065,
+      "viable": false
+    },
+    {
+      "backbone": "graph_ga",
+      "budget": 500,
+      "probe_calls": 150,
+      "status": "ok",
+      "reason": "",
+      "headroom": 0.0013472824254899991,
+      "headroom_lo": -0.0026588789566559523,
+      "headroom_hi": 0.005704515593970155,
+      "best_fixed_setting": "explore_high",
+      "cost": 0.05997483809301227,
+      "net": -0.05862755566752227,
+      "net_lo": -0.06263371704966822,
+      "net_hi": -0.05427032249904211,
+      "viable": false
+    },
+    {
+      "backbone": "graph_ga",
+      "budget": 500,
+      "probe_calls": 300,
+      "status": "ok",
+      "reason": "",
+      "headroom": 0.0013472824254899991,
+      "headroom_lo": -0.0026588789566559523,
+      "headroom_hi": 0.005704515593970155,
+      "best_fixed_setting": "explore_high",
+      "cost": 0.14550989984143464,
+      "net": -0.14416261741594463,
+      "net_lo": -0.1481687787980906,
+      "net_hi": -0.1398053842474645,
+      "viable": false
+    },
+    {
+      "backbone": "graph_ga",
+      "budget": 500,
+      "probe_calls": 600,
+      "status": "undefined",
+      "reason": "probe >= budget",
+      "headroom": null,
+      "headroom_lo": null,
+      "headroom_hi": null,
+      "best_fixed_setting": null,
+      "cost": null,
+      "net": null,
+      "net_lo": null,
+      "net_hi": null,
+      "viable": false
+    },
+    {
+      "backbone": "graph_ga",
+      "budget": 1000,
+      "probe_calls": 75,
+      "status": "ok",
+      "reason": "",
+      "headroom": -0.003566729207971766,
+      "headroom_lo": -0.015031946474268847,
+      "headroom_hi": 0.007196836748615546,
+      "best_fixed_setting": "explore_mid",
+      "cost": 0.011770082575520186,
+      "net": -0.015336811783491952,
+      "net_lo": -0.026802029049789032,
+      "net_hi": -0.00457324582690464,
+      "viable": false
+    },
+    {
+      "backbone": "graph_ga",
+      "budget": 1000,
+      "probe_calls": 150,
+      "status": "ok",
+      "reason": "",
+      "headroom": -0.003566729207971766,
+      "headroom_lo": -0.015031946474268847,
+      "headroom_hi": 0.007196836748615546,
+      "best_fixed_setting": "explore_mid",
+      "cost": 0.02476826811808908,
+      "net": -0.028334997326060846,
+      "net_lo": -0.03980021459235793,
+      "net_hi": -0.017571431369473534,
+      "viable": false
+    },
+    {
+      "backbone": "graph_ga",
+      "budget": 1000,
+      "probe_calls": 300,
+      "status": "ok",
+      "reason": "",
+      "headroom": -0.003566729207971766,
+      "headroom_lo": -0.015031946474268847,
+      "headroom_hi": 0.007196836748615546,
+      "best_fixed_setting": "explore_mid",
+      "cost": 0.055488217782330505,
+      "net": -0.05905494699030227,
+      "net_lo": -0.07052016425659935,
+      "net_hi": -0.048291381033714956,
+      "viable": false
+    },
+    {
+      "backbone": "graph_ga",
+      "budget": 1000,
+      "probe_calls": 600,
+      "status": "ok",
+      "reason": "",
+      "headroom": -0.003566729207971766,
+      "headroom_lo": -0.015031946474268847,
+      "headroom_hi": 0.007196836748615546,
+      "best_fixed_setting": "explore_mid",
+      "cost": 0.1481985933615115,
+      "net": -0.15176532256948327,
+      "net_lo": -0.16323053983578034,
+      "net_hi": -0.14100175661289596,
+      "viable": false
+    },
+    {
+      "backbone": "graph_ga",
+      "budget": 2000,
+      "probe_calls": 75,
+      "status": "ok",
+      "reason": "",
+      "headroom": -0.0051363394779729565,
+      "headroom_lo": -0.01734482472800679,
+      "headroom_hi": 0.00788131289128794,
+      "best_fixed_setting": "explore_mid",
+      "cost": 0.005060461447012949,
+      "net": -0.010196800924985906,
+      "net_lo": -0.022405286175019738,
+      "net_hi": 0.002820851444274992,
+      "viable": false
+    },
+    {
+      "backbone": "graph_ga",
+      "budget": 2000,
+      "probe_calls": 150,
+      "status": "ok",
+      "reason": "",
+      "headroom": -0.0051363394779729565,
+      "headroom_lo": -0.01734482472800679,
+      "headroom_hi": 0.00788131289128794,
+      "best_fixed_setting": "explore_mid",
+      "cost": 0.010534756163146879,
+      "net": -0.015671095641119834,
+      "net_lo": -0.027879580891153666,
+      "net_hi": -0.0026534432718589383,
+      "viable": false
+    },
+    {
+      "backbone": "graph_ga",
+      "budget": 2000,
+      "probe_calls": 300,
+      "status": "ok",
+      "reason": "",
+      "headroom": -0.0051363394779729565,
+      "headroom_lo": -0.01734482472800679,
+      "headroom_hi": 0.00788131289128794,
+      "best_fixed_setting": "explore_mid",
+      "cost": 0.022277177846244188,
+      "net": -0.027413517324217145,
+      "net_lo": -0.03962200257425098,
+      "net_hi": -0.014395864954956247,
+      "viable": false
+    },
+    {
+      "backbone": "graph_ga",
+      "budget": 2000,
+      "probe_calls": 600,
+      "status": "ok",
+      "reason": "",
+      "headroom": -0.0051363394779729565,
+      "headroom_lo": -0.01734482472800679,
+      "headroom_hi": 0.00788131289128794,
+      "best_fixed_setting": "explore_mid",
+      "cost": 0.05024319009253415,
+      "net": -0.055379529570507104,
+      "net_lo": -0.06758801482054094,
+      "net_hi": -0.042361877201246206,
+      "viable": false
+    },
+    {
+      "backbone": "reinvent",
+      "budget": 250,
+      "probe_calls": 75,
+      "status": "ok",
+      "reason": "",
+      "headroom": -0.0017486674606540954,
+      "headroom_lo": -0.012449114528018626,
+      "headroom_hi": 0.011413390786404862,
+      "best_fixed_setting": "explore_high",
+      "cost": 0.02800422966629338,
+      "net": -0.029752897126947474,
+      "net_lo": -0.040453344194312006,
+      "net_hi": -0.01659083887988852,
+      "viable": false
+    },
+    {
+      "backbone": "reinvent",
+      "budget": 250,
+      "probe_calls": 150,
+      "status": "ok",
+      "reason": "",
+      "headroom": -0.0017486674606540954,
+      "headroom_lo": -0.012449114528018626,
+      "headroom_hi": 0.011413390786404862,
+      "best_fixed_setting": "explore_high",
+      "cost": 0.06155497225223212,
+      "net": -0.06330363971288622,
+      "net_lo": -0.07400408678025075,
+      "net_hi": -0.050141581465827256,
+      "viable": false
+    },
+    {
+      "backbone": "reinvent",
+      "budget": 250,
+      "probe_calls": 300,
+      "status": "undefined",
+      "reason": "probe >= budget",
+      "headroom": null,
+      "headroom_lo": null,
+      "headroom_hi": null,
+      "best_fixed_setting": null,
+      "cost": null,
+      "net": null,
+      "net_lo": null,
+      "net_hi": null,
+      "viable": false
+    },
+    {
+      "backbone": "reinvent",
+      "budget": 250,
+      "probe_calls": 600,
+      "status": "undefined",
+      "reason": "probe >= budget",
+      "headroom": null,
+      "headroom_lo": null,
+      "headroom_hi": null,
+      "best_fixed_setting": null,
+      "cost": null,
+      "net": null,
+      "net_lo": null,
+      "net_hi": null,
+      "viable": false
+    },
+    {
+      "backbone": "reinvent",
+      "budget": 500,
+      "probe_calls": 75,
+      "status": "ok",
+      "reason": "",
+      "headroom": -0.006859558470977712,
+      "headroom_lo": -0.014527785891088163,
+      "headroom_hi": 0.0014400666891978223,
+      "best_fixed_setting": "explore_mid",
+      "cost": 0.023941600815547224,
+      "net": -0.030801159286524937,
+      "net_lo": -0.03846938670663538,
+      "net_hi": -0.0225015341263494,
+      "viable": false
+    },
+    {
+      "backbone": "reinvent",
+      "budget": 500,
+      "probe_calls": 150,
+      "status": "ok",
+      "reason": "",
+      "headroom": -0.006859558470977712,
+      "headroom_lo": -0.014527785891088163,
+      "headroom_hi": 0.0014400666891978223,
+      "best_fixed_setting": "explore_mid",
+      "cost": 0.049090313739995735,
+      "net": -0.055949872210973445,
+      "net_lo": -0.06361809963108389,
+      "net_hi": -0.047650247050797914,
+      "viable": false
+    },
+    {
+      "backbone": "reinvent",
+      "budget": 500,
+      "probe_calls": 300,
+      "status": "ok",
+      "reason": "",
+      "headroom": -0.006859558470977712,
+      "headroom_lo": -0.014527785891088163,
+      "headroom_hi": 0.0014400666891978223,
+      "best_fixed_setting": "explore_mid",
+      "cost": 0.10220049891354319,
+      "net": -0.1090600573845209,
+      "net_lo": -0.11672828480463135,
+      "net_hi": -0.10076043222434536,
+      "viable": false
+    },
+    {
+      "backbone": "reinvent",
+      "budget": 500,
+      "probe_calls": 600,
+      "status": "undefined",
+      "reason": "probe >= budget",
+      "headroom": null,
+      "headroom_lo": null,
+      "headroom_hi": null,
+      "best_fixed_setting": null,
+      "cost": null,
+      "net": null,
+      "net_lo": null,
+      "net_hi": null,
+      "viable": false
+    },
+    {
+      "backbone": "reinvent",
+      "budget": 1000,
+      "probe_calls": 75,
+      "status": "ok",
+      "reason": "",
+      "headroom": -0.008537198069426807,
+      "headroom_lo": -0.01897718193692253,
+      "headroom_hi": 0.002837306050407086,
+      "best_fixed_setting": "explore_mid",
+      "cost": 0.015029865762443547,
+      "net": -0.023567063831870357,
+      "net_lo": -0.03400704769936608,
+      "net_hi": -0.012192559712036461,
+      "viable": false
+    },
+    {
+      "backbone": "reinvent",
+      "budget": 1000,
+      "probe_calls": 150,
+      "status": "ok",
+      "reason": "",
+      "headroom": -0.008537198069426807,
+      "headroom_lo": -0.01897718193692253,
+      "headroom_hi": 0.002837306050407086,
+      "best_fixed_setting": "explore_mid",
+      "cost": 0.03137623519965409,
+      "net": -0.039913433269080895,
+      "net_lo": -0.050353417136576616,
+      "net_hi": -0.028538929149247,
+      "viable": false
+    },
+    {
+      "backbone": "reinvent",
+      "budget": 1000,
+      "probe_calls": 300,
+      "status": "ok",
+      "reason": "",
+      "headroom": -0.008537198069426807,
+      "headroom_lo": -0.01897718193692253,
+      "headroom_hi": 0.002837306050407086,
+      "best_fixed_setting": "explore_mid",
+      "cost": 0.06782748350089861,
+      "net": -0.07636468157032542,
+      "net_lo": -0.08680466543782114,
+      "net_hi": -0.06499017745049152,
+      "viable": false
+    },
+    {
+      "backbone": "reinvent",
+      "budget": 1000,
+      "probe_calls": 600,
+      "status": "ok",
+      "reason": "",
+      "headroom": -0.008537198069426807,
+      "headroom_lo": -0.01897718193692253,
+      "headroom_hi": 0.002837306050407086,
+      "best_fixed_setting": "explore_mid",
+      "cost": 0.1565144885739727,
+      "net": -0.16505168664339953,
+      "net_lo": -0.17549167051089523,
+      "net_hi": -0.15367718252356563,
+      "viable": false
+    },
+    {
+      "backbone": "reinvent",
+      "budget": 2000,
+      "probe_calls": 75,
+      "status": "ok",
+      "reason": "",
+      "headroom": -0.01071990999978558,
+      "headroom_lo": -0.03171618440630763,
+      "headroom_hi": 0.005408150865567368,
+      "best_fixed_setting": "explore_mid",
+      "cost": 0.007417758611486453,
+      "net": -0.018137668611272032,
+      "net_lo": -0.03913394301779408,
+      "net_hi": -0.0020096077459190844,
+      "viable": false
+    },
+    {
+      "backbone": "reinvent",
+      "budget": 2000,
+      "probe_calls": 150,
+      "status": "ok",
+      "reason": "",
+      "headroom": -0.01071990999978558,
+      "headroom_lo": -0.03171618440630763,
+      "headroom_hi": 0.005408150865567368,
+      "best_fixed_setting": "explore_mid",
+      "cost": 0.01513961598572824,
+      "net": -0.02585952598551382,
+      "net_lo": -0.046855800392035865,
+      "net_hi": -0.009731465120160872,
+      "viable": false
+    },
+    {
+      "backbone": "reinvent",
+      "budget": 2000,
+      "probe_calls": 300,
+      "status": "ok",
+      "reason": "",
+      "headroom": -0.01071990999978558,
+      "headroom_lo": -0.03171618440630763,
+      "headroom_hi": 0.005408150865567368,
+      "best_fixed_setting": "explore_mid",
+      "cost": 0.03153101212392867,
+      "net": -0.04225092212371425,
+      "net_lo": -0.0632471965302363,
+      "net_hi": -0.026122861258361302,
+      "viable": false
+    },
+    {
+      "backbone": "reinvent",
+      "budget": 2000,
+      "probe_calls": 600,
+      "status": "ok",
+      "reason": "",
+      "headroom": -0.01071990999978558,
+      "headroom_lo": -0.03171618440630763,
+      "headroom_hi": 0.005408150865567368,
+      "best_fixed_setting": "explore_mid",
+      "cost": 0.06882576803578837,
+      "net": -0.07954567803557394,
+      "net_lo": -0.10054195244209599,
+      "net_hi": -0.063417617170221,
+      "viable": false
+    }
+  ],
+  "failure_analysis": {
+    "winner_instability": [
+      {
+        "backbone": "graph_ga",
+        "oracle": "albuterol_similarity",
+        "cluster": "similarity",
+        "B250": "explore_mid",
+        "B500": "explore_low",
+        "B1000": "explore_low",
+        "B2000": "explore_low",
+        "n_distinct": 2,
+        "n_ties": 0,
+        "stable": false
+      },
+      {
+        "backbone": "graph_ga",
+        "oracle": "celecoxib_rediscovery",
+        "cluster": "similarity",
+        "B250": "explore_low",
+        "B500": "explore_low",
+        "B1000": "explore_low",
+        "B2000": "explore_low",
+        "n_distinct": 1,
+        "n_ties": 0,
+        "stable": true
+      },
+      {
+        "backbone": "graph_ga",
+        "oracle": "isomers_c7h8n2o2",
+        "cluster": "isomer",
+        "B250": "explore_high",
+        "B500": "explore_high",
+        "B1000": "explore_high",
+        "B2000": "explore_high",
+        "n_distinct": 1,
+        "n_ties": 0,
+        "stable": true
+      },
+      {
+        "backbone": "graph_ga",
+        "oracle": "isomers_c9h10n2o2pf2cl",
+        "cluster": "isomer",
+        "B250": "explore_mid",
+        "B500": "explore_mid",
+        "B1000": "explore_mid",
+        "B2000": "explore_mid",
+        "n_distinct": 1,
+        "n_ties": 0,
+        "stable": true
+      },
+      {
+        "backbone": "graph_ga",
+        "oracle": "sitagliptin_mpo",
+        "cluster": "mpo",
+        "B250": "explore_mid",
+        "B500": "explore_mid",
+        "B1000": "explore_mid",
+        "B2000": "explore_mid",
+        "n_distinct": 1,
+        "n_ties": 0,
+        "stable": true
+      },
+      {
+        "backbone": "graph_ga",
+        "oracle": "ranolazine_mpo",
+        "cluster": "mpo",
+        "B250": "explore_high",
+        "B500": "explore_high",
+        "B1000": "explore_high",
+        "B2000": "explore_high",
+        "n_distinct": 1,
+        "n_ties": 0,
+        "stable": true
+      },
+      {
+        "backbone": "graph_ga",
+        "oracle": "drd2",
+        "cluster": "bioactivity",
+        "B250": "explore_high",
+        "B500": "explore_low",
+        "B1000": "explore_low",
+        "B2000": "explore_mid",
+        "n_distinct": 3,
+        "n_ties": 0,
+        "stable": false
+      },
+      {
+        "backbone": "graph_ga",
+        "oracle": "jnk3",
+        "cluster": "bioactivity",
+        "B250": "explore_low",
+        "B500": "explore_low",
+        "B1000": "explore_low",
+        "B2000": "explore_low",
+        "n_distinct": 1,
+        "n_ties": 0,
+        "stable": true
+      },
+      {
+        "backbone": "reinvent",
+        "oracle": "albuterol_similarity",
+        "cluster": "similarity",
+        "B250": "explore_low",
+        "B500": "explore_high",
+        "B1000": "explore_high",
+        "B2000": "explore_high",
+        "n_distinct": 2,
+        "n_ties": 0,
+        "stable": false
+      },
+      {
+        "backbone": "reinvent",
+        "oracle": "celecoxib_rediscovery",
+        "cluster": "similarity",
+        "B250": "explore_mid",
+        "B500": "explore_mid",
+        "B1000": "explore_mid",
+        "B2000": "explore_mid",
+        "n_distinct": 1,
+        "n_ties": 0,
+        "stable": true
+      },
+      {
+        "backbone": "reinvent",
+        "oracle": "isomers_c7h8n2o2",
+        "cluster": "isomer",
+        "B250": "explore_low",
+        "B500": "explore_low",
+        "B1000": "explore_mid",
+        "B2000": "explore_mid",
+        "n_distinct": 2,
+        "n_ties": 0,
+        "stable": false
+      },
+      {
+        "backbone": "reinvent",
+        "oracle": "isomers_c9h10n2o2pf2cl",
+        "cluster": "isomer",
+        "B250": "explore_high",
+        "B500": "explore_high",
+        "B1000": "explore_high",
+        "B2000": "explore_low",
+        "n_distinct": 2,
+        "n_ties": 0,
+        "stable": false
+      },
+      {
+        "backbone": "reinvent",
+        "oracle": "sitagliptin_mpo",
+        "cluster": "mpo",
+        "B250": "explore_mid",
+        "B500": "explore_mid",
+        "B1000": "explore_mid",
+        "B2000": "explore_mid",
+        "n_distinct": 1,
+        "n_ties": 0,
+        "stable": true
+      },
+      {
+        "backbone": "reinvent",
+        "oracle": "ranolazine_mpo",
+        "cluster": "mpo",
+        "B250": "explore_high",
+        "B500": "explore_high",
+        "B1000": "explore_high",
+        "B2000": "explore_high",
+        "n_distinct": 1,
+        "n_ties": 0,
+        "stable": true
+      },
+      {
+        "backbone": "reinvent",
+        "oracle": "drd2",
+        "cluster": "bioactivity",
+        "B250": "explore_mid",
+        "B500": "explore_mid",
+        "B1000": "explore_mid",
+        "B2000": "explore_mid",
+        "n_distinct": 1,
+        "n_ties": 0,
+        "stable": true
+      },
+      {
+        "backbone": "reinvent",
+        "oracle": "jnk3",
+        "cluster": "bioactivity",
+        "B250": "explore_high",
+        "B500": "explore_mid",
+        "B1000": "explore_mid",
+        "B2000": "explore_mid",
+        "n_distinct": 2,
+        "n_ties": 0,
+        "stable": false
+      }
+    ],
+    "diagnostic_misses": [
+      {
+        "backbone": "graph_ga",
+        "oracle": "albuterol_similarity",
+        "cluster": "similarity",
+        "gini": 0.1336315920878197,
+        "predicted": "explore_high",
+        "observed": "explore_low",
+        "hit": false,
+        "auc_predicted": 0.4433355373353791,
+        "auc_observed": 0.45905613596784833,
+        "auc_forfeited": 0.015720598632469218
+      },
+      {
+        "backbone": "graph_ga",
+        "oracle": "celecoxib_rediscovery",
+        "cluster": "similarity",
+        "gini": 0.24400725283305444,
+        "predicted": "explore_high",
+        "observed": "explore_low",
+        "hit": false,
+        "auc_predicted": 0.31974966511235847,
+        "auc_observed": 0.32184667348792395,
+        "auc_forfeited": 0.002097008375565479
+      },
+      {
+        "backbone": "graph_ga",
+        "oracle": "isomers_c7h8n2o2",
+        "cluster": "isomer",
+        "gini": 0.9801517651530521,
+        "predicted": "explore_low",
+        "observed": "explore_high",
+        "hit": false,
+        "auc_predicted": 0.6602638527237119,
+        "auc_observed": 0.7085939541452835,
+        "auc_forfeited": 0.04833010142157157
+      },
+      {
+        "backbone": "graph_ga",
+        "oracle": "isomers_c9h10n2o2pf2cl",
+        "cluster": "isomer",
+        "gini": 0.9162645053825461,
+        "predicted": "explore_low",
+        "observed": "explore_mid",
+        "hit": false,
+        "auc_predicted": 0.5199311742350197,
+        "auc_observed": 0.5546693964361175,
+        "auc_forfeited": 0.03473822220109779
+      },
+      {
+        "backbone": "graph_ga",
+        "oracle": "sitagliptin_mpo",
+        "cluster": "mpo",
+        "gini": 0.9085552909515314,
+        "predicted": "explore_low",
+        "observed": "explore_mid",
+        "hit": false,
+        "auc_predicted": 0.23821649223455038,
+        "auc_observed": 0.25055073034417197,
+        "auc_forfeited": 0.012334238109621587
+      },
+      {
+        "backbone": "graph_ga",
+        "oracle": "ranolazine_mpo",
+        "cluster": "mpo",
+        "gini": 0.5968129675109649,
+        "predicted": "explore_mid",
+        "observed": "explore_high",
+        "hit": false,
+        "auc_predicted": 0.5124287296332237,
+        "auc_observed": 0.5165354843278261,
+        "auc_forfeited": 0.004106754694602421
+      },
+      {
+        "backbone": "graph_ga",
+        "oracle": "drd2",
+        "cluster": "bioactivity",
+        "gini": 0.7686874690579942,
+        "predicted": "explore_mid",
+        "observed": "explore_low",
+        "hit": false,
+        "auc_predicted": 0.6511804145758713,
+        "auc_observed": 0.6516085379102508,
+        "auc_forfeited": 0.00042812333437947103
+      },
+      {
+        "backbone": "graph_ga",
+        "oracle": "jnk3",
+        "cluster": "bioactivity",
+        "gini": 0.6279899352533164,
+        "predicted": "explore_mid",
+        "observed": "explore_low",
+        "hit": false,
+        "auc_predicted": 0.18975799999999993,
+        "auc_observed": 0.19966499999999993,
+        "auc_forfeited": 0.009907
+      },
+      {
+        "backbone": "reinvent",
+        "oracle": "albuterol_similarity",
+        "cluster": "similarity",
+        "gini": 0.1336315920878197,
+        "predicted": "explore_high",
+        "observed": "explore_high",
+        "hit": true,
+        "auc_predicted": 0.446095596271777,
+        "auc_observed": 0.446095596271777,
+        "auc_forfeited": 0.0
+      },
+      {
+        "backbone": "reinvent",
+        "oracle": "celecoxib_rediscovery",
+        "cluster": "similarity",
+        "gini": 0.24400725283305444,
+        "predicted": "explore_high",
+        "observed": "explore_mid",
+        "hit": false,
+        "auc_predicted": 0.3319582735576331,
+        "auc_observed": 0.3332608369525403,
+        "auc_forfeited": 0.0013025633949071969
+      },
+      {
+        "backbone": "reinvent",
+        "oracle": "isomers_c7h8n2o2",
+        "cluster": "isomer",
+        "gini": 0.9801517651530521,
+        "predicted": "explore_low",
+        "observed": "explore_mid",
+        "hit": false,
+        "auc_predicted": 0.494394233831394,
+        "auc_observed": 0.4979841649607124,
+        "auc_forfeited": 0.00358993112931838
+      },
+      {
+        "backbone": "reinvent",
+        "oracle": "isomers_c9h10n2o2pf2cl",
+        "cluster": "isomer",
+        "gini": 0.9162645053825461,
+        "predicted": "explore_low",
+        "observed": "explore_high",
+        "hit": false,
+        "auc_predicted": 0.5104970025595511,
+        "auc_observed": 0.517353299866697,
+        "auc_forfeited": 0.0068562973071458755
+      },
+      {
+        "backbone": "reinvent",
+        "oracle": "sitagliptin_mpo",
+        "cluster": "mpo",
+        "gini": 0.9085552909515314,
+        "predicted": "explore_low",
+        "observed": "explore_mid",
+        "hit": false,
+        "auc_predicted": 0.2129324066131201,
+        "auc_observed": 0.21945029505470987,
+        "auc_forfeited": 0.006517888441589764
+      },
+      {
+        "backbone": "reinvent",
+        "oracle": "ranolazine_mpo",
+        "cluster": "mpo",
+        "gini": 0.5968129675109649,
+        "predicted": "explore_mid",
+        "observed": "explore_high",
+        "hit": false,
+        "auc_predicted": 0.49835066666786954,
+        "auc_observed": 0.5208850113588529,
+        "auc_forfeited": 0.022534344690983366
+      },
+      {
+        "backbone": "reinvent",
+        "oracle": "drd2",
+        "cluster": "bioactivity",
+        "gini": 0.7686874690579942,
+        "predicted": "explore_mid",
+        "observed": "explore_mid",
+        "hit": true,
+        "auc_predicted": 0.6010984617446024,
+        "auc_observed": 0.6010984617446024,
+        "auc_forfeited": 0.0
+      },
+      {
+        "backbone": "reinvent",
+        "oracle": "jnk3",
+        "cluster": "bioactivity",
+        "gini": 0.6279899352533164,
+        "predicted": "explore_mid",
+        "observed": "explore_mid",
+        "hit": true,
+        "auc_predicted": 0.19797300000000004,
+        "auc_observed": 0.19797300000000004,
+        "auc_forfeited": 0.0
+      }
+    ]
+  },
+  "figures": {
+    "phase3_stress_auc_by_cluster_graph_ga.png": "C:\\Users\\souvik\\.jupyter-server\\workspace\\MOSAIC\\Phase 3\\phase3_stress_auc_by_cluster_graph_ga.png",
+    "phase3_stress_auc_by_cluster_reinvent.png": "C:\\Users\\souvik\\.jupyter-server\\workspace\\MOSAIC\\Phase 3\\phase3_stress_auc_by_cluster_reinvent.png",
+    "phase3_stress_balance_curve.png": "C:\\Users\\souvik\\.jupyter-server\\workspace\\MOSAIC\\Phase 3\\phase3_stress_balance_curve.png",
+    "phase3_stress_feature_stability.png": "C:\\Users\\souvik\\.jupyter-server\\workspace\\MOSAIC\\Phase 3\\phase3_stress_feature_stability.png",
+    "phase3_stress_viability_surface.png": "C:\\Users\\souvik\\.jupyter-server\\workspace\\MOSAIC\\Phase 3\\phase3_stress_viability_surface.png",
+    "phase3_stress_transfer.png": "C:\\Users\\souvik\\.jupyter-server\\workspace\\MOSAIC\\Phase 3\\phase3_stress_transfer.png"
+  },
+  "figures_skipped": [],
+  "csvs": {
+    "phase3_stress_cells.csv": "C:\\Users\\souvik\\.jupyter-server\\workspace\\MOSAIC\\Phase 3\\phase3_stress_cells.csv",
+    "phase3_stress_winners.csv": "C:\\Users\\souvik\\.jupyter-server\\workspace\\MOSAIC\\Phase 3\\phase3_stress_winners.csv",
+    "phase3_stress_viability.csv": "C:\\Users\\souvik\\.jupyter-server\\workspace\\MOSAIC\\Phase 3\\phase3_stress_viability.csv",
+    "phase3_stress_stability.csv": "C:\\Users\\souvik\\.jupyter-server\\workspace\\MOSAIC\\Phase 3\\phase3_stress_stability.csv",
+    "phase3_stress_diagnostics.csv": "C:\\Users\\souvik\\.jupyter-server\\workspace\\MOSAIC\\Phase 3\\phase3_stress_diagnostics.csv",
+    "phase3_stress_failure_winner_instability.csv": "C:\\Users\\souvik\\.jupyter-server\\workspace\\MOSAIC\\Phase 3\\phase3_stress_failure_winner_instability.csv",
+    "phase3_stress_failure_diagnostic_misses.csv": "C:\\Users\\souvik\\.jupyter-server\\workspace\\MOSAIC\\Phase 3\\phase3_stress_failure_diagnostic_misses.csv"
+  },
+  "limitations": [
+    "L1 -- the 8 oracles all appeared in Phases 0-2. Nothing here is held out from the project, only from this phase's diagnostic fit.",
+    "L2 -- budget truncation is exact for AUC but the RUN still terminated at 2000. A generator that adapts its own schedule to a declared budget would not be measurable this way. graph_ga and reinvent do not.",
+    "L3 -- the budget-flip test ignores the pairing across truncations and is therefore conservative.",
+    "L4 -- no docking oracle. Proposal 7.4 also names a held-out docking-style oracle; it is not in this grid and is reported as NOT RUN.",
+    "L5 -- runs are not individually reproducible under a thread pool (Phase 2's finding: set_all_seeds seeds process-global RNGs). Distributional results are sound; cell-level provenance is not.",
+    "L6 -- four of the fourteen pre-registered diagnostic features (the quantile gaps) cannot be computed, because phase0_lib.compute_diagnostics does not return the raw reward vector phase1_lib.quantile_features needs. The same four were degenerate in Phase 1. The feature list is kept intact and hashed as declared; the four are reported as degenerate every time rather than quietly dropped from the list."
+  ]
+}
